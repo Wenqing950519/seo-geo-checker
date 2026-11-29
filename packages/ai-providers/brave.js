@@ -1,21 +1,23 @@
+const { getEnv, requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
+const API_KEY_NAMES = ["BRAVE_API_KEY", "Brave_API_KEY"];
 const DEFAULT_BASE_URL = "https://api.search.brave.com/res/v1";
 
 function getBraveConfig({ required = true } = {}) {
   return {
-    apiKey: required ? requireEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]) : getEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]),
-    baseUrl: normalizeBaseUrl(getEnvAny(["BRAVE_SEARCH_BASE_URL", "BRAVE_BASE_URL"]) || DEFAULT_BASE_URL),
-    country: getEnvAny(["BRAVE_COUNTRY"]) || "TW",
-    searchLang: getEnvAny(["BRAVE_SEARCH_LANG"]) || "zh-hant",
-    uiLang: getEnvAny(["BRAVE_UI_LANG"]) || "zh-TW",
-    safesearch: getEnvAny(["BRAVE_SAFESEARCH"]) || "moderate"
+    apiKey: required ? requireEnv(...API_KEY_NAMES) : getEnv(...API_KEY_NAMES),
+    baseUrl: normalizeBaseUrl(getEnv("BRAVE_SEARCH_BASE_URL", "BRAVE_BASE_URL") || DEFAULT_BASE_URL),
+    country: getEnv("BRAVE_COUNTRY") || "TW",
+    searchLang: getEnv("BRAVE_SEARCH_LANG") || "zh-hant",
+    uiLang: getEnv("BRAVE_UI_LANG") || "zh-TW",
+    safesearch: getEnv("BRAVE_SAFESEARCH") || "moderate"
   };
 }
 
 function isBraveConfigured() {
-  return Boolean(getEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]));
+  return Boolean(getEnv(...API_KEY_NAMES));
 }
 
 async function braveWebSearch(query, options = {}) {
@@ -254,19 +256,6 @@ function normalizeContextResults(results) {
     url: result.url || "",
     snippets: Array.isArray(result.snippets) ? result.snippets.slice(0, 8) : []
   }));
-}
-
-function getEnvAny(names) {
-  for (const name of names) {
-    if (process.env[name]) return process.env[name];
-  }
-  return "";
-}
-
-function requireEnvAny(names) {
-  const value = getEnvAny(names);
-  if (!value) throw new Error(`${names[0]} is not configured`);
-  return value;
 }
 
 function normalizeBaseUrl(value) {

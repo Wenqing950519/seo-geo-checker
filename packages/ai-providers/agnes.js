@@ -1,3 +1,4 @@
+const { getEnv, requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
@@ -6,10 +7,10 @@ const DEFAULT_MODEL = "agnes-2.0-flash";
 
 function getAgnesConfig() {
   return {
-    apiKey: requireEnvAny(["AGNES_API_KEY", "Agnes_API_KEY", "AENES_API_KEY", "Aenes_API_KEY"]),
-    model: getEnvAny(["AGNES_MODEL", "Agnes_MODEL", "AENES_MODEL", "Aenes_MODEL"]) || DEFAULT_MODEL,
+    apiKey: requireEnv("AGNES_API_KEY", "Agnes_API_KEY", "AENES_API_KEY", "Aenes_API_KEY"),
+    model: getEnv("AGNES_MODEL", "Agnes_MODEL", "AENES_MODEL", "Aenes_MODEL") || DEFAULT_MODEL,
     baseUrl: normalizeBaseUrl(
-      getEnvAny(["AGNES_BASE_URL", "Agnes_BASE_URL", "AENES_BASE_URL", "Aenes_BASE_URL"]) || DEFAULT_BASE_URL
+      getEnv("AGNES_BASE_URL", "Agnes_BASE_URL", "AENES_BASE_URL", "Aenes_BASE_URL") || DEFAULT_BASE_URL
     )
   };
 }
@@ -135,19 +136,6 @@ async function testAgnesProvider() {
 }
 
 module.exports = { callAgnesJson, getAgnesConfig, testAgnesProvider };
-
-function getEnvAny(names) {
-  for (const name of names) {
-    if (process.env[name]) return process.env[name];
-  }
-  return "";
-}
-
-function requireEnvAny(names) {
-  const value = getEnvAny(names);
-  if (!value) throw new Error(`${names[0]} is not configured`);
-  return value;
-}
 
 function normalizeBaseUrl(value) {
   return String(value || "").trim().replace(/\/+$/, "");

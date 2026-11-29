@@ -1,3 +1,4 @@
+const { requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 const { recordAiUsage } = require("./usage-meter.js");
@@ -127,7 +128,6 @@ async function testPerplexityProvider() {
 
 function normalizeUsage(usage = {}) { return { inputTokens: Number(usage.prompt_tokens || usage.input_tokens) || 0, outputTokens: Number(usage.completion_tokens || usage.output_tokens) || 0, totalTokens: Number(usage.total_tokens) || 0 }; }
 function isPerplexityConfigured() { return Boolean(process.env.PERPLEXITY_API_KEY); }
-function requireEnv(name) { if (!process.env[name]) throw new Error(name + " is not configured"); return process.env[name]; }
 async function request(config, payload, timeoutMs, minIntervalMs) {
   return enqueuePerplexityRequest(async () => {
     const response = await fetchWithTimeout(config.baseUrl + config.endpoint, { method: "POST", headers: { Authorization: "Bearer " + config.apiKey, "Content-Type": "application/json" }, body: JSON.stringify(payload) }, timeoutMs);

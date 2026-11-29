@@ -1,3 +1,4 @@
+const { requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 const { recordAiUsage } = require("./usage-meter.js");
@@ -71,7 +72,6 @@ async function testDeepSeekProvider() {
   return callDeepSeekJson('{"ok":true,"provider":"deepseek","message":"deepseek api works"}', { temperature: 0, timeoutMs: 20_000, operation: "provider_test" });
 }
 
-function requireEnv(name) { if (!process.env[name]) throw new Error(`${name} is not configured`); return process.env[name]; }
 function parseJson(raw, message) { try { return JSON.parse(raw); } catch { throw new AppError(message, { statusCode: 502, stage: "deepseek_api", retryable: true }); } }
 function normalizeUsage(usage = {}) { return { inputTokens: Number(usage.prompt_tokens || usage.input_tokens) || 0, outputTokens: Number(usage.completion_tokens || usage.output_tokens) || 0, totalTokens: Number(usage.total_tokens) || 0 }; }
 function extractJson(text) { try { return JSON.parse(String(text || "").trim().replace(/^```json\s*/i, "").replace(/```$/i, "").trim()); } catch { return null; } }
