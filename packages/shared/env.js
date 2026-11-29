@@ -25,10 +25,17 @@ function loadEnvFiles() {
   }
 }
 
-function requireEnv(name) {
-  const value = process.env[name];
+function getEnv(...names) {
+  for (const name of names) {
+    if (process.env[name]) return process.env[name];
+  }
+  return "";
+}
+
+function requireEnv(name, ...aliases) {
+  const value = getEnv(name, ...aliases);
   if (!value) throw new Error(`${name} is not configured`);
   return value;
 }
 
-module.exports = { loadEnvFiles, requireEnv };
+module.exports = { loadEnvFiles, getEnv, requireEnv };

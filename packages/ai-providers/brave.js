@@ -1,20 +1,23 @@
+const { getEnv, requireEnv } = require("../shared/env.js");
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
+const API_KEY_NAMES = ["BRAVE_API_KEY", "Brave_API_KEY"];
 const DEFAULT_BASE_URL = "https://api.search.brave.com/res/v1";
 
 function getBraveConfig({ required = true } = {}) {
   return {
-    apiKey: required ? requireEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]) : getEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]),
-    baseUrl: normalizeBaseUrl(getEnvAny(["BRAVE_SEARCH_BASE_URL", "BRAVE_BASE_URL"]) || DEFAULT_BASE_URL),
-    country: getEnvAny(["BRAVE_COUNTRY"]) || "TW",
-    searchLang: getEnvAny(["BRAVE_SEARCH_LANG"]) || "zh-hant",
-    uiLang: getEnvAny(["BRAVE_UI_LANG"]) || "zh-TW",
-    safesearch: getEnvAny(["BRAVE_SAFESEARCH"]) || "moderate"
+    apiKey: required ? requireEnv(...API_KEY_NAMES) : getEnv(...API_KEY_NAMES),
+    baseUrl: normalizeBaseUrl(getEnv("BRAVE_SEARCH_BASE_URL", "BRAVE_BASE_URL") || DEFAULT_BASE_URL),
+    country: getEnv("BRAVE_COUNTRY") || "TW",
+    searchLang: getEnv("BRAVE_SEARCH_LANG") || "zh-hant",
+    uiLang: getEnv("BRAVE_UI_LANG") || "zh-TW",
+    safesearch: getEnv("BRAVE_SAFESEARCH") || "moderate"
   };
 }
 
 function isBraveConfigured() {
-  return Boolean(getEnvAny(["BRAVE_API_KEY", "Brave_API_KEY"]));
+  return Boolean(getEnv(...API_KEY_NAMES));
 }
 
 async function braveWebSearch(query, options = {}) {
@@ -204,7 +207,7 @@ async function requestBraveJson(url, options) {
 
       const raw = await response.text();
       if (!response.ok) {
-        throw new AppError(`Brave API error: HTTP ${response.status} ${extractApiError(raw)}`, {
+        throw new AppError(`Brave API error: HTTP ${response.status} ${extractApiError(raw, 1000)}`, {
           statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
           stage: "brave_api",
           retryable: isRetryableStatus(response.status),
@@ -255,30 +258,8 @@ function normalizeContextResults(results) {
   }));
 }
 
-function getEnvAny(names) {
-  for (const name of names) {
-    if (process.env[name]) return process.env[name];
-  }
-  return "";
-}
-
-function requireEnvAny(names) {
-  const value = getEnvAny(names);
-  if (!value) throw new Error(`${names[0]} is not configured`);
-  return value;
-}
-
 function normalizeBaseUrl(value) {
   return String(value || "").trim().replace(/\/+$/, "");
-}
-
-function extractApiError(raw) {
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed.error?.message || parsed.message || raw;
-  } catch {
-    return String(raw).slice(0, 1000);
-  }
 }
 
 function normalizeBraveError(error) {
@@ -319,12 +300,6 @@ function clampInteger(value, min, max) {
   const number = Number.parseInt(value, 10);
   if (!Number.isFinite(number)) return min;
   return Math.max(min, Math.min(max, number));
-}
-
-function fetchWithTimeout(url, options, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 function sleep(ms) {

@@ -38,7 +38,7 @@ tags:
 - **測試拆分**：Platform 頁的斷言（`public-surface-claims`、`favicon-version`、`design-tokens`、`cloudflare-pages-build`、`dashboard-frontend` 的 Console 段）已移到 ls-labs `tests/platform/public-surface.test.js`，這裡保留 Classic 部分；Classic 伺服器路由、audit Worker 設定、公開頁信箱掃描與 Pages Worker `/terms` 拆成 `tests/server-private-routes.test.js`、`tests/cloudflare-audit-worker-config.test.mjs`、`tests/classic-public-pages.test.mjs`。
 - **`apps/web/public/_redirects`**：被刪的 Platform 路徑全部 308 到 `https://platform.lslabs.tw/` 的新路徑。這個檔案原本和 Developer API Worker 共用資產目錄所以只能寫相對路徑，Platform 搬走後只剩 Pages 使用。
 - **切換前提與回復**：合併前須先完成 ls-labs 的 cutover runbook（新 Worker 部署、secrets、無流量驗證、Workers Builds 綁定、queue consumer 與網域切換）並在 Dashboard 斷開 `geocheck-developer-api` 的 Workers Builds，否則本 repo main 的建置會因 `services/cloudflare/developer-api` 不存在而失敗。合併後若需要回復舊 Worker，從 `f94ee85` 部署（本分支之後的 main 不含 Platform 程式）。
-- **仍待辦**（流量切換已完成）：`geocheck-developer-d1-gateway` 退役、`services/cloudflare/legacy-developers/`（已刪的 Pages 專案 `ls-labs-developers` 的轉址設定，沒有人再部署）可在切換後刪。`docs/DECISION_LOG.md` 與 `docs/research/`、`docs/strategy/` 的歷史內文提到的舊路徑不改，用 `f94ee85` 定位。
+- **仍待辦**（流量切換已完成）：`geocheck-developer-d1-gateway` 退役。2026-11-29 已移除退役 Pages 專案 `ls-labs-developers` 的本機轉址設定；GeoCheck 既有網址的接手規則見 [Pages 路由](../services/cloudflare/pages/README.md)。`docs/DECISION_LOG.md` 與 `docs/research/`、`docs/strategy/` 的歷史內文提到的舊路徑可從 `f94ee85` 追溯。
 
 ## 2026-10-21 公開快檢改用 MCAC（已上線）
 

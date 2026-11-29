@@ -1,3 +1,5 @@
+const { getEnv, requireEnv } = require("../shared/env.js");
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
 const DEFAULT_BASE_URL = "https://apihub.agnes-ai.com/v1";
@@ -5,10 +7,10 @@ const DEFAULT_MODEL = "agnes-2.0-flash";
 
 function getAgnesConfig() {
   return {
-    apiKey: requireEnvAny(["AGNES_API_KEY", "Agnes_API_KEY", "AENES_API_KEY", "Aenes_API_KEY"]),
-    model: getEnvAny(["AGNES_MODEL", "Agnes_MODEL", "AENES_MODEL", "Aenes_MODEL"]) || DEFAULT_MODEL,
+    apiKey: requireEnv("AGNES_API_KEY", "Agnes_API_KEY", "AENES_API_KEY", "Aenes_API_KEY"),
+    model: getEnv("AGNES_MODEL", "Agnes_MODEL", "AENES_MODEL", "Aenes_MODEL") || DEFAULT_MODEL,
     baseUrl: normalizeBaseUrl(
-      getEnvAny(["AGNES_BASE_URL", "Agnes_BASE_URL", "AENES_BASE_URL", "Aenes_BASE_URL"]) || DEFAULT_BASE_URL
+      getEnv("AGNES_BASE_URL", "Agnes_BASE_URL", "AENES_BASE_URL", "Aenes_BASE_URL") || DEFAULT_BASE_URL
     )
   };
 }
@@ -60,7 +62,7 @@ async function callAgnesJson(prompt, options = {}) {
 
       const raw = await response.text();
       if (!response.ok) {
-        const message = extractApiError(raw);
+        const message = extractApiError(raw, 1000);
         if (response.status === 400 && useResponseFormat && /response_format|json_object/i.test(message)) {
           useResponseFormat = false;
           lastError = normalizeAgnesError(new Error(message));
@@ -135,19 +137,6 @@ async function testAgnesProvider() {
 
 module.exports = { callAgnesJson, getAgnesConfig, testAgnesProvider };
 
-function getEnvAny(names) {
-  for (const name of names) {
-    if (process.env[name]) return process.env[name];
-  }
-  return "";
-}
-
-function requireEnvAny(names) {
-  const value = getEnvAny(names);
-  if (!value) throw new Error(`${names[0]} is not configured`);
-  return value;
-}
-
 function normalizeBaseUrl(value) {
   return String(value || "").trim().replace(/\/+$/, "");
 }
@@ -167,15 +156,6 @@ function extractAssistantText(data) {
   }
   if (typeof data?.output_text === "string") return data.output_text;
   return "";
-}
-
-function extractApiError(raw) {
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed.error?.message || parsed.message || raw;
-  } catch {
-    return String(raw).slice(0, 1000);
-  }
 }
 
 function safeParseJson(raw, message) {
@@ -235,12 +215,6 @@ function retryDelayMs(error, attempt) {
   if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, 15_000);
   const jitter = Math.floor(Math.random() * 250);
   return Math.min(500 * 2 ** (attempt - 1) + jitter, 5_000);
-}
-
-function fetchWithTimeout(url, options, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 function sleep(ms) {

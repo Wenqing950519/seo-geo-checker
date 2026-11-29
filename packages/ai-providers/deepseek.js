@@ -1,3 +1,5 @@
+const { requireEnv } = require("../shared/env.js");
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 const { recordAiUsage } = require("./usage-meter.js");
 
@@ -42,7 +44,7 @@ async function callDeepSeekJson(prompt, options = {}) {
         body: JSON.stringify(payload)
       }, options.timeoutMs ?? 35_000);
       const raw = await response.text();
-      if (!response.ok) throw new AppError(`DeepSeek API error: HTTP ${response.status} ${extractApiError(raw)}`, {
+      if (!response.ok) throw new AppError(`DeepSeek API error: HTTP ${response.status} ${extractApiError(raw, 500)}`, {
         statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
         stage: "deepseek_api", retryable: response.status === 408 || response.status === 429 || response.status >= 500,
         details: { httpStatus: response.status, attempt }
@@ -70,17 +72,14 @@ async function testDeepSeekProvider() {
   return callDeepSeekJson('{"ok":true,"provider":"deepseek","message":"deepseek api works"}', { temperature: 0, timeoutMs: 20_000, operation: "provider_test" });
 }
 
-function requireEnv(name) { if (!process.env[name]) throw new Error(`${name} is not configured`); return process.env[name]; }
 function parseJson(raw, message) { try { return JSON.parse(raw); } catch { throw new AppError(message, { statusCode: 502, stage: "deepseek_api", retryable: true }); } }
 function normalizeUsage(usage = {}) { return { inputTokens: Number(usage.prompt_tokens || usage.input_tokens) || 0, outputTokens: Number(usage.completion_tokens || usage.output_tokens) || 0, totalTokens: Number(usage.total_tokens) || 0 }; }
 function extractJson(text) { try { return JSON.parse(String(text || "").trim().replace(/^```json\s*/i, "").replace(/```$/i, "").trim()); } catch { return null; } }
-function extractApiError(raw) { try { const data = JSON.parse(raw); return data.error?.message || data.message || raw; } catch { return String(raw).slice(0, 500); } }
 function normalizeDeepSeekError(error) {
   if (error instanceof AppError) return error;
   if (error.name === "AbortError") return new AppError("DeepSeek API request timed out", { statusCode: 504, stage: "deepseek_api", retryable: true });
   if (/DEEPSEEK_API_KEY/.test(error.message || "")) return new AppError(error.message, { statusCode: 500, stage: "config", retryable: false });
   return new AppError(error.message || "DeepSeek API request failed", { statusCode: 502, stage: "deepseek_api", retryable: true });
 }
-function fetchWithTimeout(url, options, timeoutMs) { const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), timeoutMs); return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer)); }
 
 module.exports = { callDeepSeekJson, getDeepSeekConfig, testDeepSeekProvider };
