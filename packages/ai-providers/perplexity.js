@@ -1,3 +1,4 @@
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 const { recordAiUsage } = require("./usage-meter.js");
 
@@ -133,7 +134,7 @@ async function request(config, payload, timeoutMs, minIntervalMs) {
     const raw = await response.text();
     if (!response.ok) {
       const retryAfterMs = parseRetryAfterMs(response.headers.get("retry-after"));
-      throw new AppError("Perplexity API error: HTTP " + response.status + " " + extractApiError(raw), {
+      throw new AppError("Perplexity API error: HTTP " + response.status + " " + extractApiError(raw, 500), {
         statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
         stage: "perplexity_api", retryable: response.status === 408 || response.status === 429 || response.status >= 500,
         details: { httpStatus: response.status, retryAfterMs }
@@ -168,13 +169,11 @@ function boundedDelay(value, fallback) {
   return Number.isFinite(number) ? Math.max(0, Math.min(30_000, Math.floor(number))) : fallback;
 }
 function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
-function extractApiError(raw) { try { const data = JSON.parse(raw); return data.error?.message || data.message || raw; } catch { return String(raw).slice(0, 500); } }
 function normalizePerplexityError(error) {
   if (error instanceof AppError) return error;
   if (error.name === "AbortError") return new AppError("Perplexity API request timed out", { statusCode: 504, stage: "perplexity_api", retryable: true });
   if (/PERPLEXITY_API_KEY/.test(error.message || "")) return new AppError(error.message, { statusCode: 500, stage: "config", retryable: false });
   return new AppError(error.message || "Perplexity API request failed", { statusCode: 502, stage: "perplexity_api", retryable: true });
 }
-function fetchWithTimeout(url, options, timeoutMs) { const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), timeoutMs); return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer)); }
 
 module.exports = { getPerplexityAuditContext, getPerplexityConfig, getPerplexityGeoEvidence, isPerplexityConfigured, searchPerplexity, testPerplexityProvider };

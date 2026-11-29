@@ -1,3 +1,4 @@
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
 const DEFAULT_BASE_URL = "https://api.search.brave.com/res/v1";
@@ -204,7 +205,7 @@ async function requestBraveJson(url, options) {
 
       const raw = await response.text();
       if (!response.ok) {
-        throw new AppError(`Brave API error: HTTP ${response.status} ${extractApiError(raw)}`, {
+        throw new AppError(`Brave API error: HTTP ${response.status} ${extractApiError(raw, 1000)}`, {
           statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
           stage: "brave_api",
           retryable: isRetryableStatus(response.status),
@@ -272,15 +273,6 @@ function normalizeBaseUrl(value) {
   return String(value || "").trim().replace(/\/+$/, "");
 }
 
-function extractApiError(raw) {
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed.error?.message || parsed.message || raw;
-  } catch {
-    return String(raw).slice(0, 1000);
-  }
-}
-
 function normalizeBraveError(error) {
   if (error instanceof AppError) return error;
   if (error.name === "AbortError") {
@@ -319,12 +311,6 @@ function clampInteger(value, min, max) {
   const number = Number.parseInt(value, 10);
   if (!Number.isFinite(number)) return min;
   return Math.max(min, Math.min(max, number));
-}
-
-function fetchWithTimeout(url, options, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 function sleep(ms) {

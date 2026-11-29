@@ -1,3 +1,4 @@
+const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
 
 const DEFAULT_BASE_URL = "https://apihub.agnes-ai.com/v1";
@@ -60,7 +61,7 @@ async function callAgnesJson(prompt, options = {}) {
 
       const raw = await response.text();
       if (!response.ok) {
-        const message = extractApiError(raw);
+        const message = extractApiError(raw, 1000);
         if (response.status === 400 && useResponseFormat && /response_format|json_object/i.test(message)) {
           useResponseFormat = false;
           lastError = normalizeAgnesError(new Error(message));
@@ -169,15 +170,6 @@ function extractAssistantText(data) {
   return "";
 }
 
-function extractApiError(raw) {
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed.error?.message || parsed.message || raw;
-  } catch {
-    return String(raw).slice(0, 1000);
-  }
-}
-
 function safeParseJson(raw, message) {
   try {
     return JSON.parse(raw);
@@ -235,12 +227,6 @@ function retryDelayMs(error, attempt) {
   if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, 15_000);
   const jitter = Math.floor(Math.random() * 250);
   return Math.min(500 * 2 ** (attempt - 1) + jitter, 5_000);
-}
-
-function fetchWithTimeout(url, options, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 function sleep(ms) {
