@@ -290,10 +290,6 @@ function firstText(value) {
   return "";
 }
 
-function hasOutputType(value, type) {
-  return Array.isArray(value) && value.some((item) => item?.type === type);
-}
-
 function hasType(value, type) {
   if (Array.isArray(value)) return value.some((item) => hasType(item, type));
   if (value && typeof value === "object") return value.type === type || Object.values(value).some((item) => hasType(item, type));

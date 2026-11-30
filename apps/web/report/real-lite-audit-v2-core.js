@@ -162,12 +162,6 @@ function summarizeQueryPlanning(plan = {}) {
   };
 }
 
-function buildDeterministicScoreSummary(scored) {
-  const label = labelForScore(scored.score);
-  const confidence = scored.evidenceConfidence === "high" ? "高" : scored.evidenceConfidence === "medium" ? "中" : "低";
-  return `規則檢測分數為 ${scored.score} 分（${label}）；已取得 ${scored.evidenceCoverage}% 的評分證據，證據信心為${confidence}。此分數不等於實際搜尋排名或 AI 引用保證。`;
-}
-
 function buildDeterministicCiteability(signals) {
   const definitions = [
     ["faq", "網站有可直接回答顧客問題的內容", "補上常見問題與清楚答案"],
@@ -287,21 +281,6 @@ function action(type, target, recommendation, reason, impact) {
 
 function issue(severity, check, detail, impact) {
   return { severity, check, detail_zh: detail, impact_zh: impact };
-}
-
-function mergePriorityActions(deterministic, generated) {
-  const merged = [...deterministic, ...ensureArray(generated)].slice(0, 3);
-  return merged.map((item, index) => ({ ...item, priority: `P${index + 1}` }));
-}
-
-function mergeIssues(deterministic, generated) {
-  const seen = new Set();
-  return [...deterministic, ...ensureArray(generated)].filter((item) => {
-    const key = String(item?.check || item?.detail_zh || "").toLowerCase();
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).slice(0, 8);
 }
 
 function normalizeAudit(value) {
