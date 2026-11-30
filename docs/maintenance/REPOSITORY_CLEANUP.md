@@ -42,7 +42,7 @@ repository 未設定 lint／typecheck 指令，本次不宣稱這兩項通過。
 
 回退不可直接 `git reset --hard`，因本次起始時已有未追蹤策略／架構文件。先保存當前分支差異與未追蹤檔，核對 manifest，再按 from／to 反向還原檔案與 import；原始碼可對照基準 commit `30709e4a436cc9a4a7069f2242e46d0e0abee5db`。相容 wrapper 可直接繼續運行，因此通常不需為換回啟動命令而反向搬整個 repository。
 
-`prepare-layout.cjs`／`rewrite-layout.cjs` 是此次一次性遷移工具，帶有防重跑檢查；日常只執行 verify-layout。它們保留作為可審查的搬移方法，不是開發服務的一部分。
+`prepare-layout.cjs`／`rewrite-layout.cjs` 是此次一次性遷移工具，帶有防重跑檢查。它們保留作為可審查的搬移方法，不是開發服務的一部分。`verify-layout` 比對的是 2026-09-08 搬移當下的雜湊，之後 `apps/web/public/admin.html` 已修改、`demo.html` 已移除，現在執行會在第一個不符處失敗；日常的目錄與入口檢查改跑 `npm run test:layout`。
 
 ## 商業路線依據
 
