@@ -112,16 +112,6 @@ async function safeGeoSearch(query, options) {
   }
 }
 
-async function getPerplexityAuditContext({ siteUrl, title, description }) {
-  if (!isPerplexityConfigured()) return { enabled: false, provider: "perplexity", reason: "PERPLEXITY_API_KEY is not configured" };
-  const host = new URL(siteUrl).hostname.replace(/^www\./, "");
-  const query = "For the Taiwan business website " + host + ", find only publicly verifiable brand, service, location, reputation and citation context. Site title: " + (title || "unknown") + ". Description: " + (description || "unknown") + ". Return unknown when reliable public evidence is unavailable.";
-  try { return await searchPerplexity(query, { operation: "site_context", maxTokens: 360, attempts: 3, timeoutMs: 30_000 }); } catch (error) {
-    const normalized = normalizePerplexityError(error);
-    return { enabled: false, provider: "perplexity", query, error: { message: normalized.message, stage: normalized.stage, retryable: normalized.retryable, details: normalized.details } };
-  }
-}
-
 async function testPerplexityProvider() {
   return searchPerplexity("In one Traditional Chinese sentence, describe a factual SEO/GEO check for a Taiwan small-business website.", { maxTokens: 80, timeoutMs: 20_000, attempts: 2, operation: "provider_test" });
 }
@@ -176,4 +166,4 @@ function normalizePerplexityError(error) {
   return new AppError(error.message || "Perplexity API request failed", { statusCode: 502, stage: "perplexity_api", retryable: true });
 }
 
-module.exports = { getPerplexityAuditContext, getPerplexityConfig, getPerplexityGeoEvidence, isPerplexityConfigured, searchPerplexity, testPerplexityProvider };
+module.exports = { getPerplexityConfig, getPerplexityGeoEvidence, isPerplexityConfigured, searchPerplexity, testPerplexityProvider };
