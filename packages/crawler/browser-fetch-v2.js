@@ -75,8 +75,7 @@ async function fetchHomepageWithBrowser(url, previousError) {
 function loadPlaywright() {
   const candidates = [
     "playwright",
-    process.env.PLAYWRIGHT_NODE_MODULES ? path.join(process.env.PLAYWRIGHT_NODE_MODULES, "playwright") : null,
-    "C:\\Users\\eason\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright"
+    process.env.PLAYWRIGHT_NODE_MODULES ? path.join(process.env.PLAYWRIGHT_NODE_MODULES, "playwright") : null
   ].filter(Boolean);
   for (const candidate of candidates) {
     try { return require(candidate); } catch { /* try next */ }

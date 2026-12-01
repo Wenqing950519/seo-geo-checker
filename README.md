@@ -6,7 +6,7 @@
 
 ## GeoCheck Core Classic — 2026-09-26 所有權更新
 
-本 repo 保留低成本研究量測、舊評分與方法版本，名稱為 **GeoCheck Core Classic**；暫停 Dashboard 保留。新版 MCAC、公開 GeoCheck 與 Platform 的維護歸屬已移至 `ls-labs`，依 [LSL-D-001](../home/docs/DECISION_LOG.md)。Platform（Developer API、Console、SDK、`platform.lslabs.tw` 各頁）的程式已於 2026-10-21 移到 ls-labs `products/platform`（[LSL-D-009](../home/docs/DECISION_LOG.md)），本 repo 不再含 Platform 程式；正式流量切換驗收前舊 Worker 仍在線，見 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 第一段。下方產品進度為歷史描述，以 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 為準。
+本 repo 保留低成本研究量測、舊評分與方法版本，名稱為 **GeoCheck Core Classic**；暫停 Dashboard 保留。新版 MCAC、公開 GeoCheck 與 Platform 的維護歸屬已移至 `ls-labs`，依 [LSL-D-001](../home/docs/DECISION_LOG.md)。Platform（Developer API、Console、SDK、`platform.lslabs.tw` 各頁）的程式已於 2026-10-21 移到 ls-labs `products/platform`（[LSL-D-009](../home/docs/DECISION_LOG.md)），本 repo 不再含 Platform 程式；正式流量已於同日切到 ls-labs 的 Worker `lslabs-platform`，舊 Worker 已退役但保留，見 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 的「2026-10-21 Platform 程式移交 ls-labs（已切換）」段。下方產品進度為歷史描述，以 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 為準。
 
 Classic 原 API 與批次執行命令保持相容，不新增自動 MCAC fallback、不借用 Platform 客戶額度。當前 HEAD 是遷移來源，不代表第一份白皮書使用的版本；白皮書方法須以其原研究紀錄核對。
 

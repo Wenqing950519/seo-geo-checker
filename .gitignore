@@ -3,6 +3,7 @@ mock-api/.env
 mock-api/usage-events.jsonl
 *.log
 node_modules/
+.wrangler/
 
 # research-input/ 與 research-output/ 於 2026-07-26 解除忽略。
 # 理由：DECISION_LOG D-011 將「L2 可複現性（原始資料可被第三方取得）」列為成功條件。

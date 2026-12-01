@@ -378,9 +378,4 @@ function fetchWithTimeout(url, options, timeoutMs) {
   return fetchPublicUrl(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
-function shouldTryBrowserFallback(error) {
-  if (!(error instanceof AppError) || process.env.DISABLE_BROWSER_FETCH === "true") return false;
-  return error.stage === "fetch_homepage" && (error.retryable || error.details?.httpStatus === 401 || error.details?.httpStatus === 403);
-}
-
 module.exports = { assessCrawlQuality, createHomepageFromHtml, extractInternalLinks, extractMetadata, fetchHomepage, fetchRepresentativePages, looksClientRendered, stripHtml };

@@ -5,7 +5,7 @@
 // that answers before Browser Rendering and the container fetch it; the cache key and the
 // measurement use that entry, while the job keeps what the user typed.
 
-import { assertPublicHttpUrl, isPrivateHostname } from "../../../../packages/shared/public-url.js";
+import { assertPublicHttpUrl } from "../../../../packages/shared/public-url.js";
 
 const PROBE_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36",
@@ -23,10 +23,6 @@ export function normalizeUrl(input) {
     error.status = 400;
     throw error;
   }
-}
-
-export function isPrivateHost(hostname) {
-  return isPrivateHostname(hostname);
 }
 
 export async function sha256(value) {
