@@ -1,0 +1,28 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>凱林鐵板燒</title>
+<link href="css/splash.css" rel="stylesheet" type="text/css" />
+	<script type="text/javascript" src="js/jquery_1.8.1.min.js"></script>
+	<script type="text/javascript" src="js/supersized.2.0.js"></script>
+	<script type="text/javascript" src="js/splash.js"></script>
+<link href="css/notice.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+<div class="skip">
+	<div class="logo"><img src="images/splash/logo.png" border="0"></div>
+	<div class="skip_in">
+		<a href="html/home.html"><div class="language">繁體中文</div></a>
+		<a href="html/eng_home.html"><div class="language language_space">English</div></a>
+		<a href="html/ko_home.html"><div class="language language_space">한국어</div></a>
+	</div>
+</div>
+<div id="supersize">
+	<a><img src="images/splash/wel02.jpg"/></a>
+    <a><img src="images/splash/wel03.jpg"/></a>
+</div>
+<script type="text/javascript" src="js/notice.js"></script>
+</body>
+</html>

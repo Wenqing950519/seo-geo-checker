@@ -1,0 +1,11 @@
+{
+  "run_id": "whitepaper-xinyi-wave3-2026-12-04-completion-supplement",
+  "generated_at": "2026-12-04T08:09:45.503Z",
+  "slots": 72,
+  "counts": {
+    "complete_answer": 72
+  },
+  "actual_requests": 72,
+  "publication_ready": false,
+  "review_status": "pending"
+}

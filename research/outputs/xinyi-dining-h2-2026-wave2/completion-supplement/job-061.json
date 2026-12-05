@@ -1,0 +1,17 @@
+{
+  "id": 61,
+  "input_url": "https://www.wildwood.com.tw/",
+  "store_id": "XY-057",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0102-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0102-response.txt",
+  "sequence": 61,
+  "started_at": "2026-11-10T01:25:58.601Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_33ecbbf9-0686-4d54-8343-dfc3e55cefdc",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:26:02.331Z"
+}

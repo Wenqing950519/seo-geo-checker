@@ -1,0 +1,17 @@
+{
+  "id": 52,
+  "input_url": "https://www.smithandwollensky.com.tw/",
+  "store_id": "XY-033",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0087-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0087-response.txt",
+  "sequence": 52,
+  "started_at": "2026-12-04T08:09:10.873Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_287a17f9-dd2c-4341-b6bd-ac6e8639010a",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:14.226Z"
+}

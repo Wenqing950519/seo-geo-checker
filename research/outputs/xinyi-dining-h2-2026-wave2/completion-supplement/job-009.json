@@ -1,0 +1,17 @@
+{
+  "id": 9,
+  "input_url": "https://www.eatogether.com.tw/",
+  "store_id": "XY-032",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0014-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0014-response.txt",
+  "sequence": 9,
+  "started_at": "2026-11-10T01:24:27.120Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_07b81bba-1e60-436e-bfd0-d93e83e0110c",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:30.246Z"
+}

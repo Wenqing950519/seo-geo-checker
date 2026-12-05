@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-10T01:26:17.196Z",
+  "scope": "Separate completion supplement, no primary scores or September comparison",
+  "cohort_rows": 49,
+  "expected_slots": 147,
+  "attempted_slots": 66,
+  "complete_answer_count": 66,
+  "status_counts": {
+    "unknown_not_in_supplement": 81,
+    "complete_answer": 66
+  },
+  "observed_brand_mentions": 5,
+  "observed_official_citation_slots": 0,
+  "observed_official_search_result_slots": 0,
+  "unique_response_ids": 66,
+  "distinct_answer_hashes": 66,
+  "actual_requests": 66,
+  "provider_reported_cost_usd": 0.22146999999999997,
+  "partial_reported_cost_usd": 0.22146999999999997,
+  "collection_window_utc": [
+    "2026-11-10T01:24:14.313Z",
+    "2026-11-10T01:26:09.773Z"
+  ],
+  "no_payload_drift_except_max_tokens": true,
+  "all_request_caps_verified": true,
+  "human_review_complete": false,
+  "publication_ready": false,
+  "caveat": "Mentions are automatic text matches, not verified recommendation, correct branch, citation support, independent trials or population visibility. No new score is computed. Original and supplemental observations must not be pooled."
+}

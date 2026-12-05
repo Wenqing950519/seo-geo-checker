@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-10T01:30:23.397Z",
+  "total_sites": 1,
+  "measured_sites": 0,
+  "excluded_by_master_sites": 0,
+  "failed_or_unknown_sites": 1,
+  "refusal_or_empty_queries": 0,
+  "platform_root_input_sites": 0,
+  "deepseek_profile_successes": 0,
+  "ai_trust_index": {
+    "mean": null,
+    "median": null,
+    "min": null,
+    "max": null
+  },
+  "site_readiness_score": {
+    "mean": null,
+    "median": null,
+    "min": null,
+    "max": null
+  },
+  "perplexity_score": {
+    "mean": null,
+    "median": null,
+    "min": null,
+    "max": null
+  },
+  "mean_answer_adoption_rate": null,
+  "mean_source_evidence_rate": null,
+  "entity_grounded_rate": null,
+  "by_industry": {},
+  "dataset_sha256": "c9573b5ab14b05a54ebc5b29fed1d27a648da4fad0d3bc005f04a493a3d39a4e"
+}

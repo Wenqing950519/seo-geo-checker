@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-12-04T08:24:54.380Z",
+  "frozen": {
+    "date": "2026-12-04",
+    "timezone": "Asia/Taipei",
+    "mode": "GeoCheck public-page renderer using locally installed Edge",
+    "targets": [
+      [
+        "XY-060",
+        "https://www.orangeshabu.com/"
+      ],
+      [
+        "XY-060",
+        "https://orangeshabu.com/zh-TW/store/store_A9"
+      ],
+      [
+        "XY-027",
+        "https://www.meatlove.tw/"
+      ],
+      [
+        "XY-027",
+        "https://meatlove.tw/"
+      ],
+      [
+        "XY-044",
+        "https://www.thaitown.com.tw/store/1"
+      ],
+      [
+        "XY-017",
+        "https://www.haidilao.com/tw/"
+      ],
+      [
+        "XY-008",
+        "https://www.humblehousehotels.com/zh-tw/websev?cat=restaurant&id=1"
+      ],
+      [
+        "XY-067",
+        "https://jkstudio.tw/french"
+      ]
+    ],
+    "paid_calls": 0,
+    "browser_setup_sha256": "b3d6dd5a9ede4ee581907cb4abb0299da1f82163cc464a382ebb94d9cb709851"
+  }
+}

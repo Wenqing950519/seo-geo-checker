@@ -1,0 +1,17 @@
+{
+  "id": 18,
+  "input_url": "https://www.hooters.com.tw/",
+  "store_id": "XY-036",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0029-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0029-response.txt",
+  "sequence": 18,
+  "started_at": "2026-12-04T08:08:17.314Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_d7f5337c-2abc-4196-923b-6fe641dc7155",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:20.467Z"
+}

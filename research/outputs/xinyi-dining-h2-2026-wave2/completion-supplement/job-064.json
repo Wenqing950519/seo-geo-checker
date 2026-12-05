@@ -1,0 +1,17 @@
+{
+  "id": 64,
+  "input_url": "https://www.woolloomooloo.tw/",
+  "store_id": "XY-030",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0107-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0107-response.txt",
+  "sequence": 64,
+  "started_at": "2026-11-10T01:26:03.837Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_6f47ddb3-5e54-4769-bf0e-cde9d432438e",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:26:08.167Z"
+}

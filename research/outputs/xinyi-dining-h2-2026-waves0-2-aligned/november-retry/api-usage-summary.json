@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-11-10T01:30:23.397Z",
+  "ledgerFile": "usage-events.jsonl",
+  "totals": {
+    "requests": 0,
+    "successfulRequests": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "estimatedCostUsd": 0,
+    "costConfigured": false,
+    "successRate": 0
+  },
+  "byProvider": [],
+  "recentEvents": [],
+  "runId": "whitepaper-xinyi-wave2-2026-11-10-retry-xy060",
+  "eventsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,649 @@
+﻿ <!DOCTYPE html> 
+
+    <html lang="zh" class="no-js">
+<head>
+<meta charset="UTF-8">
+<link rel="alternate" hreflang="zh" href="https://tsujihan.kingoshou.com" />
+<link rel="canonical" href="https://tsujihan.kingoshou.com/" />
+<meta name="copyright" content="日本橋海鮮丼 辻半Tsujihan" />
+<title>日本橋海鮮丼 辻半Tsujihan</title>
+<meta name="description" content="東京第一海鮮丼" />
+
+<meta name="keywords" content="日本橋海鮮丼,海鮮丼,日本橋,東京必吃排隊名店,日本必吃排隊名店,餐廳推薦,排隊名店">
+
+<meta property="og:url" content="https://tsujihan.kingoshou.com/" />
+<meta property="og:image" content="https://tsujihan.kingoshou.com/upload/20180521140605ympko1.jpg" />
+<meta name="twitter:image:src" content="https://tsujihan.kingoshou.com/upload/20180521140605ympko1.jpg">
+ 
+<link rel="stylesheet" type="text/css" href="https://tsujihan.kingoshou.com/css/system/editor.css">
+<link rel="stylesheet" type="text/css" href="https://contentbuilder2.newscanshared.com/assets/minimalist-basic/content.css">
+<link rel="stylesheet" type="text/css" href="https://contentbuilder2.newscanshared.com/assets/ionicons/css/ionicons.min.css">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
+<link rel="shortcut icon" href="https://tsujihan.kingoshou.com/images/common/app_icon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" sizes="57x57" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://tsujihan.kingoshou.com/images/common/app_icon/apple-touch-icon-180x180.png">
+<link rel="icon" type="image/png" href="https://tsujihan.kingoshou.com/images/common/app_icon/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="https://tsujihan.kingoshou.com/images/common/app_icon/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="https://tsujihan.kingoshou.com/images/common/app_icon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="https://tsujihan.kingoshou.com/images/common/app_icon/android-chrome-192x192.png" sizes="192x192">
+<meta name="msapplication-square70x70logo" content="https://tsujihan.kingoshou.com/images/common/app_icon/smalltile.png" />
+<meta name="msapplication-square150x150logo" content="https://tsujihan.kingoshou.com/images/common/app_icon/mediumtile.png" />
+<meta name="msapplication-wide310x150logo" content="https://tsujihan.kingoshou.com/images/common/app_icon/widetile.png" />
+<meta name="msapplication-square310x310logo" content="https://tsujihan.kingoshou.com/images/common/app_icon/largetile.png" />
+<meta name="google-site-verification" content="tRbEo0Jwp_lzgsK-BI3gK9CzE-7gCbL085RV8YcCkXg" />
+<link rel="stylesheet" type="text/css" href="https://contentbuilder2.newscanshared.com/assets/minimalist-basic/content.css">
+<link rel="stylesheet" type="text/css" href="https://contentbuilder2.newscanshared.com/assets/ionicons/css/ionicons.min.css">
+<link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/css/normalize.css">
+<link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/font/icon-font/style.css">
+<link rel="stylesheet" type="text/css" href="https://tsujihan.kingoshou.com/css/common/icon-font-30/style.css">
+<link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/css/basic.css">
+<link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/css/editor.css">
+<link rel="stylesheet" type="text/css" href="https://tsujihan.kingoshou.com/css/common/_editor_style.css">
+<link rel="stylesheet" type="text/css" href="https://tsujihan.kingoshou.com/css/common/style.css">
+<script sync src="https://design.newscanshared.com/js/jquery.min.js"></script>
+<script sync src="https://design.newscanshared.com/js/modernizr.js"></script>
+
+
+
+<script type="text/javascript">
+    var csrf_value = '0c5d2bf713e12bf4009fd9c96b71db36';
+</script>
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-145838996-38"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-145838996-38');
+</script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-180655994-2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'UA-180655994-2');
+</script>
+
+<meta name="facebook-domain-verification" content="3t7qqrwt2hfqo4id6ovpx5iifah57t" />
+<!-- GetButton.io widget -->
+<script type="text/javascript">
+    (function () {
+        var options = {
+            linkedin: "https://inline.app/booking/-LIaXGe6tfcsoyY2uCyg:inline-live-2a466", // LinkedIn
+            call_to_action: "線上訂位", // Call to action
+            button_color: "#FF6550", // Color of button
+            position: "right", // Position may be 'right' or 'left'
+        };
+        var proto = 'https:', host = "getbutton.io", url = proto + '//static.' + host;
+        var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = url + '/widget-send-button/js/init.js';
+        s.onload = function () { WhWidgetSendButton.init(host, proto, options); };
+        var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+    })();
+</script>
+<!-- /GetButton.io widget -->    <link rel="stylesheet" href="https://design.newscanshared.com/js/slick/slick/slick.css">
+    <link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/js/fancyBox/source/jquery.fancybox.css">
+    <link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/js/WOW/css/libs/animate.css">
+    <link rel="stylesheet" type="text/css" href="https://tsujihan.kingoshou.com/css/common/index.css">
+</head>
+<body>
+<div class="wrapper">
+    <header class="site-header">
+        <div class="container">
+        <div class="site-title"><a href="https://tsujihan.kingoshou.com/" class="logo ibtn">日本橋海鮮丼 辻半Tsujihan</a></div>
+        <nav class="site-nav" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <ul class="menu list-inline">
+    <li><a href="https://tsujihan.kingoshou.com/about/13">起源</a><ul>        <li><a href="https://tsujihan.kingoshou.com/about/13">頂級食材</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/14">獨創吃法</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/9">優雅空間</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/6">品牌介紹</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/1">品牌起源</a></li>
+        </ul>    </li>
+    <li><a href="https://tsujihan.kingoshou.com/news/all/1">聞鮮</a>
+    <ul><li class="hover-on" ><a href="https://tsujihan.kingoshou.com/news/7.htm">最新活動</a></li></ul></li>
+    <li><a href="https://tsujihan.kingoshou.com/products/all/1">嚐鮮</a>
+        <ul>
+            <li><a href="https://tsujihan.kingoshou.com/original">獨創吃法</a>
+            </li>
+            <li><a href="https://tsujihan.kingoshou.com/products/all/1">餐點介紹</a>
+                            </li>
+            <li><a href="https://tsujihan.kingoshou.com/original2">頂級食材</a></li>
+        </ul>
+    </li>
+    <li><a href="https://tsujihan.kingoshou.com/branch/all/1">店鋪指南</a></li>
+            <li><a href="https://lin.ee/9omjQg0" target="_blank">會員專區</a></li>        <li><a href="https://tsujihan.kingoshou.com/disclaimer">免責聲明</a></li>
+    <li><a href="https://tsujihan.kingoshou.com/terms">使用條款</a></li>
+</ul>    </nav>
+</div>
+    </header>
+        <div class="banner">
+        <div class="banner-slider">
+                        <div class="slick-item"><a alt="日本橋海鮮丼 辻半Tsujihan" title="日本橋海鮮丼 辻半Tsujihan" ><img src="upload/201805291616207nzg31.png" alt="" title=""/></a></div>
+                        <div class="slick-item"><a alt="日本橋海鮮丼 辻半Tsujihan" title="日本橋海鮮丼 辻半Tsujihan" ><img src="upload/20180516215248b4qsy1.jpg" alt="" title=""/></a></div>
+                        <div class="slick-item"><a alt="頂級食材新鮮直送" title="頂級食材新鮮直送" ><img src="upload/t_20180601171640ahg2w1.jpg" alt="" title=""/></a></div>
+                        <div class="slick-item"><a alt="東京排隊必吃名店" title="東京排隊必吃名店" ><img src="upload/t_20180529161659cxnwe1.png" alt="" title=""/></a></div>
+                        <div class="slick-item"><a alt="職人聯手出擊" title="職人聯手出擊" ><img src="upload/t_20180601171652tj9gc1.jpg" alt="" title=""/></a></div>
+                        <div class="slick-item"><a alt="顛覆吃法" title="顛覆吃法" ><img src="upload/t_2018052916172408ijl1.png" alt="" title=""/></a></div>
+                    </div>
+        <a href="#main" class="scroll">
+            <div class="mainvisual__scroll">
+                <div class="mainvisual__scroll-line"></div>
+                <span class="mainvisual__scroll_a"></span>
+                <span class="mainvisual__scroll_b"></span>
+                <span class="mainvisual__scroll_c"></span>
+            </div>
+        </a>
+    </div>
+        <main id="main" class="site-main">
+        <section class="sect1 parallax-container" id="sticky" data-speed="0.1" data-parallax="scroll" data-position="top" data-bleed="10" data-image-src="https://tsujihan.kingoshou.com/images/common/index/sect1_bg.jpg" data-natural-width="1920" data-natural-height="640">
+            <div class="container">
+                <div class="about-sect">
+                    <div class="about-slogan s2 wow"><span>品牌起源</span>ABOUT US</div>
+                    <div class="txt-box">
+                        <div class="editor clearfix wow fadeInRight" data-wow-delay="0.3s">
+                            日本橋海鮮丼 辻半Tsujihan為東京排名第一的海鮮丼，以食材的鮮度、多樣性與獨特吃法負有盛名，頂級食材透過北海道「旭一水產」從世界各地嚴選後直送台灣；空間部份由京都建築美學大師-安原三郎首度於海外匠心打造日式高級料亭。您品嚐的不僅僅是海鮮，而是優雅純粹的滋味。                        </div>
+                        <div class="btn-box">
+                            <a href="https://tsujihan.kingoshou.com/about/13" class="btn more">more<i class="ic ic30-angle-triple-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-deco"><img src="https://tsujihan.kingoshou.com/images/common/index/about_deco.png" alt=""></div>
+            </div>
+        </section>
+                <section class="sect2">
+            <div class="container">
+                <div class="news-sect">
+                    <a href="https://tsujihan.kingoshou.com/news" class="ibtn more">more</a>
+                    <div class="sect-title"><span>NEWS<h2>最新消息</h2></span></div>
+                    <ul class="news-list list-h">
+                                                <li class="item wow fadeIn" data-wow-delay="0.1s">
+                            <a class="box" href="https://tsujihan.kingoshou.com/news_detail/67" title="山海和牛火鍋">
+                                                                <figure class="pic"><img src="https://tsujihan.kingoshou.com/images/common/default/news.jpg"  width="321" height="214"  itemprop="image"  alt="" title=""   /></figure>
+                                <div class="txt">
+                                    <time class="date" datetime="2026-11-17">2026-11-17</time>
+                                    <div class="name">山海和牛火鍋</div>
+                                    <span class="border"></span>
+                                    <div class="description"></div>
+                                </div>
+                            </a>
+                        </li>
+                                                <li class="item wow fadeIn" data-wow-delay="0.3s">
+                            <a class="box" href="https://tsujihan.kingoshou.com/news_detail/66" title="油品安全聲明公告">
+                                                                <figure class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20260714232303cgurf1.jpg"  width="321"  itemprop="image"  alt="" title="" /></figure>
+                                <div class="txt">
+                                    <time class="date" datetime="2026-07-14">2026-07-14</time>
+                                    <div class="name">油品安全聲明公告</div>
+                                    <span class="border"></span>
+                                    <div class="description"></div>
+                                </div>
+                            </a>
+                        </li>
+                                                <li class="item wow fadeIn" data-wow-delay="0.5s">
+                            <a class="box" href="https://tsujihan.kingoshou.com/news_detail/64" title="寵粉感謝祭 活動Q&A">
+                                                                <figure class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20250514191031a0pdh1.jpg"  width="321"  itemprop="image"  alt="" title="" /></figure>
+                                <div class="txt">
+                                    <time class="date" datetime="2025-05-14">2025-05-14</time>
+                                    <div class="name">寵粉感謝祭 活動Q&A</div>
+                                    <span class="border"></span>
+                                    <div class="description"></div>
+                                </div>
+                            </a>
+                        </li>
+                                                <li class="item wow fadeIn" data-wow-delay="0.7s">
+                            <a class="box" href="https://tsujihan.kingoshou.com/news_detail/65" title="寵粉感謝祭 注意事項">
+                                                                <figure class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20250514191320zrjuq1.jpg"  width="321"  itemprop="image"  alt="" title="" /></figure>
+                                <div class="txt">
+                                    <time class="date" datetime="2025-05-14">2025-05-14</time>
+                                    <div class="name">寵粉感謝祭 注意事項</div>
+                                    <span class="border"></span>
+                                    <div class="description"></div>
+                                </div>
+                            </a>
+                        </li>
+                                            </ul>
+                </div>
+            </div>
+        </section>
+                <div class="bg">
+                    <section class="sect3">
+                <div class="container">
+                    <div class="products-sect">
+                        <div class="sect-title"><span>CUISINE</span><h2>嚐鮮</h2></div>
+                        <div class="products-list-box">
+                            <ul class="products-list list-h type1">
+                                                                <li class="item wow fadeInUp" data-wow-delay="0.1s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/12" class="pic"><img src="https://tsujihan.kingoshou.com/images/common/default/products.jpg"  width="321" height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/12">【完整菜單】</a></div>
+                                            <div class="description">一口四季，萬鮮匯聚</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="0.3s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/1" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20190218180901tx7xu1.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/1">-限量-【特上】套餐</a></div>
+                                            <div class="description">嚴選頂級北海道馬糞海膽以及魚卵華麗滿鋪，極致奢華的海鮮珠寶盒
+
+</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="0.5s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/23" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20210426095746qrhr81.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/23">【完整酒單】</a></div>
+                                            <div class="description">給懂品飲的你</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="0.7s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/2" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_201902181812212awvx1.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/2">【松】套餐</a></div>
+                                            <div class="description">海膽口感滑順，感受海鮮珠寶盒的豐富味蕾饗宴</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="0.9s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/3" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20190218175507z55vk1.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/3">【竹】套餐</a></div>
+                                            <div class="description">嚴選新鮮蟹肉，口感細緻飽滿，嚐盡大海鮮甜滋味</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="1.1s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/4" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_201902181811177lr3u1.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/4">【梅】套餐</a></div>
+                                            <div class="description">精選七種頂級海鮮，獨創黃金比例海鮮珠寶盒</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="1.3s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/30" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20250505145014tyvq31.png"  width="321"  itemprop="image"  alt="" title="" /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/30">【極。黑鮪魚丼】套餐</a></div>
+                                            <div class="description">嚴選空運日本黑鮪魚TORO大腹，油脂豐厚、色澤粉嫩、口感細膩滑順、入口即化。饕客最愛的高級刺身部位。搭配赤紅蝦、鮭魚與鮪魚泥，多層次口感一次滿足。</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                                <li class="item wow fadeInUp" data-wow-delay="1.5s">
+                                    <div class="box">
+                                                                                <div class="pic-box">
+                                            <a href="https://tsujihan.kingoshou.com/products_detail/7" class="pic"><img src="https://tsujihan.kingoshou.com/upload/t_20180711172155kceos1.jpg"  height="321"  itemprop="image"  alt="" title=""   /></a>
+                                        </div>
+                                        <div class="txt">
+                                            <div class="name"><a href="https://tsujihan.kingoshou.com/products_detail/7">【一品】</a></div>
+                                            <div class="description">美味搭配隨心選，頂級奢華不設限</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                                            </ul>
+                             <a href="https://tsujihan.kingoshou.com/products" class="btn-common view-more is-black">
+                                <p class="view-more-txt is-first">
+                                    <span>VIEW MORE</span>
+                                    <i class="ico-arw"></i>
+                                </p>
+                                <p class="view-more-txt is-second">
+                                    <i class="ico-arw"></i>
+                                    <span>VIEW MORE</span>
+                                </p>
+                                <div class="panel panel-black is-first"></div>
+                                <div class="panel panel-white is-second"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+                                <section class="sect4">
+                <div class="container">
+                    <div class="sect-title wow flipInX"><img src="https://tsujihan.kingoshou.com/images/common/index/branch_title.png" alt=""><span>SITE</span><h2>店鋪指南</h2></div>
+                    <div id="tabs" class="album-list">
+                        <ul class="list">
+                                                        <li><a href="#tabs-0">微風信義店</a><span></span></li>
+                                                    </ul>
+                                                <div class="row clearfix" id="tabs-0">
+                            <div class="col col1">
+                               <figure class="pic">
+                                    <a class="box open-album" href="#" title="微風信義店">
+                                                                                <figure class="pic"><img src="https://tsujihan.kingoshou.com//upload/t_201807131520231mu981.jpg"  itemprop="image" alt="" title=""   /></figure>
+                                    </a>
+                                                                        <a class="fancybox" href="https://tsujihan.kingoshou.com/upload/2018071315234471.jpg" title="" alt="" data-intro=""></a>
+                                                                        <a class="fancybox" href="https://tsujihan.kingoshou.com/upload/2018071315222973.jpg" title="" alt="" data-intro=""></a>
+                                                                        <a class="fancybox" href="https://tsujihan.kingoshou.com/upload/2018071315222672.jpg" title="" alt="" data-intro=""></a>
+                                                                        <a class="fancybox" href="https://tsujihan.kingoshou.com/upload/2018071315222171.jpg" title="" alt="" data-intro=""></a>
+                                                                        <a class="fancybox" href="https://tsujihan.kingoshou.com/upload/201807131520231mu981.jpg" title="" alt="" data-intro=""></a>
+                                                                    </figure>
+                            </div>
+                            <div class="col col2">
+                               <div class="name">微風信義店</div>
+                                <div class="description">
+                                    <p><span>營業時間：</span><i>周日到周三 11:00-21:30 最後點餐20:30  周四到週六 11:00-22:00 最後點餐21:00</i></p>                                    <p><span>電話：</span><i>02 2722 1427</i></p>                                                                                                            <p><span>地址：</span><i>台北市信義區忠孝東路五段68號4F</i></p>                                                                        <a href="https://goo.gl/maps/xtx7iJXBFKvttXBB9" class="btn-common btn-common2 view-more is-black" target="_blank" rel="noopener">
+                                        <p class="view-more-txt is-first">
+                                            <span>Google 地圖</span>
+                                            <i class="ico-arw2"></i>
+                                        </p>
+                                        <p class="view-more-txt is-second">
+                                            <i class="ico-arw2"></i>
+                                            <span>Google 地圖</span>
+                                        </p>
+                                        <div class="panel panel-black is-first"></div>
+                                        <div class="panel panel-white is-second"></div>
+                                    </a>
+                                                                    </div>
+                            </div>
+                        </div>
+                                        </div>
+                </div>
+            </section>
+                    </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+    <div class="col col1">
+        <div class="title">NAVIGATION</div>
+        <div class="site-map">
+            <ul class="list-v">
+                <li><a href="https://tsujihan.kingoshou.com/about/13">起源</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/news/all/1>">聞鮮</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/products/all/1">嚐鮮</a>
+                <li><a href="https://tsujihan.kingoshou.com/branch/all/1">店鋪指南</a></li>
+                <li><a href="https://lin.ee/9omjQg0" target="_blank">會員專區</a></li>                                            </ul>
+            <ul class="list-v">
+            </a></li>
+                <li><a href="https://tsujihan.kingoshou.com/disclaimer">免責聲明</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/terms">使用條款</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/index">回到首頁</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col col2">
+        <div class="title">CONTACT US</div>
+        <div class="site-info">
+            <p><b>PHONE&nbsp;</b><span class="txt addr">04-2395-8081</span><br />
+<br />
+<b>ADDRESS&nbsp;</b><span class="txt addr">臺中市太平區新光路62號2樓</span></p>
+        </div>
+    </div>
+    <div class="col col3">
+        <div class="follow">
+            <ul class="share list-inline">
+    <li><button class="btn facebook" onclick="shareToFacebook()" title="分享至Facebook"><i class="ic-facebook"></i></button></li>
+    <li><button class="btn google" onclick="shareToGoogle()" title="分享至Google+"><i class="ic-google-plus"></i></button></li>
+    <li><button class="btn twitter" onclick="shareToTwitter()" title="分享至Twitter"><i class="ic-twitter"></i></button></li>
+</ul>            <div class="qrcode"><br />
+<strong><a href="https://www.facebook.com/tsujihan"><span style="color:#ffffff;">TSUJIHAN台灣官方粉絲團頁面</span></a></strong></div>
+        </div>
+        <div class="copyright-box">
+            <p class="copyright" itemprop="copyrightHolder">
+                Copyright © 日本橋海鮮丼つじ半(Tsujihan) All Rights Reserved.<span class="author" itemprop="author">
+                            </span>
+            </p>
+        </div>
+    </div>
+</div>
+    </footer>
+</div>
+<div class="floating top-hide">
+
+    <a href="#" class="ibtn gotop" title="TOP">TOP</a>
+
+</div>
+<div id="mobile-fixed">
+    <ul>
+        <li><span class="btn toggle-mmenu toggleBtn" data-toggletag="mmenu-open"><i class="ic ic-m-menu"></i></span></li>
+                        <li><a href="https://tsujihan.kingoshou.com/contact"><i class="ic ic-m-contact"></i></a></li>
+                        <li><a href="https://tsujihan.kingoshou.com/"><i class="ic ic-m-home"></i></a></li>
+    </ul>
+</div>
+ <span class="btn toggle-mmenu-cover toggleBtn" data-toggletag="mmenu-open"></span>
+<div id="mobile-menu">
+    <div class="language-menu">
+                <span class="btn toggle-mmenu-close toggleBtn" data-toggletag="mmenu-open"><i class="ic ic-m-close"></i></span>
+    </div>
+    <div class="main-menu">
+                <ul class="menu list-inline">
+    <li><a href="https://tsujihan.kingoshou.com/about/13">起源</a><ul>        <li><a href="https://tsujihan.kingoshou.com/about/13">頂級食材</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/14">獨創吃法</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/9">優雅空間</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/6">品牌介紹</a></li>
+                <li><a href="https://tsujihan.kingoshou.com/about/1">品牌起源</a></li>
+        </ul>    </li>
+    <li><a href="https://tsujihan.kingoshou.com/news/all/1">聞鮮</a>
+    <ul><li class="hover-on" ><a href="https://tsujihan.kingoshou.com/news/7.htm">最新活動</a></li></ul></li>
+    <li><a href="https://tsujihan.kingoshou.com/products/all/1">嚐鮮</a>
+        <ul>
+            <li><a href="https://tsujihan.kingoshou.com/original">獨創吃法</a>
+            </li>
+            <li><a href="https://tsujihan.kingoshou.com/products/all/1">餐點介紹</a>
+                            </li>
+            <li><a href="https://tsujihan.kingoshou.com/original2">頂級食材</a></li>
+        </ul>
+    </li>
+    <li><a href="https://tsujihan.kingoshou.com/branch/all/1">店鋪指南</a></li>
+            <li><a href="https://lin.ee/9omjQg0" target="_blank">會員專區</a></li>        <li><a href="https://tsujihan.kingoshou.com/disclaimer">免責聲明</a></li>
+    <li><a href="https://tsujihan.kingoshou.com/terms">使用條款</a></li>
+</ul>    </div>
+    <div class="share-menu">
+        <ul class="share list-inline">
+    <li><button class="btn facebook" onclick="shareToFacebook()" title="分享至Facebook"><i class="ic-facebook"></i></button></li>
+    <li><button class="btn google" onclick="shareToGoogle()" title="分享至Google+"><i class="ic-google-plus"></i></button></li>
+    <li><button class="btn twitter" onclick="shareToTwitter()" title="分享至Twitter"><i class="ic-twitter"></i></button></li>
+</ul>    </div>
+</div><script async src="https://design.newscanshared.com/js/jquery.scrollTo/jquery.scrollTo.min.js"></script>
+<script src="https://design.newscanshared.com/js/basic.js"></script>
+
+<script src="https://tsujihan.kingoshou.com/scripts/main.js"></script>
+<link href="https://tsujihan.kingoshou.com/scripts/system/alertify.js-0.3.11/alertify.core.css" rel="stylesheet">
+<link href="https://tsujihan.kingoshou.com/scripts/system/alertify.js-0.3.11/alertify.default.css" rel="stylesheet">
+<script src="https://tsujihan.kingoshou.com/scripts/system/alertify.js-0.3.11/alertify.min.js"></script>
+<script type="text/javascript">
+    function reset () {
+        alertify.set({
+            labels : {
+                ok     : "確定",
+                cancel : "取消"
+            },
+            delay : 5000,
+            buttonReverse : false,
+            buttonFocus   : "ok"
+        });
+    }
+</script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#Imageid').parent('a').click(function() {
+            $.ajax({
+                type: "get",
+                url:  'https://tsujihan.kingoshou.com/ajax/captcha_show',
+                success: function(msg){
+                    $('#Imageid').parent('a').html(msg);
+                }
+            });
+            return false;
+        });
+    });
+    </script>
+
+<script>
+//     $(document).ready(function() {
+
+//     $('.bmpic').fancybox({
+//         margin: 5,
+//         padding: 0,
+//         // wrapCSS: 'buymore-fancybox',
+//         helpers : {
+//             title: {
+//                 type: 'over',
+//                 position: 'top'
+//             },
+//             overlay : {
+//                 css : {
+//                     'background' : 'rgba(252,253,240,0.9)'
+//                 }
+//             }
+//         },
+//         // afterLoad: function() {
+//         //     this.title = '<a href="' + $(this.element).data("detail-link") + '">商品詳細頁</a> ' + this.title;
+//         // }
+//     });
+
+// });
+</script>
+
+
+
+
+
+<script type="text/javascript">
+	var showtype;
+	$('.btn-box a').on('click',function(){
+	    showtype = location.hash;
+	    var href1 = $(this).attr('href').toString().split("#");
+	    var href = href1[0];
+	    $(this).attr('href',href+showtype);
+	});
+	function changePage() {
+		var page = $('#page_s :selected').val();
+		showtype = location.hash;
+		location.href = page+showtype;
+	}
+</script>
+
+
+
+
+<script type="text/javascript">
+    function checkCartJoin(){
+        $.ajax({
+            type: "POST",
+            data: {csrf_test_name: csrf_value},             url: "https://tsujihan.kingoshou.com/ajax/checkCartJoin",
+            success: function(data){
+                if(data=='1'){                    // 首次購物成為會員
+                    $.fancybox({
+                        margin: 5,
+                        padding: 5,
+                        width: 750,
+                        href: 'https://tsujihan.kingoshou.com/cart/login',
+                        maxWidth: '100%',
+                        type: 'iframe',
+                        helpers: {
+                            overlay : {
+                                css : {
+                                    'background' : 'rgba(255,251,238,0.8)'
+                                }
+                            }
+                        }
+                    });
+                }else if(data=='2'){                    location.href = "https://tsujihan.kingoshou.com/member/login/cart";
+                }else{
+                    location.href = "https://tsujihan.kingoshou.com/cart";
+                }
+            }
+        });
+    }
+</script>
+
+
+<script language="javascript" >
+function check(obj){       
+    obj.value = obj.value.replace(/[　]+/g,   "");       
+    // var re=/[^\u4e00-\u9fa5a-zA-Z0-9-_–－~～?？,，/／()（）\s]/;
+    // var re=/[^\u4e00-\u9fa5a-zA-Z0-9-_–－~～/／()（）\s]/;
+    var re=/[^\u4e00-\u9fa5a-zA-Z0-9-_–－~～?？@$&「」|#%^*+=¥£€\[\]\{\}《》,，!！、。;；:：＿.．/／()（）\s]/;
+    if (re.test(obj.value)){
+        //obj.value=""; //訊息錯誤不清空
+        alertify.alert("問題與建議，不能有特殊符號", function (){
+        });
+        return false;
+    }else if(obj.value.match(/http/gi) || obj.value.match(/www/gi)){ // 不區分大小寫
+        //obj.value=""; //訊息錯誤不清空
+        alertify.alert("不能輸入網址", function (){
+        });
+        return false;
+    }
+}
+</script>
+
+                    <script sync src="https://tsujihan.kingoshou.com/scripts/jquery-ui.js"></script>
+<script sync src="https://design.newscanshared.com/js/slick/slick/slick.js"></script>
+<script sync src="https://design.newscanshared.com/js/WOW/dist/wow.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://design.newscanshared.com/js/fancyBox/source/helpers/jquery.fancybox-thumbs.css?v=1.0.7" />
+<script sync src="https://design.newscanshared.com/js/fancyBox/source/jquery.fancybox.pack.js"></script>
+<script sync src="https://tsujihan.kingoshou.com/scripts/album.js"></script>
+<script sync type="text/javascript" src="https://design.newscanshared.com/js/fancyBox/source/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+<script sync src="https://tsujihan.kingoshou.com/scripts/jquery.sticky.js"></script>
+<script async src="https://tsujihan.kingoshou.com/scripts/parallax.min.js"></script>
+<script sync>
+$(document).ready(function(){
+    $('.banner-slider').slick({
+        autoplay: true,
+        autoplaySpeed: 6000,
+        dots: false,
+        arrows: true,
+        pauseOnHover: false,
+    });
+    $('.banner .scroll').click(function(event) {
+        var t = $(this).attr('href');
+        $.scrollTo($(t), 500);
+        return false;
+    });
+});
+new WOW().init();
+if ($(window).width() > 1000) {
+    $(document).ready(function(){
+    $("#sticky").sticky({topSpacing:0});
+    $('a.external').click(function(){
+    var url = $(this).attr('href');
+    $('.mask').fadeIn(250, function(){
+    document.location.href = url;
+    });
+    $("#loader").fadeIn("slow");
+    return false;
+    });
+    });
+}
+</script>
+<script async>
+$( function() {
+$( "#tabs" ).tabs();
+} );
+    </script>
+</body>
+</html>

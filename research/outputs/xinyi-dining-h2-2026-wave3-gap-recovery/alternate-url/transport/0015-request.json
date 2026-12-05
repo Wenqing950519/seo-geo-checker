@@ -1,0 +1,28 @@
+{
+  "run_id": "whitepaper-xinyi-wave3-2026-12-04-recovery-alternate-url",
+  "sequence": 15,
+  "provider": "deepseek",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "reserved_at": "2026-12-04T08:30:01.297Z",
+  "payload": {
+    "model": "deepseek-v4-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You must output valid JSON only. Do not output Markdown or explanatory text."
+      },
+      {
+        "role": "user",
+        "content": "你是研究資料標註員，只能根據提供的網站證據輸出 JSON。\n任務是標準化基本資訊、產業分類、網站結構與內容特徵；不是提出優化建議。\n不得產出 recommendation、action、improvement、rewrite、expected impact 或任何行銷建議。\n證據不足時填 unknown，並降低 confidence；不得從網域名稱猜測。\n輸出格式：\n{\"entity_name\":\"string | unknown\",\"industry\":\"string | unknown\",\"business_scope\":\"string | unknown\",\"geography\":[\"string\"],\"primary_language\":\"string | unknown\",\"page_purpose\":\"string | unknown\",\"structure_summary\":{\"information_architecture\":\"string | unknown\",\"content_format\":[\"string\"],\"schema_types\":[\"string\"],\"js_dependency\":\"low | medium | high | unknown\"},\"observed_content_topics\":[\"string\"],\"evidence_basis\":[\"string\"],\"confidence\":\"low | medium | high\"}\n網站證據：\n{\"url\":\"https://www.haidilao.com/\",\"detected_site_type\":\"restaurant\",\"title\":\"海鸿达（北京）餐饮管理有限公司\",\"description\":\"\",\"h1\":\"\",\"language\":\"\",\"text_excerpt\":\"海鸿达（北京）餐饮管理有限公司 We're sorry but 海底捞 doesn't work properly without JavaScript enabled. Please enable it to continue. 中国 中文 English 关于海底捞 火锅文化 品牌故事 经营理念 品牌理念 品牌愿景 特色服务 社会责任 媒体中心 海底捞美食 锅底 涮菜 新品 捞派特色菜 肉类 河鲜海鲜 丸滑类 蔬菜类 豆面制品类 菌菇类 特色蘸料 小吃甜品 特色饮品 食品安全 海底捞食品安全语录 食品安全决心 组织架构 生产管理 关联企业核查 食品管理公告 欢迎监督 服务中心 门店搜索 联系我们 欢乐卡 海底捞外送 投资者关系 公司治理 招股文件 公告通函 业绩报告 ESG/可持续发展 ESG 报告 相关政策 投资者联络 加入海底捞 门店招聘 加盟合作 海底捞会员 关于会员 成为海底捞会员 使用捞币 会员等级规则 会员权益 会员须知 隐私政策 关于海底捞 火锅文化 品牌故事 经营理念 品牌理念 品牌愿景 特色服务 社会责任 媒体中心 海底捞美食 锅底 涮菜 新品 捞派特色菜 肉类 河鲜海鲜 丸滑类 蔬菜类 豆面制品类 菌菇类 特色蘸料 小吃甜品 特色饮品 食品安全 海底捞食品安全语录 食品安全决心 组织架构 生产管理 关联企业核查 食品管理公告 欢迎监督 服务中心 门店搜索 联系我们 欢乐卡 海底捞外送 投资者关系 公司治理 招股文件 公告通函 业绩报告 ESG/可持续发展 ESG 报告 相关政策 投资者联络 加入海底捞 门店招聘 加盟合作 海底捞会员 关于会员 成为海底捞会员 使用捞币 会员等级规则 会员权益 会员须知 隐私政策 中国 海底捞品牌于1994年创始于四川简阳，自1999年起逐步开拓西安、郑州、北京等市场。2015年开拓台湾地区市场，目前已开业门店16家。2017年进入香港地区市场，已开业门店5家。经历二十多年的发展，海底捞在中国： 入驻城市 160+ 门店 1300+ 查看更多门店 关于海底捞 火锅文化 品牌故事 经营理念 社会责任 媒体中心 海底捞美食 锅底 涮菜 特色蘸料 小吃甜品 特色饮品 食品安全 服务中心 门店搜索 联系我们 欢乐卡 海底捞外送 投资者关系 公司治理 招股文件 公告通函 业绩报告 ESG/可持续发展 投资者联络 加入海底捞 门店招聘 加盟合作 海底捞会员 关于会员 会员权益 会员须知 隐私政策 相关网站 采购招标平台 颐海国际控股有限公司 蜀海供应链 微海公司 关于海底捞 火锅文化 品牌故事 经营理念 社会责任 媒体中心 海底捞美食 锅底 涮菜 特色蘸料 小吃甜品 特色饮品 食品安全 服务中心 门店搜索 联系我们 欢乐卡 海底捞外送 投资者关系 公司治理 招股文件 公告通函 业绩报告 ESG/可持续发展 投资者联络 加入海底捞 门店招聘 加盟合作 海底捞会员 关于会员 会员权益 会员须知 隐私政策 相关网站 采购招标平台 颐海国际控股有限公司 蜀海供应链 微海公司 © 2019 版权所有 海鸿达（北京）餐饮管理有限公司 京ICP备 18016421号-1 京公网安备 11011502003909号 使用条款 海底捞微信公众号 门店搜索 投诉与表扬 扫码下载海底捞APP APP 下载 返回顶部\",\"representative_pages\":[{\"url\":\"https://www.haidilao.com/about/\",\"title\":\"海底捞\",\"h1\":\"\",\"text_excerpt\":\"海底捞 We're sorry but 海底捞 doesn't work properly without JavaScript enabled. Please enable it to continue.\"},{\"url\":\"https://www.haidilao.com/about/culture\",\"title\":\"海底捞\",\"h1\":\"\",\"text_excerpt\":\"海底捞 We're sorry but 海底捞 doesn't work properly without JavaScript enabled. Please enable it to continue.\"},{\"url\":\"https://www.haidilao.com/about/brand\",\"title\":\"海底捞\",\"h1\":\"\",\"text_excerpt\":\"海底捞 We're sorry but 海底捞 doesn't work properly without JavaScript enabled. Please enable it to continue.\"}],\"observed_structure\":{\"title_present\":true,\"h1_present\":false,\"description_present\":false,\"readable_text_length\":1393,\"schema_types\":[],\"sitemap_status\":200,\"crawl_method\":\"browser\"}}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0
+  }
+}

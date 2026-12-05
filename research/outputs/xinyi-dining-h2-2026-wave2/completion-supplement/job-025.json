@@ -1,0 +1,17 @@
+{
+  "id": 25,
+  "input_url": "https://www.joycecafetw.com/",
+  "store_id": "XY-054",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0042-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0042-response.txt",
+  "sequence": 25,
+  "started_at": "2026-11-10T01:24:55.670Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_0b90944a-405d-44c6-8e4a-841382df5037",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:59.567Z"
+}

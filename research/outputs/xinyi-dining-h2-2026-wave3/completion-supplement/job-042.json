@@ -1,0 +1,17 @@
+{
+  "id": 42,
+  "input_url": "https://www.mala.com.tw/",
+  "store_id": "XY-031",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0069-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0069-response.txt",
+  "sequence": 42,
+  "started_at": "2026-12-04T08:08:55.203Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_d91792e4-535b-46cd-892e-35669d5ad169",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:58.588Z"
+}

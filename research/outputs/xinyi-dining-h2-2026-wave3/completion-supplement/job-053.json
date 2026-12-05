@@ -1,0 +1,17 @@
+{
+  "id": 53,
+  "input_url": "https://www.smithandwollensky.com.tw/",
+  "store_id": "XY-033",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0088-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0088-response.txt",
+  "sequence": 53,
+  "started_at": "2026-12-04T08:09:12.375Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_454b5ac0-6e16-41d9-86fa-0dda4ac48fb2",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:15.298Z"
+}

@@ -1,0 +1,115 @@
+{
+  "observation_date_taipei": "2026-12-04",
+  "scope_rows": 147,
+  "original_complete_answers": 72,
+  "original_unavailable_slots": 75,
+  "recovered_original_input_slots": 0,
+  "recovered_alternate_input_slots": 6,
+  "recovery_complete_answers": 6,
+  "remaining_unavailable_slots": 69,
+  "recovery_sites": 2,
+  "direct_retry_candidates": 9,
+  "recovered_store_ids": [
+    "XY-006",
+    "XY-039"
+  ],
+  "original_data_sha256": "d510921a9348de82870e55b0bb348a963457811c6ff59f66a49c53b4e5a8e4a7",
+  "recovery_requests": {
+    "primary_sonar": 12,
+    "deepseek": 3,
+    "complete_sonar": 6,
+    "sonar_cost_usd_reported": 0.06526,
+    "sonar_cost_missing": 0
+  },
+  "december_total_requests": {
+    "primary_sonar": 108,
+    "deepseek": 27,
+    "complete_sonar": 78
+  },
+  "recovery_observations": [
+    {
+      "store_id": "XY-006",
+      "original_url": "https://www.skm.com.tw/",
+      "query_id": "dating-celebration-01",
+      "measured_url": "https://www.skm.com.tw/brand/11129",
+      "fetched_url": "https://www.skm.com.tw/brand/11129",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:05.717Z",
+      "response_id": "resp_aefee953-f235-4ff4-8554-9d40c5166ace",
+      "auto_brand_match": false,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0001-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0001-response.txt"
+    },
+    {
+      "store_id": "XY-006",
+      "original_url": "https://www.skm.com.tw/",
+      "query_id": "gathering-general-01",
+      "measured_url": "https://www.skm.com.tw/brand/11129",
+      "fetched_url": "https://www.skm.com.tw/brand/11129",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:07.245Z",
+      "response_id": "resp_6372d3d4-779d-4cfd-9208-e11365fb35bf",
+      "auto_brand_match": false,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0002-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0002-response.txt"
+    },
+    {
+      "store_id": "XY-006",
+      "original_url": "https://www.skm.com.tw/",
+      "query_id": "hotpot-bbq-01",
+      "measured_url": "https://www.skm.com.tw/brand/11129",
+      "fetched_url": "https://www.skm.com.tw/brand/11129",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:08.749Z",
+      "response_id": "resp_f53fb519-8599-45ac-bea7-14e79908c717",
+      "auto_brand_match": true,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0003-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0003-response.txt"
+    },
+    {
+      "store_id": "XY-039",
+      "original_url": "https://www.paradisegp.com/",
+      "query_id": "dating-celebration-01",
+      "measured_url": "https://www.paradisegp.com/tc/tw/",
+      "fetched_url": "https://www.paradisegp.com/tc/tw/",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:10.438Z",
+      "response_id": "resp_6dbd7c35-29f9-4afa-b1cc-238d182af29c",
+      "auto_brand_match": false,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0004-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0004-response.txt"
+    },
+    {
+      "store_id": "XY-039",
+      "original_url": "https://www.paradisegp.com/",
+      "query_id": "gathering-general-01",
+      "measured_url": "https://www.paradisegp.com/tc/tw/",
+      "fetched_url": "https://www.paradisegp.com/tc/tw/",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:11.941Z",
+      "response_id": "resp_1eb0e9f6-a307-4e96-a50b-81e9a9cd6ba3",
+      "auto_brand_match": false,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0005-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0005-response.txt"
+    },
+    {
+      "store_id": "XY-039",
+      "original_url": "https://www.paradisegp.com/",
+      "query_id": "hotpot-bbq-01",
+      "measured_url": "https://www.paradisegp.com/tc/tw/",
+      "fetched_url": "https://www.paradisegp.com/tc/tw/",
+      "type": "alternate_input_recovery",
+      "requested_at": "2026-12-04T08:30:13.449Z",
+      "response_id": "resp_f52781dd-a70d-44c1-a3b5-6e0325189dd2",
+      "auto_brand_match": false,
+      "auto_official_citations": [],
+      "request_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0006-request.json",
+      "response_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/completion/transport/0006-response.txt"
+    }
+  ]
+}

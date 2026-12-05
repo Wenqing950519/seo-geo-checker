@@ -1,0 +1,17 @@
+{
+  "id": 57,
+  "input_url": "https://www.texasroadhouse.com.tw/",
+  "store_id": "XY-013",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0094-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0094-response.txt",
+  "sequence": 57,
+  "started_at": "2026-12-04T08:09:18.739Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_83b1f12e-9a34-4f40-b622-98f5182adfd0",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:21.861Z"
+}

@@ -1,0 +1,17 @@
+{
+  "id": 38,
+  "input_url": "https://www.mortons.com/",
+  "store_id": "XY-042",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0063-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0063-response.txt",
+  "sequence": 38,
+  "started_at": "2026-11-10T01:25:17.896Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_1084cf9f-38b2-4011-9740-2c09b6e6de96",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:20.650Z"
+}

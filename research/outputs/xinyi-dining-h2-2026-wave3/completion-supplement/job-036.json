@@ -1,0 +1,17 @@
+{
+  "id": 36,
+  "input_url": "https://www.karenteppanyaki.com/",
+  "store_id": "XY-037",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0059-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0059-response.txt",
+  "sequence": 36,
+  "started_at": "2026-12-04T08:08:45.892Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_e597241b-313c-469e-bdb6-5d1f4dc659a8",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:49.038Z"
+}

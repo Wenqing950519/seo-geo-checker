@@ -1,0 +1,17 @@
+{
+  "id": 40,
+  "input_url": "https://www.ricebar.com.tw/",
+  "store_id": "XY-061",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0067-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0067-response.txt",
+  "sequence": 40,
+  "started_at": "2026-11-10T01:25:21.201Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_8cadc2dc-f8cc-44b6-a7fd-8942ee8cd2f4",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:24.684Z"
+}

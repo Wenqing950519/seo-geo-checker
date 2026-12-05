@@ -1,0 +1,158 @@
+[
+  {
+    "original_url": "https://www.hostshabu.com/",
+    "status": "replacement_page_requires_review",
+    "finding": "餐廳首頁、原核准門市頁及菜單頁直接重查均為 HTTP 404。寶麗廣塲同店專頁回傳 200，可確認 BELLAVITA 店，已列為不同網域的候選頁。",
+    "candidate_replacement_url": "https://www.bellavita.com.tw/cht/store.php?d=95",
+    "sources": ["https://www.bellavita.com.tw/cht/store.php?d=95"]
+  },
+  {
+    "original_url": "https://www.irelandspotato.com.tw/",
+    "status": "replacement_page_requires_review",
+    "finding": "舊網域的 HTTP 和 HTTPS 均無法解析。威秀官方商場頁確認信義威秀的「威爾森龍蝦＆愛爾蘭瘋薯」，可作不同網域的候選店點來源。",
+    "candidate_replacement_url": "https://www.vscinemas.com.tw/mall/detail.aspx?A=142",
+    "sources": ["https://www.vscinemas.com.tw/mall/detail.aspx?A=142"]
+  },
+  {
+    "original_url": "https://www.jkstudio.tw/",
+    "status": "branch_evidence_conflict",
+    "finding": "www 網址未通過 TLS。無 www 的品牌頁可開啟，現行法式餐酒館頁渲染後列的是大直忠泰店。官方 LINE 仍列台北信義店，信義店現況保留待核。",
+    "sources": ["https://jkstudio.tw/french", "https://page.line.me/976laloy"]
+  },
+  {
+    "original_url": "https://www.meatlove.tw/",
+    "status": "crawl_content_unavailable",
+    "finding": "原網址導到已核准的無 www 入口，直接 HTTP 只有標題和訂位頁字樣。兩個網址經渲染仍無可用正文。官方 LINE 可確認信義店。",
+    "sources": ["https://meatlove.tw/", "https://page.line.me/ord2456o"]
+  },
+  {
+    "original_url": "https://www.orangeshabu.com/",
+    "status": "crawl_content_unavailable",
+    "finding": "原入口與核准 A9 門市頁均回傳 200，但 A9 頁直接抓取只有品牌標題。兩頁的公開網頁渲染均未取得內容。A9 店地址可由外貿協會活動資料及訂位頁交叉確認。",
+    "sources": ["https://orangeshabu.com/zh-TW/store/store_A9", "https://mice.meettaiwan.com/meettaiwan/bizfun/file/02_Restaurantdiscountplan.pdf#page=26"]
+  },
+  {
+    "original_url": "https://www.shilingshabu.com/",
+    "status": "replacement_page_requires_review",
+    "finding": "HTTPS 握手失敗，核准 HTTP 入口回傳 404。台北 101 舊官方商場頁此次只顯示導覽框架，訂位頁仍列市府路 45 號 4 樓，供確認替代來源。",
+    "sources": ["https://www.taipei-101.com.tw/tw/food/content/bf675a1f-390f-46d5-b18d-e00fe9662d27", "https://www.opentable.com.tw/restaurant/profile/178826"]
+  },
+  {
+    "original_url": "https://www.snmfood.com.tw/",
+    "status": "branch_evidence_conflict",
+    "finding": "舊網域無法解析。微風現行找到的同品牌專頁標的是微風南京 B2，原名冊的微風松高店缺少可核對的當期專頁。",
+    "sources": ["https://www.breeze.com.tw/stores/804", "https://www.breeze.com.tw/zh_tw/branches/007"]
+  },
+  {
+    "original_url": "https://www.timhowan.com.tw/",
+    "status": "branch_evidence_conflict",
+    "finding": "根網址與核准分店網址均逾時。新光三越與集團公開資料都將目前所列的台北信義店放在 A8，原名冊記為 A4，需先確認遷址或名冊誤差。",
+    "sources": ["https://rsv.skm.com.tw/groups/skm-xinyi/companies/-KsqdgucSUzcmpa7IFO4/restaurants/-Ksqdgvm0f83hvgmwRCR/takeout", "https://www.long-terng.com.tw/store/%E6%B7%BB%E5%A5%BD%E9%81%8B%E5%8F%B0%E7%81%A3-timhowan-taiwan/"]
+  },
+  {
+    "original_url": "https://www.tsujihan.com.tw/",
+    "status": "replacement_page_requires_review",
+    "finding": "原網站的 www 與無 www 網址均無法解析。集團現行品牌頁直接查得 HTTP 200，明列微風信義店及忠孝東路五段 68 號 4 樓，已列為不同網域候選。",
+    "candidate_replacement_url": "https://tsujihan.kingoshou.com/",
+    "sources": ["https://tsujihan.kingoshou.com/"]
+  },
+  {
+    "original_url": "https://www.bellavita.com.tw/",
+    "status": "replacement_page_requires_review",
+    "finding": "已核准的 d=94 跳到樓層總覽。寶麗廣塲另有列出信義區松仁路 28 號 5 樓的侯布雄餐廳頁，待核准專頁。",
+    "sources": ["https://www.bellavita.com.tw/cht/floor.php", "https://www.bellavita.com.tw/dining/Latelierdejoelrobuchontaipei.php/cloverbellavita.php"]
+  },
+  {
+    "original_url": "https://www.breeze.com.tw/",
+    "status": "replacement_page_requires_review",
+    "finding": "心潮飯店舊核准頁回傳 404。微風新頁回傳 200，明列微風信義 2F，待核准新版路徑。",
+    "candidate_replacement_url": "https://www.breeze.com.tw/zh_tw/stores/5078",
+    "sources": ["https://www.breeze.com.tw/zh_tw/stores/5078"]
+  },
+  {
+    "original_url": "https://www.chunshuitang.com.tw/",
+    "status": "multiple_branches_require_review",
+    "finding": "原根網址對應兩筆受審店點，兩個舊專頁均回傳 404。現行官方門市目錄可供逐店點釐清。",
+    "sources": ["https://www.chunshuitang.com.tw/location/taiwan/"]
+  },
+  {
+    "original_url": "https://www.dannycompany.com.tw/",
+    "status": "replacement_page_requires_review",
+    "finding": "原核准的 www 專頁無法解析。官方無 www 入口仍列 Top Cap，官方專頁及聯絡資訊指向信義 A4。可確認品牌和店點，實際採樣入口仍待核對。",
+    "sources": ["https://dannycompany.com.tw/", "https://www.dannycompany.com.tw/home/top-cap-steakhouse/"]
+  },
+  {
+    "original_url": "https://www.dintaifung.com.tw/",
+    "status": "multiple_branches_require_review",
+    "finding": "原根網址共用於 101 與 A13 兩筆。兩個核准舊網址均為 404，官方門市總覽仍分別列出兩店。",
+    "sources": ["https://www.dintaifung.com.tw/store.php"]
+  },
+  {
+    "original_url": "https://www.dt101.com.tw/",
+    "status": "multiple_branches_require_review",
+    "finding": "隨意鳥 101、DA ANTONIO 在名冊共用同一個精確網址，該址此次也未完成 TLS 握手。台北 101 有各品牌資料，可作分店頁複核，仍須確定根網址對應。",
+    "sources": ["https://www.taipei-101.com.tw/tw/eventcontent/e20240320001-2025-International-VIP-Card-Exclusive-Benefits", "https://www.taipei-101.com.tw/tw/shopping/cobrandedcards?fid=9898"]
+  },
+  {
+    "original_url": "https://www.elite-concepts.com/",
+    "status": "replacement_page_requires_review",
+    "finding": "夜上海舊核准頁跳到集團首頁。集團的新品牌頁回傳 200，列明新光三越信義 A4 5 樓，待核准新路徑。",
+    "candidate_replacement_url": "https://www.elite-concepts.com/zh-hk/our-concepts/taipei/ye-shanghai/",
+    "sources": ["https://www.elite-concepts.com/zh-hk/our-concepts/taipei/ye-shanghai/"]
+  },
+  {
+    "original_url": "https://www.haidilao.com/",
+    "status": "recovery_reached_group_home",
+    "finding": "微風官方頁確認南山店。已核准的台灣入口回傳 JavaScript 提示，實際主批次讀取的是集團首頁。三筆 260 token 回答均截斷，保留原始請求與回應，三個位置仍缺完整店點觀測。",
+    "candidate_replacement_url": "https://www.breeze.com.tw/zh_tw/stores/7130",
+    "sources": ["https://www.haidilao.com/tw/", "https://www.breeze.com.tw/zh_tw/stores/7130"]
+  },
+  {
+    "original_url": "https://www.humblehousehotels.com/",
+    "status": "restaurant_space_changed",
+    "finding": "La Farfalla 核准頁導到酒店首頁。酒店公告六樓餐飲空間升級工程，原 La Farfalla 與 The Terrace 有新的營運安排。舊店點保留缺測，待依公告核對店點承接關係。",
+    "sources": ["https://www.humblehousehotels.com/zh-tw/", "https://www.humblehousehotels.com/zh-tw/websev?cat=annc&subcat=12"]
+  },
+  {
+    "original_url": "https://www.hyatt.com/",
+    "status": "multiple_branches_require_review",
+    "finding": "同一根網址對應台北君悅七個餐廳。七個核准專頁本次皆回傳 HTTP 429，保留各店點與狀態。",
+    "sources": ["https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining"]
+  },
+  {
+    "original_url": "https://www.lemeridien-taipei.com/",
+    "status": "multiple_branches_require_review",
+    "finding": "原根網址同時對應探索廚房與寒舍食譜。兩個核准專頁可連線，仍有兩筆店點可配對，保留共同根網址的三題缺測。",
+    "sources": ["https://www.lemeridien-taipei.com/websev?cat=restaurant&id=5", "https://www.lemeridien-taipei.com/websev?cat=restaurant&id=2"]
+  },
+  {
+    "original_url": "https://www.marriott.com/",
+    "status": "official_temporary_closure",
+    "finding": "核准頁導到 W Taipei 餐飲總覽。酒店公告紫艷中餐廳因整修暫停營業，預計 2027 年 6 月恢復。",
+    "sources": ["https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/"]
+  },
+  {
+    "original_url": "https://www.paradisegp.com/",
+    "status": "reviewed_alternate_attempted",
+    "finding": "原核准的集團台灣頁在正文提供樂天皇朝品牌資訊。微風官方櫃位頁確認信義店，使用既有核准頁進行補測。",
+    "sources": ["https://www.paradisegp.com/tc/tw/", "https://www.breeze.com.tw/stores/698"]
+  },
+  {
+    "original_url": "https://www.shinyeh.com.tw/",
+    "status": "multiple_branches_require_review",
+    "finding": "原根網址含欣葉台菜與欣葉日本料理。台菜舊網址現指向創始店，官方另有信義 A9 分店頁。日本料理舊網址指向品牌首頁，這次顯示松山、中正與桃園的門市。",
+    "sources": ["https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=3&Id=5", "https://www.shinyeh.com.tw/MyLinks/ReservationsLinkList/?embed=1&view=text"]
+  },
+  {
+    "original_url": "https://www.skm.com.tw/",
+    "status": "reviewed_alternate_attempted",
+    "finding": "已核准的樂軒松阪亭品牌頁回傳 200，明列台北信義新天地 A4 6F，選入補測。",
+    "sources": ["https://www.skm.com.tw/brand/11129"]
+  },
+  {
+    "original_url": "https://www.thaitown.com.tw/",
+    "status": "branch_evidence_conflict",
+    "finding": "瓦城舊核准網頁直接回傳通用分店標題，瀏覽器最終導到品牌首頁。本次未能找出可確認台北統一時代店的已核准門市頁。",
+    "sources": ["https://www.thaitown.com.tw/store/1"]
+  }
+]

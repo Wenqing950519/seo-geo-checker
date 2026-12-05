@@ -1,0 +1,17 @@
+{
+  "id": 66,
+  "input_url": "https://www.woolloomooloo.tw/",
+  "store_id": "XY-030",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0109-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0109-response.txt",
+  "sequence": 66,
+  "started_at": "2026-11-10T01:26:06.845Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_83d333f4-dfce-44f5-8105-905f30a45662",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:26:09.774Z"
+}

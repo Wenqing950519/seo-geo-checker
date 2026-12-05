@@ -1,0 +1,17 @@
+{
+  "id": 33,
+  "input_url": "https://www.kanpaiclassic.com.tw/",
+  "store_id": "XY-024",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0054-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0054-response.txt",
+  "sequence": 33,
+  "started_at": "2026-12-04T08:08:41.010Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_d058e452-a4d9-4598-85c0-d9a1e11c7bf5",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:44.262Z"
+}

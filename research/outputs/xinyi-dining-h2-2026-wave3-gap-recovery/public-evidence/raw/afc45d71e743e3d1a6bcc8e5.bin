@@ -1,0 +1,326 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+	分店資訊 | 欣葉國際餐飲集團
+</title><meta name="format-detection" content="telephone=no" /><meta name="theme-color" content="#E5A600" /><meta name="description" /><meta name="keywords" />
+    
+
+    <!--css-->
+    <link rel="stylesheet" href="stylesheets/style.css" />
+
+    <!-- icon -->
+    <link rel="apple-touch-icon" href="imgs/apple-touch-icon.png" /><link rel="shortcut icon" href="imgs/favicon.ico" />
+
+    <!-- script -->
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+
+    <!--[if lt IE 9]>
+<script src="js/html5shiv.js"></script>
+<script src="js/respond.min.js"></script>
+<![endif]-->
+
+    
+    <style>
+        .store p span {
+            display: inline-block;
+        }
+
+        .store p a {
+            color: blue;
+        }
+
+        .store p {
+            text-align: left;
+        }
+    </style>
+
+
+    <style>
+        /*如果螢幕寬度為1600px以下*/
+        @media screen and (max-width: 1600px) {
+            .logo {
+                padding: 5px 30px 0px 30px;
+            }
+
+            .global-nav > ul a {
+                padding: 5px 40px;
+            }
+        }
+    </style>
+<meta property="og:title" content="欣葉台菜-創始店-台北市中山區" /><meta property="og:description" content="地址：台北市中山區雙城街34-1號電話：02-2596-3255傳真：02-2595-6013座位：450位包廂：12間,可容納10-70位喜宴：可容納桌數33桌營業時間：11:00-21:30(最..." /><meta property="og:image" content="https://www.shinyeh.com.tw/UploadFolder/file/fileUpload/345bce37-d7ba-42ad-8346-c040158c81fc.jpg" /><meta property="og:image:width" content="830" /><meta property="og:image:height" content="900" /><meta property="og:url" content="https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=1&amp;Id=1" /><meta property="og:type" content="website" /></head>
+<body>
+    <form method="post" action="./Store.aspx?BrandId=1&amp;Id=1" id="form1" style="width: 100%; height: 100%;">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+
+<script src="/ScriptResource.axd?d=vctAlhmpZRBG20j76otBxfuM2s5RK7uynyl4RN7WGCVkc_fvh2xT3uKylqMtAixwLkz6Bneav6a7X0GfC6lnzXkHxORYG5yKUKmS6C5RQ7SfGPZ8Ca69dxl_tLax78Pxq_TEH8GHoMM27Nxrfe73frUNxFZJfxgAjVoLp53saBWx76mZ0&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="AF7E1322" />
+        
+
+        <div id="preloader">
+            <div class="loading-bar"></div>
+        </div>
+        <header>
+            <div class="inner">
+                <input type="checkbox" id="mobile_menu" />
+                <label for="mobile_menu"><span></span></label>
+                <a id="hypIndex" class="logo" href="Index.aspx?BrandId=1"><img id="imgLogo" src="../../../UploadFolder/file/fileUpload/a28984d4-3e25-4796-806b-928ccee453bc.png" /></a>
+                <div class="mobile_dropdown">
+                    <nav class="global-nav">
+                        <ul>
+                            <li>
+                                <a id="hypAbout" href="About.aspx?BrandId=1">關於我們</a></li>
+                            <li>
+                                <a id="hypNews" href="News.aspx?BrandId=1">活動訊息</a></li>
+                            <li class="more">
+                                <a href="#">分店資訊<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        
+                                                <li>
+                                                    <a id="rpStore_hypStore_0" href="Store.aspx?BrandId=1&amp;Id=1">欣葉台菜-創始店-台北市中山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_1" href="Store.aspx?BrandId=1&amp;Id=3">南西店-台北市中山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_2" href="Store.aspx?BrandId=1&amp;Id=4">忠孝店-台北市大安區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_3" href="Store.aspx?BrandId=1&amp;Id=5">信義A9店-台北市信義區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_4" href="Store.aspx?BrandId=1&amp;Id=6">廈門店-廈門市思明區</a></li>
+                                            
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <a id="hypMenu" href="Menu.aspx?BrandId=1">美味佳餚</a></li>
+                            <li id="liEvent">
+                                <a id="hypEvent" href="BanquetMenu.aspx?BrandId=1">宴會方案</a></li>
+                            <li class="more">
+                                <a href="#">線上訂位<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        
+                                                <li>
+                                                    <a id="rpStore2_hypStore_0" href="https://www.tablecheck.com/shops/shin-yeh-main-restaurant/reserve" target="_blank">欣葉台菜-創始店-台北市中山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore2_hypStore_1" href="https://inline.app/booking/-Ksq_zKmqbP-1vmdhETc%3Ainline-live-shinyeh/-KzRbeg2Cab2Cfwd7KV0?language=zh-TW" target="_blank">南西店-台北市中山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore2_hypStore_2" href="https://www.tablecheck.com/zh-TW/shin-yeh-zhongxiao-store/reserve/landing" target="_blank">忠孝店-台北市大安區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore2_hypStore_3" href="https://inline.app/booking/-Ksq_zKmqbP-1vmdhETc%3Ainline-live-shinyeh/-Ksq_zLmBwbOVb1EtmTL" target="_blank">信義A9店-台北市信義區</a></li>
+                                            
+                                    </ul>
+                                </div>
+                            </li>
+                            <li id="liDelivery">
+                                <a id="hypDelivery" href="Delivery.aspx?BrandId=1">外帶外送</a>
+                            </li>
+                            
+                            <li>
+                                <a id="hypLinkUrl_Join" title="另開視窗到人才招募" href="https://www.104.com.tw/company/5k8k3o0?job=%E5%8F%B0%E8%8F%9C&amp;roleJobCat=0_0&amp;area=0&amp;page=1&amp;pageSize=20&amp;order=8&amp;asc=0&amp;jobsource=tab_job_to_cs&amp;tab=job" target="_blank">人才招募</a>
+                            </li>
+                            <li>
+                                <a id="hypContact" href="../info/ContactB.aspx?BrandId=1">聯絡我們</a>
+                            </li>
+                            <li id="liThink">
+                                <a href="https://www.shinyeh.com.tw/event" title="另開視窗到想想台味" target="_blank">想想台味</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="social_media">
+                        <a id="hypLinkUrl_FB" href="https://www.facebook.com/shinyehtaiwan/" target="_blank"><span class="icon-icon_facebook"></span></a>
+                        <a id="hypLinkUrl_YT" href="https://www.youtube.com/playlist?list=PLLpDVdaXz6GQfK9KHr9olWD9dDfpyjfMF" target="_blank"><span class="icon-youtube"></span></a>
+                    </div>
+                    <div class="language">
+                        <ul>
+                            <li class="more"><a href="#">Language<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        <li><a href="../../zh/brand/Index.aspx?BrandId=1">中文版</a></li>
+                                        <li><a href="../../en/brand/Index.aspx?BrandId=1">English</a></li>
+                                        <li><a href="../../ja/brand/Index.aspx?BrandId=1">日本語</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+
+    <div class="main">
+        <div class="store">
+            
+                    <div class="store_slick">
+                
+                    <img src="/UploadFolder/file/fileUpload/570fb447-5bfa-476d-b60b-45a353360e60.jpg" alt="欣葉台菜-欣葉台菜-創始店-台北市中山區" class="main_img" />
+                
+                    <img src="/UploadFolder/file/fileUpload/9613fceb-1190-479e-b915-047d0b4df4c4.jpg" alt="欣葉台菜-欣葉台菜-創始店-台北市中山區" class="main_img" />
+                
+                    <img src="/UploadFolder/file/fileUpload/1865c429-dfef-473d-b14e-314099738343.jpg" alt="欣葉台菜-欣葉台菜-創始店-台北市中山區" class="main_img" />
+                
+                    <img src="/UploadFolder/file/fileUpload/a85cac0a-53cd-4f6d-84aa-b08991f8ffff.jpg" alt="欣葉台菜-欣葉台菜-創始店-台北市中山區" class="main_img" />
+                
+                    </div>
+                
+            <h1>
+                欣葉台菜-創始店-台北市中山區</h1>
+            <div class="info">
+                <p>地址：台北市中山區雙城街34-1號<br />
+電話：<a href="tel:0225963255">02-2596-3255</a><br />
+傳真：<a href="tel:02-2595-6013">02-2595-6013</a><br />
+座位：450位<br />
+包廂：12間,可容納10-70位<br />
+喜宴：可容納桌數33桌<br />
+營業時間：<br />
+11:00-21:30(最後點餐時間21:30)<br />
+<br />
+對應語言：日文,台語,中文<br />
+付款方式：現金,信用卡,銀聯卡,國民旅遊卡<br />
+<br />
+<span style="background-color:#ffff99;">【除夕與春節期間訂位】</span><br />
+<b style="font-family: Helvetica, 微軟正黑體, &quot;Microsoft JhengHei&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 15px; letter-spacing: 1px; background-color: rgb(255, 255, 153);"><span style="color: rgb(178, 34, 34);"><span style="font-size:20px;">欣葉台菜創始店2027除夕訂位已額滿!<br />
+歡迎預訂其他春節期間用餐時段，</span></span><span style="font-size: 20px;">感謝大家的支持與愛護。</span></b><br />
+<br />
+<a href="https://www.tablecheck.com/zh-TW/shin-yeh-main-restaurant/reserve/message" target="_blank"><font size="4"><strong><span style="background-color: rgb(255, 140, 0);"><span style="color: rgb(255, 255, 255);">&nbsp;搶先預約</span></span></strong></font><span style="color: rgb(255, 255, 255);"><font size="4"><strong><span style="background-color: rgb(255, 140, 0);">&nbsp;</span></strong></font></span></a><font color="#ffffff" size="4"><strong>&nbsp;</strong></font><span style="font-size: 18px;"><strong><a href="https://www.facebook.com/shinyehtaiwan/" target="_blank"><span style="color: rgb(255, 255, 255);"><span style="background-color: rgb(0, 0, 205);">&nbsp;Facebook</span></span></a></strong></span><span style="color: rgb(255, 255, 255);"><span style="font-size: 18px;"><strong><a href="https://www.facebook.com/SocialPlaceTW/" target="_blank"><span style="background-color: rgb(0, 0, 205);">&nbsp;</span></a>&nbsp;</strong></span><strong><span style="font-size: 18px;"><span style="background-color: rgb(178, 34, 34);">&nbsp;</span></span></strong></span><strong><span style="font-size: 18px;"><span style="background-color: rgb(178, 34, 34);"><a href="https://inline.app/order/-Ksq_zKmqbP-1vmdhETc:inline-live-shinyeh/-M5zO7q5gKThXr0gBNar" target="_blank"><span style="color: rgb(255, 255, 255);">外帶訂餐</span></a></span></span></strong><span style="color: rgb(255, 255, 255);"><strong><span style="font-size: 18px;"><span style="background-color: rgb(178, 34, 34);">&nbsp;</span></span></strong></span><font color="#ffffff" size="4"><strong>&nbsp;</strong></font><span style="color: rgb(255, 255, 255);"><strong><span style="font-size: 18px;"><span style="background-color:#006400;">&nbsp;</span></span></strong></span><strong><span style="font-size: 18px;"><a href="https://bit.ly/2zn06gD" target="_blank"><span style="color: rgb(255, 255, 255);"><span style="background-color:#006400;">Uber&nbsp;Eats</span></span></a></span></strong><span style="color: rgb(255, 255, 255);"><strong><span style="font-size: 18px;"><span style="background-color:#006400;">&nbsp;</span>&nbsp;<span style="background-color: rgb(0, 51, 51);">&nbsp;</span></span></strong></span><strong><span style="font-size: 18px;"><a href="https://bit.ly/3D2y5Yz" target="_blank"><span style="color: rgb(255, 255, 255);"><span style="background-color: rgb(0, 51, 51);">Oddle外帶外送</span></span></a></span></strong><span style="color: rgb(255, 255, 255);"><strong><span style="font-size: 18px;"><span style="background-color: rgb(0, 51, 51);">&nbsp;</span></span></strong></span></p>
+
+<p><iframe allowfullscreen="" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d57824.70011767031!2d121.524184!3d25.066506!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a945418ca96d%3A0xf68fcf3305a75588!2z5qyj6JGJ5Y-w6I-c5Ym15aeL5bqX!5e0!3m2!1szh-TW!2stw!4v1768895273664!5m2!1szh-TW!2stw" style="border:0;" width="400"></iframe></p>
+                <div class="btn">
+                    <a href="#popup_map">交通資訊</a>
+                    <a id="ContentPlaceHolder1_hypFB" href="http://www.facebook.com/sharer.php?src=bm&amp;v=4&amp;u=https%3a%2f%2fwww.shinyeh.com.tw%2fcontent%2fzh%2fbrand%2fStore.aspx%3fBrandId%3d1%26Id%3d1&amp;t=欣葉台菜-創始店-台北市中山區" target="_blank">
+                        <span class="icon-icon_facebook"></span><i>分享</i></a>
+                </div>
+            </div>
+
+            <div class="img_banner">
+                <div style="background-image: url(/UploadFolder/file/fileUpload/345bce37-d7ba-42ad-8346-c040158c81fc.jpg)"></div>
+            </div>
+        </div>
+    <div id="popup_map" class="overlay">
+        <div class="popup traffic_content">
+            <a class="close" href="#"></a>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.0436144697983!2d121.52199531475965!3d25.066510843141977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a945418ca96d%3A0xf68fcf3305a75588!2z5qyj6JGJ5Y-w6I-c5Ym15aeL5bqX!5e0!3m2!1szh-TW!2stw!4v1547631580526" frameborder="0" style="border:0" allowfullscreen></iframe>
+            <div class="traffic">
+                <h2>
+                    欣葉台菜-創始店-台北市中山區</h2>
+                <div class="traffic_info">
+                    <p>◎停車:提供代客停車服務<br />
+◎公車:-民權東路口、中山北路口<br />
+41、63、225(含區間車)、226、277(含區間車)、280、617、801、803、1841、1842、5250、紅29、紅31、紅32、211、261、520、638、811<br />
+-大同公司(晴光市場)<br />
+42、203、218(含區間車、直達車)、220(含直達車)、247(含區間車)、260(含區間車)、277、279、287、310、612(含區間車)、1717、中山幹線<br />
+-大同大學(美術公園)<br />
+208、246、542、紅33、紅34、紅50<br />
+◎捷運:新蘆線，中山國小站下，出口1，步行約8分鐘。</p>
+                </div>
+            </div>
+        </div>
+        <a class="overlay_x" href="#"></a>
+    </div>
+    </div>
+
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$hdnBrandId" id="ContentPlaceHolder1_hdnBrandId" value="1" />
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$hdnId" id="ContentPlaceHolder1_hdnId" value="1" />
+
+
+        <!--logo slick-->
+        <div class="bandlogo">
+            
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_0" href="../brand/Index.aspx?BrandId=1"><img id="rpRotation_imgPic_0" src="../../../UploadFolder/file/fileUpload/19d005ff-72cf-4b7d-ad66-8032a5343905.png" alt="欣葉" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_1" href="../brand/Index.aspx?BrandId=3"><img id="rpRotation_imgPic_1" src="../../../UploadFolder/file/fileUpload/6415024c-1d82-4609-9180-e75f5df45ac7.png" alt="欣葉小聚" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_2" href="../Brand/Index.aspx?BrandId=11"><img id="rpRotation_imgPic_2" src="../../../UploadFolder/file/fileUpload/a8b77a89-80b0-4df3-b87c-daffe6a75f51.png" alt="欣葉鐘菜" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_3" href="https://www.shinyeh.com.tw/content/zh/Brand/Index.aspx?BrandId=14"><img id="rpRotation_imgPic_3" src="../../../UploadFolder/file/fileUpload/3d9878eb-343c-4532-bfa4-1d682343694e.png" alt="NAGOMI" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_4" href="../brand/Index.aspx?BrandId=4"><img id="rpRotation_imgPic_4" src="../../../UploadFolder/file/fileUpload/50ade465-0ddf-48bd-b832-367f3bafcc44.png" alt="欣葉-日本料理" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_5" href="../brand/Index.aspx?BrandId=5"><img id="rpRotation_imgPic_5" src="../../../UploadFolder/file/fileUpload/ce494a32-ec94-46b6-930c-e563220b7669.png" alt="欣葉-呷哺呷哺" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_6" href="../brand/Index.aspx?BrandId=7"><img id="rpRotation_imgPic_6" src="../../../UploadFolder/file/fileUpload/e10b49d4-8516-4670-848a-16fb4420f35d.png" alt="PAPPARICH" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_7" href="https://www.shinyeh.com.tw/content/zh/Brand/Index.aspx?BrandId=13"><img id="rpRotation_imgPic_7" src="../../../UploadFolder/file/fileUpload/420dfb4c-e9c6-4afa-8336-fb30c3331358.jpg" alt="欣葉．生活．廚房" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_8" href="../brand/Index.aspx?BrandId=6"><img id="rpRotation_imgPic_8" src="../../../UploadFolder/file/fileUpload/edbc7503-80cc-4bae-bef5-87ab785f53c5.png" alt="咖哩匠" /></a>
+                    </div>
+                
+        </div>
+        <!--logo slick-->
+
+        <!--footer-->
+        <footer>
+        <div class="footer_nav">
+            <a href="../info/Index.aspx">
+                <img src="imgs/home.svg" alt="欣葉國際官網" />欣葉國際官網</a><a id="brands">欣葉品牌<span class="icon-icon_arrow_l"></span></a>
+        </div>
+        <small>Copyright © 2019 欣葉國際餐飲股份有限公司</small>
+        </footer>
+
+    </form>
+
+    <script type="text/javascript" src="js/plugins.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+
+    <style type="text/css">
+        .global-nav > ul .sub_nav {
+            background: #204c39;
+        }
+
+        @media screen and (min-width: 992px) {
+            .global-nav > ul .sub_nav a:hover {
+                color: #204c39;
+            }
+        }
+    </style>
+
+    
+<script>
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-65959380-1', 'auto');
+    ga('send', 'pageview');
+
+</script>
+</body>
+</html>

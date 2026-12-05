@@ -1,0 +1,8 @@
+{
+  "targets": 59,
+  "saved_responses": 46,
+  "http_2xx": 30,
+  "transport_failures": 13,
+  "ledger_sha256": "292cf8bd7380db840918f5d3f0459558e7997aa915a0e79712579fb15e020820",
+  "paid_api_calls": 0
+}

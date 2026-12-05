@@ -1,0 +1,17 @@
+{
+  "id": 30,
+  "input_url": "https://www.joycecafetw.com/",
+  "store_id": "XY-054",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0049-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0049-response.txt",
+  "sequence": 30,
+  "started_at": "2026-12-04T08:08:36.377Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_0b533240-ef49-4eca-8e7d-9696e908b2c3",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:39.287Z"
+}

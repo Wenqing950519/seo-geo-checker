@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "input_url": "https://www.85td-101.com/",
+  "store_id": "XY-066",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0002-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0002-response.txt",
+  "sequence": 1,
+  "started_at": "2026-12-04T08:07:51.012Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_ea69cd86-5a50-40c8-be99-fd96c41ca26d",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:07:54.153Z"
+}
