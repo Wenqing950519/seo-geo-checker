@@ -1,0 +1,485 @@
+{
+  "package": "xinyi-dining-h2-2026",
+  "audited_on_taipei": "2026-12-05",
+  "mode": "offline, no provider calls",
+  "sealed_evidence": {
+    "october": {
+      "sealed_at": "2026-10-15T06:42:01.025Z",
+      "manifest_files": 789,
+      "byte_identical": 771,
+      "line_ending_normalised_per_errata": 18,
+      "unexplained_differences": 0,
+      "added_after_sealing": [
+        "ERRATA-2026-10-18.md"
+      ]
+    },
+    "later_manifests_and_builders": [
+      {
+        "label": "2026-11 manifest",
+        "passed": true
+      },
+      {
+        "label": "2026-12 manifest",
+        "passed": true
+      },
+      {
+        "label": "2026-12 gap recovery manifest",
+        "passed": true
+      },
+      {
+        "label": "September–November aligned tables",
+        "passed": true
+      },
+      {
+        "label": "September–December aligned tables",
+        "passed": true
+      }
+    ]
+  },
+  "inputs": {
+    "registry_rows": 70,
+    "registry_decisions": {
+      "include": 63,
+      "exclude": 7
+    },
+    "included_stores": 63,
+    "site_inputs": 49,
+    "shared_domain_inputs": 16,
+    "stores_mapped_to_a_site_input": 60,
+    "included_stores_without_site_input": [
+      "XY-059",
+      "XY-062",
+      "XY-069"
+    ],
+    "query_set": [
+      "xinyi-dining-2026h2-v2.0",
+      "approved",
+      "eason",
+      "2026-09-09"
+    ],
+    "sha256": {
+      "xinyi-70.cohort_registry.reviewed.csv": "811bb9c9ba205c1ca31e5d9f47691a22a725e8815b3b5dee378e6e19a35ec5f7",
+      "xinyi-70.entity_master.reviewed.csv": "7293782a31876806d5c9da6fe45fd26dbf10670d8fbafe2b1cc024d71e8b110a",
+      "xinyi-49.sites.approved.csv": "2a455be2198afb77cd02f8219b054b6268786d69c1be5c5fd4ea3374e20bfd4b",
+      "query-set.xinyi-dining-h2-2026.approved.json": "8b30d91a3a74b46d29338fd4034fe68feb44a338d2c98530b51109b7be3c5954"
+    }
+  },
+  "september": {
+    "month": "2026-09",
+    "observed_on_taipei": "2026-09-09",
+    "site_status": {
+      "failed": 12,
+      "success": 37
+    },
+    "missing_reasons": {
+      "crawl_quality": 5,
+      "url_dns": 3,
+      "translate_fetch": 4
+    },
+    "saved_answers": 111,
+    "usage_events": 337,
+    "measured_on_a_hosting_suspension_page": [
+      {
+        "input_url": "https://www.wildwood.com.tw/",
+        "measured_url": "https://www.wildwood.com.tw/cgi-sys/suspendedpage.cgi",
+        "measurement_status": "success",
+        "site_readiness_score": 41
+      }
+    ],
+    "note": "Request bodies, response ids and finish reasons were not saved in September; see ERRATA-2026-10-15.md."
+  },
+  "october_to_december": [
+    {
+      "month": "2026-10",
+      "observed_on_taipei": "2026-10-15",
+      "site_status": {
+        "failed": 10,
+        "success": 23,
+        "unknown": 16
+      },
+      "missing_reasons": {
+        "crawl_quality": 3,
+        "entity_mapping_preflight": 16,
+        "url_dns": 3,
+        "translate_fetch": 4
+      },
+      "public_pages": {
+        "urls": 103,
+        "saved_responses": 87,
+        "http_2xx": 63,
+        "fetch_failures": 16
+      },
+      "primary": {
+        "saved_answers": 69,
+        "finish_reason": {
+          "length": 55,
+          "stop": 14
+        },
+        "max_tokens": [
+          260
+        ],
+        "window_taipei": [
+          "14:16:35",
+          "14:31:28"
+        ]
+      },
+      "supplement": {
+        "complete_answers": 69,
+        "finish_reason": {
+          "stop": 69
+        },
+        "max_tokens": [
+          4096
+        ],
+        "window_taipei": [
+          "14:36:40",
+          "14:38:36"
+        ],
+        "own_brand_text_matches": 3,
+        "own_official_domain_matches": 0
+      },
+      "requests": {
+        "primary_sonar": 92,
+        "primary_authority": 23,
+        "deepseek": 23,
+        "supplement_sonar": 69,
+        "total": 184
+      },
+      "returned_models": {
+        "sonar": 161,
+        "deepseek-flash": 23
+      },
+      "sonar_cost_usd_reported": 0.5585,
+      "responses_without_reported_cost": 23,
+      "results_jsonl_sha256": "d5010dfd737262b2ff5a0c67b2e80d1894abb0976a6dbe99a890d38e7cf04ea4"
+    },
+    {
+      "month": "2026-11",
+      "observed_on_taipei": "2026-11-10",
+      "site_status": {
+        "failed": 11,
+        "success": 22,
+        "unknown": 16
+      },
+      "missing_reasons": {
+        "crawl_quality": 4,
+        "entity_mapping_preflight": 16,
+        "url_dns": 3,
+        "translate_fetch": 4
+      },
+      "public_pages": {
+        "urls": 103,
+        "saved_responses": 91,
+        "http_2xx": 67,
+        "fetch_failures": 12
+      },
+      "primary": {
+        "saved_answers": 66,
+        "finish_reason": {
+          "length": 50,
+          "stop": 16
+        },
+        "max_tokens": [
+          260
+        ],
+        "window_taipei": [
+          "09:07:48",
+          "09:23:38"
+        ]
+      },
+      "supplement": {
+        "complete_answers": 66,
+        "finish_reason": {
+          "stop": 66
+        },
+        "max_tokens": [
+          4096
+        ],
+        "window_taipei": [
+          "09:24:14",
+          "09:26:09"
+        ],
+        "own_brand_text_matches": 5,
+        "own_official_domain_matches": 0
+      },
+      "requests": {
+        "primary_sonar": 88,
+        "primary_authority": 22,
+        "deepseek": 22,
+        "supplement_sonar": 66,
+        "total": 176
+      },
+      "returned_models": {
+        "sonar": 154,
+        "deepseek-flash": 22
+      },
+      "sonar_cost_usd_reported": 0.52094,
+      "responses_without_reported_cost": 22,
+      "results_jsonl_sha256": "485b8e537cbebe4967f7eba5df36c796ad119daf1b283c79e9b86880657bbb12"
+    },
+    {
+      "month": "2026-12",
+      "observed_on_taipei": "2026-12-04",
+      "site_status": {
+        "success": 24,
+        "unknown": 16,
+        "failed": 9
+      },
+      "missing_reasons": {
+        "entity_mapping_preflight": 16,
+        "crawl_quality": 3,
+        "url_dns": 3,
+        "translate_fetch": 3
+      },
+      "public_pages": {
+        "urls": 103,
+        "saved_responses": 90,
+        "http_2xx": 66,
+        "fetch_failures": 13
+      },
+      "primary": {
+        "saved_answers": 72,
+        "finish_reason": {
+          "length": 70,
+          "stop": 2
+        },
+        "max_tokens": [
+          260
+        ],
+        "window_taipei": [
+          "15:55:01",
+          "16:07:48"
+        ]
+      },
+      "supplement": {
+        "complete_answers": 72,
+        "finish_reason": {
+          "stop": 72
+        },
+        "max_tokens": [
+          4096
+        ],
+        "window_taipei": [
+          "16:07:51",
+          "16:09:45"
+        ],
+        "own_brand_text_matches": 6,
+        "own_official_domain_matches": 0
+      },
+      "requests": {
+        "primary_sonar": 96,
+        "primary_authority": 24,
+        "deepseek": 24,
+        "supplement_sonar": 72,
+        "total": 192
+      },
+      "returned_models": {
+        "sonar": 168,
+        "deepseek-flash": 24
+      },
+      "sonar_cost_usd_reported": 0.6048,
+      "responses_without_reported_cost": 24,
+      "results_jsonl_sha256": "d510921a9348de82870e55b0bb348a963457811c6ff59f66a49c53b4e5a8e4a7"
+    }
+  ],
+  "cross_month": {
+    "aligned_rows": 588,
+    "aligned_rows_per_month": {
+      "2026-09": 147,
+      "2026-10": 147,
+      "2026-11": 147,
+      "2026-12": 147
+    },
+    "common_sites_october_to_december": 22,
+    "own_brand_text_matches_in_common_sites": [
+      2,
+      5,
+      6
+    ]
+  },
+  "december_gap_recovery": {
+    "sites_reviewed": 25,
+    "slot_status": {
+      "original_complete_answer": 72,
+      "still_unknown": 69,
+      "alternate_input_recovery": 6
+    },
+    "requests": {
+      "primary_sonar": 12,
+      "deepseek": 3,
+      "supplement_sonar": 6
+    },
+    "sonar_cost_usd_reported": 0.06526
+  },
+  "repeated_questions": {
+    "finding": "Within one month every repeat of a question received the same citation list, so a month holds three independent retrievals, not 66 to 72.",
+    "by_month_and_question": [
+      {
+        "month": "2026-09",
+        "query_id": "dating-celebration-01",
+        "answers": 37,
+        "distinct_answer_texts": 37,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-09",
+        "query_id": "gathering-general-01",
+        "answers": 37,
+        "distinct_answer_texts": 37,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-09",
+        "query_id": "hotpot-bbq-01",
+        "answers": 37,
+        "distinct_answer_texts": 37,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-10",
+        "query_id": "dating-celebration-01",
+        "answers": 23,
+        "distinct_answer_texts": 23,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-10",
+        "query_id": "gathering-general-01",
+        "answers": 23,
+        "distinct_answer_texts": 23,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-10",
+        "query_id": "hotpot-bbq-01",
+        "answers": 23,
+        "distinct_answer_texts": 23,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-11",
+        "query_id": "dating-celebration-01",
+        "answers": 22,
+        "distinct_answer_texts": 22,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-11",
+        "query_id": "gathering-general-01",
+        "answers": 22,
+        "distinct_answer_texts": 22,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-11",
+        "query_id": "hotpot-bbq-01",
+        "answers": 22,
+        "distinct_answer_texts": 22,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-12",
+        "query_id": "dating-celebration-01",
+        "answers": 24,
+        "distinct_answer_texts": 24,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-12",
+        "query_id": "gathering-general-01",
+        "answers": 24,
+        "distinct_answer_texts": 24,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      },
+      {
+        "month": "2026-12",
+        "query_id": "hotpot-bbq-01",
+        "answers": 24,
+        "distinct_answer_texts": 24,
+        "distinct_citation_lists": 1,
+        "cited_urls": 10
+      }
+    ]
+  },
+  "store_level": {
+    "included_stores": 63,
+    "stores_in_most_answers_to_a_question": [
+      {
+        "month": "2026-09",
+        "stores_in_most_answers_to_a_question": [
+          "XY-005",
+          "XY-032",
+          "XY-046",
+          "XY-057",
+          "XY-060",
+          "XY-067"
+        ]
+      },
+      {
+        "month": "2026-10",
+        "stores_in_most_answers_to_a_question": [
+          "XY-017",
+          "XY-031",
+          "XY-046",
+          "XY-057",
+          "XY-060"
+        ]
+      },
+      {
+        "month": "2026-11",
+        "stores_in_most_answers_to_a_question": [
+          "XY-015",
+          "XY-031",
+          "XY-032",
+          "XY-033",
+          "XY-042",
+          "XY-060"
+        ]
+      },
+      {
+        "month": "2026-12",
+        "stores_in_most_answers_to_a_question": [
+          "XY-002",
+          "XY-006",
+          "XY-015",
+          "XY-017",
+          "XY-024",
+          "XY-031",
+          "XY-032",
+          "XY-042",
+          "XY-046",
+          "XY-057"
+        ]
+      }
+    ],
+    "mentioned_in_most_answers_but_outside_the_site_based_tables": [
+      "2026-09 dating-celebration-01 XY-046 寶艾西餐廳 Bel Air Bar & Grill (failed)",
+      "2026-09 dating-celebration-01 XY-067 JK STUDIO 義法餐廳 (failed)",
+      "2026-10 dating-celebration-01 XY-046 寶艾西餐廳 Bel Air Bar & Grill (unknown)",
+      "2026-10 gathering-general-01 XY-017 海底撈火鍋 (unknown)",
+      "2026-11 hotpot-bbq-01 XY-060 橘色涮涮屋 (failed)",
+      "2026-12 dating-celebration-01 XY-046 寶艾西餐廳 Bel Air Bar & Grill (unknown)",
+      "2026-12 hotpot-bbq-01 XY-002 食令 Shabu (failed)",
+      "2026-12 hotpot-bbq-01 XY-006 樂軒松阪亭 (unknown)",
+      "2026-12 hotpot-bbq-01 XY-017 海底撈火鍋 (unknown)"
+    ],
+    "caveat": "Automatic text matches on roster names and aliases. Branch identity, recommendation and source support are not reviewed."
+  },
+  "cited_sources": {
+    "distinct_urls": 63,
+    "distinct_hosts": 43,
+    "on_cohort_official_domains": 0
+  },
+  "problems": []
+}

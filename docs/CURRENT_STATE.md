@@ -1,7 +1,7 @@
 ---
 type: current-state
 project: GeoCheck
-last_updated: 2026-10-22
+last_updated: 2026-12-05
 tags:
   - geocheck
   - current-state
@@ -11,6 +11,14 @@ tags:
 > 內容未經改動。此檔為營運現況的共同事實來源；狀態變更時必須更新此處，不得只寫在對話或記憶中。
 
 # GeoCheck 當前運作狀態
+
+## 2026-12-05 信義區白皮書研究：四波收數完成與整包校驗
+
+D-022 的四波收數已完成：9 月 9 日、10 月 15 日、11 月 10 日、12 月 4 日。49 個網站輸入中，完成主批次的站數依序為 37、23、22、24；10 月起改採精確店點對應，16 個共用根網址每月保留為 unknown。10 至 12 月另以 4,096 token 重收完整回答 69、66、72 筆，12 月再以核准替代頁補到 6 筆。各月紀錄見 [11 月](../research/outputs/xinyi-dining-h2-2026-wave2/README.md)、[12 月](../research/outputs/xinyi-dining-h2-2026-wave3/README.md)、[12 月缺測補查](../research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/README.md) 與 [四波對照](../research/outputs/xinyi-dining-h2-2026-waves0-3-aligned/README.md)。
+
+12 月 5 日離線重算四波，各月 README 的數字全部重現，0 項不符。10 月清冊有 18 個網頁原始檔因提交時的換行轉換對不上，與既有更正紀錄一致，沒有新增差異。重算另確認兩件影響解讀的事：同一波內每一題的所有重複提問都拿到相同的引用清單，所以每月實際是三次獨立檢索；以 63 家店點比對同一批回答，10、11、12 月各有 5、6、10 家出現在某一題的過半回答，其中數家因網站缺測而不在原本以網站為單位的表內。四波引用的 63 個網址沒有一個落在納入店點的官方網域。店點層結果為候選分析，34 組文字命中仍待人工複核。詳見 [整包校驗紀錄](../research/outputs/xinyi-dining-h2-2026-audit-2026-12-05/README.md)。
+
+11 月、12 月、補查、對照表與校驗資料夾尚未提交進 Git。研究登錄的狀態列與閘門仍停在收數前，未改動。白皮書全文、分組比較與對外發布均未開始。
 
 ## 2026-10-22 雲端出口隔離（已部署並完成容器內實測）
 
@@ -223,7 +231,7 @@ D-036 benchmark 的固定題組、append-only 事件、獨立 summary 與重算�
 
 ## 已完成
 
-- `[白皮書研究 Wave 0 基準波已完成 2026-09-09]` 信義區餐廳追蹤研究（xinyi-dining-h2-2026-wave0）正式收數與基準報告完成。以 Reviewed Entity Master（63 家門市實體）映射至 49 個去重官方根網域，100% 通過 `assertReviewedEntityCoverage` 契約驗證。採用經核定凍結之三大真實情境題組（v2.0，SHA-256 `8b30d91a3a74b46d29338fd4034fe68feb44a338d2c98530b51109b7be3c5954`）。37 站完整量測成功，12 站技術受限（WAF/SPA）標記 `unknown` 不補 0。全域 111 次獨立查詢驗證了官方網域引用率 0% 的重大發現，以及三大情境破零代表（WILDWOOD、饗食天堂、合‧shabu）與霸榜心智。資料集 SHA-256：`03a0f5eb0053e45e40bbd86ce695e04e35fb0c4d087a132cdc1b689143d84907`。完整基準報告位於 `research/outputs/xinyi-dining-h2-2026-wave0/wave0-baseline-report.md`。
+- `[白皮書研究 Wave 0 基準波已完成 2026-09-09]` **〔歷史文字。其中「100% 通過」「WAF/SPA」「重大發現」「霸榜心智」已由 [9 月更正紀錄](../research/outputs/xinyi-dining-h2-2026-wave0/ERRATA-2026-10-15.md) 撤回，現況見上方 2026-12-05 段。〕** 信義區餐廳追蹤研究（xinyi-dining-h2-2026-wave0）正式收數與基準報告完成。以 Reviewed Entity Master（63 家門市實體）映射至 49 個去重官方根網域，100% 通過 `assertReviewedEntityCoverage` 契約驗證。採用經核定凍結之三大真實情境題組（v2.0，SHA-256 `8b30d91a3a74b46d29338fd4034fe68feb44a338d2c98530b51109b7be3c5954`）。37 站完整量測成功，12 站技術受限（WAF/SPA）標記 `unknown` 不補 0。全域 111 次獨立查詢驗證了官方網域引用率 0% 的重大發現，以及三大情境破零代表（WILDWOOD、饗食天堂、合‧shabu）與霸榜心智。資料集 SHA-256：`03a0f5eb0053e45e40bbd86ce695e04e35fb0c4d087a132cdc1b689143d84907`。完整基準報告位於 `research/outputs/xinyi-dining-h2-2026-wave0/wave0-baseline-report.md`。
 - `[正式站已驗證 2026-09-02]` AI Trust Index v1.0.0 已取代產品／報告的主分數：可見答案採用率 65%、已驗證第一方官方 URL 來源證據 35%。GEO Core 保留兩層、query-run 分母與原始證據；站內準備度與建議不進入此分數。
 - `[正式站已驗證 2026-09-02]` 無有效可見回答時，AI Trust Index 為 `unknown`／`null`，不補成 0；少於兩個有效 query-run 時封頂 69。API、HTML 報告與 Markdown 已共同呈現此狀態、provider/model 與限制；舊 GEO V3 僅存 `legacy_geo_score` 供歷史追溯。
 
@@ -279,7 +287,7 @@ D-036 benchmark 的固定題組、append-only 事件、獨立 summary 與重算�
 完整的 AI Trust Index v1 發布與正式環境驗收，見 `docs/DEPLOYMENT_RELEASE_CHECKLIST.md`。2026-09-02 已完成首頁、`/healthz`、legacy endpoint retirement、兩個 provider，以及 unknown 報告 API／HTML／Markdown 的受控驗證。
 
 1. `[產品決策待確認]` 若 DeepSeek 兩輪後仍無法提供五題有效候選，產品要維持 `unknown`，或採用可見、版本化的固定題型備援。這會改變 query-run 的形成方式，不能由 Agent 自行決定。
-2. `[白皮書後續追蹤]` 2026-09-09 已完成 Wave 0 基準波收數、大數據分析與基準報告（`research/outputs/xinyi-dining-h2-2026-wave0/wave0-baseline-report.md`）。下一階段為 10 月初進行之 Wave 1 縱向追蹤（追蹤推薦名單穩定度與引用漂移），以及評估 Playwright/Stealth 爬取受 WAF 阻擋大型飯店網域。
+2. `[白皮書後續追蹤]` **〔歷史文字。10、11、12 月三波已收數完成，現況見上方 2026-12-05 段。〕** 2026-09-09 已完成 Wave 0 基準波收數、大數據分析與基準報告（`research/outputs/xinyi-dining-h2-2026-wave0/wave0-baseline-report.md`）。下一階段為 10 月初進行之 Wave 1 縱向追蹤（追蹤推薦名單穩定度與引用漂移），以及評估 Playwright/Stealth 爬取受 WAF 阻擋大型飯店網域。
 3. `[每次發布]` 執行 `npm.cmd test`；任一同步、計分或安全測試失敗都不得部署。
 
 ## 對外聲明
