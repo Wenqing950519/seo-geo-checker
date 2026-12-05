@@ -1,0 +1,17 @@
+{
+  "id": 6,
+  "input_url": "https://www.apointsteak.com.tw/",
+  "store_id": "XY-003",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0009-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0009-response.txt",
+  "sequence": 6,
+  "started_at": "2026-12-04T08:07:58.678Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_05027112-5992-4e14-8c6a-718fcde94e74",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:01.691Z"
+}

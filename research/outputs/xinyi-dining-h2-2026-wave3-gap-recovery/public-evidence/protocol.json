@@ -1,0 +1,624 @@
+{
+  "frozen_at": "2026-12-04T08:20:13.222Z",
+  "frozen": {
+    "date": "2026-12-04",
+    "timezone": "Asia/Taipei",
+    "paid_api_calls": 0,
+    "browser_or_proxy": false,
+    "concurrency": 3,
+    "timeout_ms": 18000,
+    "maximum_bytes": 2097152,
+    "targets": [
+      {
+        "url": "https://www.bellavita.com.tw/cht/store.php?d=94",
+        "matches": [
+          {
+            "original_url": "https://www.bellavita.com.tw/",
+            "store_id": "XY-023",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.breeze.com.tw/floor/store/267",
+        "matches": [
+          {
+            "original_url": "https://www.breeze.com.tw/",
+            "store_id": "XY-035",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.breeze.com.tw/zh_tw/stores/5078",
+        "matches": [
+          {
+            "original_url": "https://www.breeze.com.tw/",
+            "store_id": "XY-035",
+            "role": "landlord"
+          }
+        ]
+      },
+      {
+        "url": "https://www.chunshuitang.com.tw/location-detail/41",
+        "matches": [
+          {
+            "original_url": "https://www.chunshuitang.com.tw/",
+            "store_id": "XY-029",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.chunshuitang.com.tw/location/taiwan/",
+        "matches": [
+          {
+            "original_url": "https://www.chunshuitang.com.tw/",
+            "store_id": "XY-029",
+            "role": "restaurant"
+          },
+          {
+            "original_url": "https://www.chunshuitang.com.tw/",
+            "store_id": "XY-043",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.chunshuitang.com.tw/location-detail/40",
+        "matches": [
+          {
+            "original_url": "https://www.chunshuitang.com.tw/",
+            "store_id": "XY-043",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dannycompany.com.tw/home/top-cap-steakhouse/",
+        "matches": [
+          {
+            "original_url": "https://www.dannycompany.com.tw/",
+            "store_id": "XY-016",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dannycompany.com.tw/contact/",
+        "matches": [
+          {
+            "original_url": "https://www.dannycompany.com.tw/",
+            "store_id": "XY-016",
+            "role": "restaurant_group"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dintaifung.com.tw/store-detail.php?id=252",
+        "matches": [
+          {
+            "original_url": "https://www.dintaifung.com.tw/",
+            "store_id": "XY-001",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dintaifung.com.tw/store.php",
+        "matches": [
+          {
+            "original_url": "https://www.dintaifung.com.tw/",
+            "store_id": "XY-001",
+            "role": "restaurant"
+          },
+          {
+            "original_url": "https://www.dintaifung.com.tw/",
+            "store_id": "XY-018",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dintaifung.com.tw/store-detail.php?id=253",
+        "matches": [
+          {
+            "original_url": "https://www.dintaifung.com.tw/",
+            "store_id": "XY-018",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.dt101.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.dt101.com.tw/",
+            "store_id": "XY-007",
+            "role": "reviewed_url"
+          },
+          {
+            "original_url": "https://www.dt101.com.tw/",
+            "store_id": "XY-038",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite-concepts.com/restaurants/ye-shanghai/taipei/zh/",
+        "matches": [
+          {
+            "original_url": "https://www.elite-concepts.com/",
+            "store_id": "XY-053",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite-concepts.com/zh-hk/our-concepts/taipei/ye-shanghai/",
+        "matches": [
+          {
+            "original_url": "https://www.elite-concepts.com/",
+            "store_id": "XY-053",
+            "role": "restaurant_group"
+          }
+        ]
+      },
+      {
+        "url": "https://www.haidilao.com/tw/",
+        "matches": [
+          {
+            "original_url": "https://www.haidilao.com/",
+            "store_id": "XY-017",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hostshabu.com/hostshabulocation.html",
+        "matches": [
+          {
+            "original_url": "https://www.hostshabu.com/",
+            "store_id": "XY-005",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hostshabu.com/hostshabumenu.html",
+        "matches": [
+          {
+            "original_url": "https://www.hostshabu.com/",
+            "store_id": "XY-005",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.bellavita.com.tw/cht/store.php?d=95",
+        "matches": [
+          {
+            "original_url": "https://www.hostshabu.com/",
+            "store_id": "XY-005",
+            "role": "landlord"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hostshabu.com/",
+        "matches": [
+          {
+            "original_url": "https://www.hostshabu.com/",
+            "store_id": "XY-005",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://www.humblehousehotels.com/zh-tw/websev?cat=restaurant&id=1",
+        "matches": [
+          {
+            "original_url": "https://www.humblehousehotels.com/",
+            "store_id": "XY-008",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/cafe",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-011",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/irodori",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-014",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/bel-air-bar-and-grill",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-046",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/cha-yuan",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-047",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/pearl-liang",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-048",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/ziga-zaga",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-056",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/yun-jin",
+        "matches": [
+          {
+            "original_url": "https://www.hyatt.com/",
+            "store_id": "XY-068",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "http://www.irelandspotato.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.irelandspotato.com.tw/",
+            "store_id": "XY-065",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.vscinemas.com.tw/mall/detail.aspx?A=142",
+        "matches": [
+          {
+            "original_url": "https://www.irelandspotato.com.tw/",
+            "store_id": "XY-065",
+            "role": "landlord"
+          }
+        ]
+      },
+      {
+        "url": "https://www.irelandspotato.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.irelandspotato.com.tw/",
+            "store_id": "XY-065",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://jkstudio.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.jkstudio.tw/",
+            "store_id": "XY-067",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://page.line.me/976laloy",
+        "matches": [
+          {
+            "original_url": "https://www.jkstudio.tw/",
+            "store_id": "XY-067",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.jkstudio.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.jkstudio.tw/",
+            "store_id": "XY-067",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://www.lemeridien-taipei.com/websev?cat=restaurant&id=5",
+        "matches": [
+          {
+            "original_url": "https://www.lemeridien-taipei.com/",
+            "store_id": "XY-020",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.lemeridien-taipei.com/websev?cat=restaurant&id=2",
+        "matches": [
+          {
+            "original_url": "https://www.lemeridien-taipei.com/",
+            "store_id": "XY-063",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/yen-chinese-restaurant/",
+        "matches": [
+          {
+            "original_url": "https://www.marriott.com/",
+            "store_id": "XY-004",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://meatlove.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.meatlove.tw/",
+            "store_id": "XY-027",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://page.line.me/ord2456o",
+        "matches": [
+          {
+            "original_url": "https://www.meatlove.tw/",
+            "store_id": "XY-027",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.meatlove.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.meatlove.tw/",
+            "store_id": "XY-027",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://orangeshabu.com/zh-TW/store/store_A9",
+        "matches": [
+          {
+            "original_url": "https://www.orangeshabu.com/",
+            "store_id": "XY-060",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.orangeshabu.com/",
+        "matches": [
+          {
+            "original_url": "https://www.orangeshabu.com/",
+            "store_id": "XY-060",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://www.paradisegp.com/tc/tw/",
+        "matches": [
+          {
+            "original_url": "https://www.paradisegp.com/",
+            "store_id": "XY-039",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.paradisegp.com/cn/locate-us/?sl-category=46",
+        "matches": [
+          {
+            "original_url": "https://www.paradisegp.com/",
+            "store_id": "XY-039",
+            "role": "restaurant_group"
+          }
+        ]
+      },
+      {
+        "url": "http://www.shilingshabu.com/",
+        "matches": [
+          {
+            "original_url": "https://www.shilingshabu.com/",
+            "store_id": "XY-002",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.shilingshabu.com/",
+        "matches": [
+          {
+            "original_url": "https://www.shilingshabu.com/",
+            "store_id": "XY-002",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=1&Id=1",
+        "matches": [
+          {
+            "original_url": "https://www.shinyeh.com.tw/",
+            "store_id": "XY-026",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.shinyeh.com.tw/MyLinks/ReservationsLinkList/?embed=1&view=text",
+        "matches": [
+          {
+            "original_url": "https://www.shinyeh.com.tw/",
+            "store_id": "XY-026",
+            "role": "restaurant"
+          },
+          {
+            "original_url": "https://www.shinyeh.com.tw/",
+            "store_id": "XY-041",
+            "role": "restaurant"
+          }
+        ]
+      },
+      {
+        "url": "https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=4&Id=13",
+        "matches": [
+          {
+            "original_url": "https://www.shinyeh.com.tw/",
+            "store_id": "XY-041",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.skm.com.tw/brand/11129",
+        "matches": [
+          {
+            "original_url": "https://www.skm.com.tw/",
+            "store_id": "XY-006",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "http://www.snmfood.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.snmfood.com.tw/",
+            "store_id": "XY-051",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.breeze.com.tw/stores/804",
+        "matches": [
+          {
+            "original_url": "https://www.snmfood.com.tw/",
+            "store_id": "XY-051",
+            "role": "landlord"
+          }
+        ]
+      },
+      {
+        "url": "https://www.snmfood.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.snmfood.com.tw/",
+            "store_id": "XY-051",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://www.thaitown.com.tw/store/1",
+        "matches": [
+          {
+            "original_url": "https://www.thaitown.com.tw/",
+            "store_id": "XY-044",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://www.timhowan.com.tw/store/xinyi",
+        "matches": [
+          {
+            "original_url": "https://www.timhowan.com.tw/",
+            "store_id": "XY-055",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://rsv.skm.com.tw/groups/skm-xinyi/companies/-KsqdgucSUzcmpa7IFO4/restaurants/-Ksqdgvm0f83hvgmwRCR/takeout",
+        "matches": [
+          {
+            "original_url": "https://www.timhowan.com.tw/",
+            "store_id": "XY-055",
+            "role": "landlord"
+          }
+        ]
+      },
+      {
+        "url": "https://www.timhowan.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.timhowan.com.tw/",
+            "store_id": "XY-055",
+            "role": "original_input"
+          }
+        ]
+      },
+      {
+        "url": "https://tsujihan.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.tsujihan.com.tw/",
+            "store_id": "XY-058",
+            "role": "reviewed_url"
+          }
+        ]
+      },
+      {
+        "url": "https://tsujihan.kingoshou.com/",
+        "matches": [
+          {
+            "original_url": "https://www.tsujihan.com.tw/",
+            "store_id": "XY-058",
+            "role": "restaurant_group"
+          }
+        ]
+      },
+      {
+        "url": "https://www.tsujihan.com.tw/",
+        "matches": [
+          {
+            "original_url": "https://www.tsujihan.com.tw/",
+            "store_id": "XY-058",
+            "role": "original_input"
+          }
+        ]
+      }
+    ]
+  }
+}

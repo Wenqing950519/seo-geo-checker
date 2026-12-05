@@ -1,0 +1,28 @@
+{
+  "run_id": "whitepaper-xinyi-wave3-2026-12-04-v2q",
+  "sequence": 60,
+  "provider": "deepseek",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "reserved_at": "2026-12-04T08:00:11.376Z",
+  "payload": {
+    "model": "deepseek-v4-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You must output valid JSON only. Do not output Markdown or explanatory text."
+      },
+      {
+        "role": "user",
+        "content": "你是研究資料標註員，只能根據提供的網站證據輸出 JSON。\n任務是標準化基本資訊、產業分類、網站結構與內容特徵；不是提出優化建議。\n不得產出 recommendation、action、improvement、rewrite、expected impact 或任何行銷建議。\n證據不足時填 unknown，並降低 confidence；不得從網域名稱猜測。\n輸出格式：\n{\"entity_name\":\"string | unknown\",\"industry\":\"string | unknown\",\"business_scope\":\"string | unknown\",\"geography\":[\"string\"],\"primary_language\":\"string | unknown\",\"page_purpose\":\"string | unknown\",\"structure_summary\":{\"information_architecture\":\"string | unknown\",\"content_format\":[\"string\"],\"schema_types\":[\"string\"],\"js_dependency\":\"low | medium | high | unknown\"},\"observed_content_topics\":[\"string\"],\"evidence_basis\":[\"string\"],\"confidence\":\"low | medium | high\"}\n網站證據：\n{\"url\":\"https://www.karenteppanyaki.com/\",\"detected_site_type\":\"restaurant\",\"title\":\"凱林鐵板燒\",\"description\":\"\",\"h1\":\"\",\"language\":\"\",\"text_excerpt\":\"凱林鐵板燒 繁體中文 English 한국어 × 最新公告 · NOTICE · 공지사항 網站改版中 親愛的貴賓您好，本網站目前正在進行改版，部分內容將陸續更新，造成不便敬請見諒。如需訂位或洽詢，歡迎來電各分店。 查看分店位置與電話 › Website Under Renovation Our website is currently being renovated and some content will be updated over time. We apologize for any inconvenience. For reservations or enquiries, please call our branches. Branch locations & phone numbers › 웹사이트 개편 중 현재 웹사이트를 개편하고 있으며 일부 내용은 순차적으로 업데이트될 예정입니다. 이용에 불편을 드려 죄송합니다. 예약 및 문의는 각 지점으로 전화해 주시기 바랍니다. 지점 위치 및 전화번호 보기 › 我知道了 / OK / 확인\",\"representative_pages\":[{\"url\":\"https://www.karenteppanyaki.com/html/home.html\",\"title\":\"凱林鐵板燒\",\"h1\":\"\",\"text_excerpt\":\"凱林鐵板燒 繁體中文 English 한국어 品牌故事 最新消息 菜單介紹 分店位置 人員招募 媒體報導 創辦人廖定閎，業界人稱廖師。自民國六十三年進入台灣第一家高級鐵板燒－新濱鐵板燒算起，投身鐵板燒業界已超過四十寒暑。民國七十年於當年台灣首屈一指的五星級飯店－來來飯店（現為台北喜來登）鐵... 菜單介紹 雙人套餐A/ 雙人套餐B/ 海陸肋眼薄片／海陸羊小排／海陸牛小排／海陸菲力牛排／ 草蝦沙朗牛排 ／ 海陸雞排／ ... 分店位置 【台北101店】 ADD：台北市信義區市府路45號B1／ TEL：(02)8101-8285 【 信義威秀店】 ADD：台北市信義... 【凱林鐵板燒 新店誠... 2023-09-21 【凱林鐵板燒 中壢大... 2022-03-22 品牌故事 | 最新消息 | 菜單介紹 | 分店位置 | 人員招募 | 媒體報導 | 網站地圖 凱林鐵板燒 │ 地址：桃園市蘆竹區六福路255號2樓 Design by webtech 網頁設計\"},{\"url\":\"https://www.karenteppanyaki.com/html/eng_home.html\",\"title\":\"Karen\",\"h1\":\"\",\"text_excerpt\":\"Karen 繁體中文 English 한국어 The Story Of Karen Latest News Menu Branches Info Careers Media report The founder Liao, Ting-Hong (Master Chef Liao) has devoted himself since the first teppanyaki restaurant- New Hama was introduced to Taiwan for more than forty years. Mr. Liao worked at the... Branches Info 【Taipei 101 Mall】 ADD：B1,No.45, Shihfu Rd., Sinyi Dist., Taipei City 11001, Taiwan (R.O.C.) TEL... Menu High grade special meal for couple Chicken fillet +Angus Beef Steak + Fish x 2 + Giant Tiger Praw... The Story Of Karen | Latest News | Menu | Branches Info | Careers | Media report | Web Map Design by webtech Web Design\"},{\"url\":\"https://www.karenteppanyaki.com/html/ko_home.html\",\"title\":\"카렌 철판볶음\",\"h1\":\"\",\"text_excerpt\":\"카렌 철판볶음 繁體中文 English 한국어 카렌의 스토리 최근 뉴스 메뉴 Karen위치 고용정책 미디어 보고서 -Karen 철판요리 전문점은 최초 Karen설립자이신 Liao, Ding-Hong(Chef Liao)에 의해 창업 되었고, 이래로 40년간의 전통을 꾸준히 이어가고 있습니다. Liao 주방장님(현 사장)은 1980년 당시 가장 유명... Karen위치 【Taipei 101 Mall】 ADD：B1,No.45, Shihfu Rd., Sinyi Dist., Taipei City 11001, Taiwan (R.O.C.) TEL... Menu 2인세트A (닭 다리살1 + 참다랑어살2 + 자이언트타이거 새우2 + 관자2 + 갑오징어2+ 엥거스 스테이크1) ... 카렌의 스토리 | 최근 뉴스 | 메뉴 | Karen위치 | 고용정책 | 미디어 보고서 | Web Map Design by webtech Web Design\"}],\"observed_structure\":{\"title_present\":true,\"h1_present\":false,\"description_present\":false,\"readable_text_length\":2016,\"schema_types\":[],\"sitemap_status\":404,\"crawl_method\":\"browser\"}}"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 4096,
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0
+  }
+}

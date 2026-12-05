@@ -1,0 +1,17 @@
+{
+  "id": 45,
+  "input_url": "https://www.mortons.com/",
+  "store_id": "XY-042",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0074-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0074-response.txt",
+  "sequence": 45,
+  "started_at": "2026-12-04T08:09:00.098Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_8de2a5b2-654b-4370-9581-1e7c3790ba3d",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:03.100Z"
+}

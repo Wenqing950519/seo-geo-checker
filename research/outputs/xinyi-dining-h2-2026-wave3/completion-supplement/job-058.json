@@ -1,0 +1,17 @@
+{
+  "id": 58,
+  "input_url": "https://www.tgifridays.com.tw/",
+  "store_id": "XY-040",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0097-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0097-response.txt",
+  "sequence": 58,
+  "started_at": "2026-12-04T08:09:20.524Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_0611a3e9-43e1-4cd8-aba2-08e102f8cd6e",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:23.491Z"
+}

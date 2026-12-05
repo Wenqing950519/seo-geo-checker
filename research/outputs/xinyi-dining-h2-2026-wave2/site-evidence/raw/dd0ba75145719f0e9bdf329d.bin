@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html     class="no-js"
+ lang="zh-TW">
+    <head>
+            <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-85717810-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-85717810-1');
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FEKKP2SZ9N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FEKKP2SZ9N');
+</script>        <title>    饗食天堂 自助美饌｜EATOGETHER | 
+     餐廳據點
+</title>
+            <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ATT 4 FUN百貨6F" />
+    <meta name="keywords" content="饗食天堂,饗食天堂訂位,饗食天堂價位,電話訂位,線上訂位,自助餐,吃到飽,吃到飽推薦,Buffet,Buffet推薦,生日,聚餐,尾牙,春酒,謝師宴,畢業季,過年,春節,優惠,母親節,父親節,家庭聚餐,台北餐廳,新北餐廳,桃園餐廳,中壢餐廳,新竹餐廳,台中餐廳,台南餐廳,高雄餐廳" />
+    <!--====== FAVICON ICON =======-->
+    <link rel="shortcut icon" type="image/ico" href="https://www.eatogether.com.tw/favicon.ico" />
+                <!--====== STYLESHEETS ======-->
+    <link rel="preload" href="https://www.eatogether.com.tw/css/normalize.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/animate.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/pogo-slider.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/owl.carousel.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/datepicker.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/timepicker.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/magnific-popup.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://www.eatogether.com.tw/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/normalize.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/animate.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/pogo-slider.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/owl.carousel.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/datepicker.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/timepicker.min.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/magnific-popup.css">
+        <link rel="stylesheet" href="https://www.eatogether.com.tw/css/font-awesome.min.css">
+    </noscript>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link href="https://www.eatogether.com.tw/css/bootstrap.min.css" rel="stylesheet">
+
+    <!--====== MAIN STYLESHEETS ======-->
+    <link href="https://www.eatogether.com.tw/css/style.css" rel="stylesheet">
+    <link href="https://www.eatogether.com.tw/css/responsive.css" rel="stylesheet">
+    <link href="https://www.eatogether.com.tw/css/main.css?v=20260917" rel="stylesheet">
+
+    <link href="https://www.eatogether.com.tw/css/about.css" rel="stylesheet">
+    <link href="https://www.eatogether.com.tw/css/store.css" rel="stylesheet">
+            <script src="https://www.eatogether.com.tw/js/vendor/modernizr-2.8.3.min.js"></script>
+    <!--[if lt IE 9]>
+    <script src="//oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js') }}"></script>
+    <script src="//oss.maxcdn.com/respond/1.4.2/respond.min.js') }}"></script>
+    <![endif]-->
+    </head>
+    <body >
+            <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+
+    <!--- PRELOADER -->
+    <div class="preeloader">
+        <div class="preloader-spinner"><i class="fa fa-cutlery"></i></div>
+    </div>
+
+    <!--START TOP AREA-->
+        <header class="top-area single-page
+" id="home">
+        <div class="header-top-area">
+            <div class="top-bar">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 col-lg-12 col-sm-12">
+                            <div class="top-social-bookmark">
+                                <ul>
+                                    <li><a href="https://www.facebook.com/eatogether/" class="icon" target="_blank"><i class="fa fa-facebook-square" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.instagram.com/eatogether_tw/" class="icon" target="_blank"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+                                    <li><a href="http://www.ieatogether.com.tw/" target="_blank">iEAT</a></li>
+                                    
+                                    <li><a href="https://www.eatogether.com.tw/zh-TW/contact">聯絡我們</a></li>
+                                    <!-- 智能客服 -->
+                                    <li><a href="https://joy.feastogether.com.tw/?chatwebId=20250529060859153&traceTag=饗食天堂官網" target="_blank">智能客服</a></li>
+                                                                            <li><a href="https://specialstore.feastogether.com.tw/" target="_blank">特約廠商</a></li>
+                                                                    </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--MAINMENU AREA-->
+            <div class="mainmenu-area" id="mainmenu-area">
+                <div class="mainmenu-area-bg"></div>
+                <nav class="navbar">
+                    <div class="container">
+                        <div class="navbar-header">
+                            <button class="collapsed navbar-toggle" type="button" data-toggle="collapse" data-target=".bs-example-js-navbar-scrollspy">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                            <a href="https://www.eatogether.com.tw/zh-TW/home" class="navbar-brand"><img src="/image/eatogether_logo.png" alt="饗食天堂" class="logo_img"></a>
+                            <a href="https://www.eatogether.com.tw/zh-TW/home" class="navbar-brand white"><img src="/image/eatogether_logo.png" alt="饗食天堂" class="logo_img"></a>
+                        </div>
+                        <div class="collapse navbar-collapse bs-example-js-navbar-scrollspy">
+                            
+                            <ul id="nav" class="nav navbar-nav cl-effect-11">
+                                <li><a class="at-drop-down" href="https://www.eatogether.com.tw/zh-TW/about">關於品牌 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="https://www.eatogether.com.tw/zh-TW/about">品牌介紹</a></li>
+                                        <li><a href="https://www.eatogether.com.tw/zh-TW/price">價目表</a></li>
+                                        
+                                        <li><a href="https://www.feastogether.com/zh-TW/foodsafety" target="_blank">安心饗食</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="https://www.eatogether.com.tw/zh-TW/menu/seasonal" class="at-drop-down">餐點介紹 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                                                        <ul class="sub-menu">
+                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/menu/seasonal">期間限定【秋旬海味盛典】</a></li>
+                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/menu/Classic_dishes">經典菜色</a></li>
+                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/menu/Vegetarian_menu">蔬食套餐</a></li>
+                                                                            </ul>
+                                                                    </li>
+                                <li><a href="#" class="at-drop-down">餐廳據點 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                                                        <ul class="sub-menu">
+                                                                                                                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/store/EAT007">台北/新北</a></li>
+                                                                                                                                                                                                                            <li><a href="https://www.eatogether.com.tw/zh-TW/store/EAT002">桃園/新竹</a></li>
+                                                                                                                                                                                                                            <li><a href="https://www.eatogether.com.tw/zh-TW/store/EAT008">台中/台南/高雄</a></li>
+                                                                                                                        </ul>
+                                                                    </li>
+                                <li><a href="https://www.eatogether.com.tw/zh-TW/news" class="at-drop-down">最新消息 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                                                        <ul class="sub-menu">
+                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/news/activity">活動</a></li>
+                                                                                <li><a href="https://www.eatogether.com.tw/zh-TW/news/announcement">公告</a></li>
+                                                                            </ul>
+                                                                    </li>
+                                <!-- 網路訂位 -->
+                                <li><a href="https://www.feastogether.com.tw/booking/Eatogether" target="_blank">網路訂位 <i class="hidden-md hidden-lg fa"></i></a></li>
+                                <!-- 外帶外送 -->
+                                <li><a href="https://eatogether.eatogo.com.tw/" target="_blank">外帶外送 <i class="hidden-md hidden-lg fa"></i></a></li>
+                                <!-- 餐券購買 -->
+                                <li><a href="#" class="at-drop-down">餐券購買 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="https://twanga.mohist.com.tw/LIKEGO/sort.php?GetStore=EET&b=2897" target="_blank">商品禮券</a></li>
+                                        <li><a href="https://twanga.mohist.com.tw/LIKEGO/sort.php?GetStore=EET&b=1627" target="_blank">線上餐券</a></li>
+                                    </ul>
+                                </li>
+                                <!--li><a href="#" class="at-drop-down">婚宴 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="https://www.eatogether.com.tw/wedding/" target="_blank">婚宴專案</a></li>
+                                        <li><a href="https://survey.feastogether.com.tw/s/AMOVD" target="_blank">外燴專案</a></li>
+                                    </ul>
+                                </li-->
+
+
+								<li><a href="https://www.eatogether.com.tw/wedding/" target="_blank">婚宴 <i class="hidden-md hidden-lg fa"></i></a></li>
+
+                                <li><a href="#" class="at-drop-down">饗賓集團 <i class="hidden-md hidden-lg fa fa-angle-down"></i></a>
+                                    <ul class="sub-menu">
+                                                                                <li><a href="https://www.ajoy.com.tw" target="_blank">饗 A Joy</a></li>
+                                                                                <li><a href="https://inparadise.com.tw" target="_blank">饗饗 名饌百匯</a></li>
+                                                                                <li><a href="https://www.xujisunrise.com.tw" target="_blank">旭集 和食集錦</a></li>
+                                                                                <li><a href="https://urbanparadise.com.tw" target="_blank">URBAN PARADISE</a></li>
+                                                                                <li><a href="https://zhi-yun.com.tw" target="_blank">旨醞 鐵板料理</a></li>
+                                                                                <li><a href="https://www.eatogether.com.tw" target="_blank">饗食天堂 自助美饌</a></li>
+                                                                                <li><a href="https://www.fruitfulfood.com.tw" target="_blank">果然匯 多國蔬食百匯</a></li>
+                                                                                <li><a href="https://doricious-steak.com.tw" target="_blank">朵頤牛排</a></li>
+                                                                                <li><a href="https://www.kaifun.com.tw" target="_blank">開飯 川食堂</a></li>
+                                                                                <li><a href="https://www.siammore.com.tw" target="_blank">饗泰多 泰式風格餐廳</a></li>
+                                                                                <li><a href="https://www.jinzhu.com.tw" target="_blank">真珠 台灣佳味</a></li>
+                                                                                <li><a href="https://www.meowchan.com.tw" target="_blank">貓將 日本料理</a></li>
+                                                                            </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <!--END MAINMENU AREA END-->
+        </div>
+
+            <!--HHOME SLIDER AREA-->
+        <div class="slider-area">
+        <div class="pogoSlider">
+                    <div class="pogoSlider-slide" data-transition="fade" data-duration="1500" data-image-pc="/storage/website/kv/20250326142317_PC-KV.jpeg" data-image-mobile="/storage/website/kv/20250326142317_Mobile-KV.jpeg">
+                <h1 class="pogoSlider-slide-element" data-in="expand" data-out="expand" data-duration="1500"></h1>
+                            </div>
+                </div>
+    </div>
+        <!--HOME SLIDER AREA END-->
+
+    </header>
+    <!--END TOP AREA-->
+
+        <!--ABOUT AREA-->
+    <div class="container unit_title_block">
+        <div class="unit_title_bg">
+            <h2 class="">
+                餐廳據點            </h2>
+        </div>
+    </div>
+    <section class="about-area section-padding store-area">
+        <div class="container wow fadeIn">
+            <div class="row ">
+                
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                    <ul class="event-menu">
+                                                <li class="active"><a href="https://www.eatogether.com.tw/zh-TW/store/EAT007">台北信義店</a></li>          
+                                                <li class=""><a href="https://www.eatogether.com.tw/zh-TW/store/EAT005">台北京站店</a></li>          
+                                                <li class=""><a href="https://www.eatogether.com.tw/zh-TW/store/EAT009">新北板橋店</a></li>          
+                                                <li class=""><a href="https://www.eatogether.com.tw/zh-TW/store/EAT017">林口三井店</a></li>          
+                                            </ul>
+                </div>
+                            </div>
+        </div>
+                <div class="container wow fadeIn store_container_block">
+            <div class="row store_block">
+                <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                    <div class="store_title">
+                        基本資訊
+                    </div>
+                    <div class="store_content_block">
+                        <p class="store_addr_block"><i class="fa fa-map-marker"></i> 台北市信義區松壽路12號6樓(ATT 4 FUN)</p>
+                        <p>
+                            <i class="fa fa-phone"></i> 
+                            <a href="tel:02-7737-5889" class="store_content_mark">02-7737-5889</a>
+                        </p>
+                    </div>
+                    <div class="store_content_block">
+                        <p>座位數：364</p>
+                        <p>包廂：無</p>
+                    </div>
+                    <div class="store_content_block">
+                        <p>營業時間：</p>
+                        <p>午　餐　11：30 - 14：00<br />
+下午餐　14：30 - 16：30<br />
+晚　餐　17：30 - 21：30（平日週一至五營業至21:00）</p>
+                    </div>
+                    
+                    <div class="store_content_block">
+                        <p>支付方式：</p>
+                        <p>｜現金支付｜<br />
+｜信用卡｜<br />
+VISA / MASTER / JCB / 國民旅遊卡 / 銀聯卡<br />
+｜電子支付｜<br />
+Apple Pay / Google Pay / Samsung Pay / LINE Pay / 街口支付 / 悠遊付 / 支付寶 / 微信支付</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                    <div class="store_title no_data">
+                    </div>
+                    <div class="store_content_block">
+                        <p>交通資訊：</p>
+                        <p>｜公車｜ <br />
+- 站牌「華納威秀/松壽路口」，可搭乘20、266、284、611、藍10、651<br />
+｜捷運｜<br />
+- 板南線市政府站3號出口，步行約10~15分鐘<br />
+- 象山線101站4號出口，松智路轉松壽路，步行約10~15分鐘<br />
+｜開車資訊｜<br />
+- 國道1高於堤頂交流道接至基隆路轉松壽路即可到達</p>
+                    </div>
+                    <div class="store_content_block">
+                        <p>停車資訊：</p>
+                        <p>｜ATT 4 FUN地下停車場｜<br />
+- 持ATT 4 FUN消費發票，滿1000元，即可兌換免費停車1小時；滿2,000元，即可兌換免費停車2小時；每台車最高上限3小時。<br />
+◇ 免費停車請至B2F客服中心兌換。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="map_block wow fadeIn">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d225.9349228015568!2d121.56595764455712!3d25.035473410408684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abb0b6e22411%3A0xf5f74995447f4576!2zMTEwNTHlj7DljJfluILkv6HnvqnljYDmnb7lo73ot68xMuiZnzbmqJM!5e0!3m2!1szh-TW!2stw!4v1632376442801!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>        </div>
+                    </section>
+    <!--ABOUT AREA END-->
+        <div class="modal fade storeModal" tabindex="-1" role="dialog" id="storeModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d225.9349228015568!2d121.56595764455712!3d25.035473410408684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abb0b6e22411%3A0xf5f74995447f4576!2zMTEwNTHlj7DljJfluILkv6HnvqnljYDmnb7lo73ot68xMuiZnzbmqJM!5e0!3m2!1szh-TW!2stw!4v1632376442801!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--FOOER AREA-->
+        
+    
+    
+            <!-- 訂位 icon -->
+        <a href="https://www.feastogether.com.tw/booking/Eatogether" target="_blank" class="ai_cs"></a>
+    
+    <div class="footer-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                    <div class="footer-copyright">
+                        <a href="https://www.ieatogether.com.tw/policy.html" target="_blank">隱私權政策</a>
+                        <a href="https://allergen.feastogether.com.tw/EAT/food_safe" target="_blank">政府食安規範標示</a>
+                        <span>Copyright © 饗食天堂 (79955280) , 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--FOOER AREA END-->
+
+                <!--====== SCRIPTS JS ======-->
+    <script src="https://www.eatogether.com.tw/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/vendor/bootstrap.min.js"></script>
+
+    <!--====== PLUGINS JS ======-->
+    <script src="https://www.eatogether.com.tw/js/vendor/jquery.easing.1.3.js"></script>
+    <script src="https://www.eatogether.com.tw/js/vendor/jquery-migrate-1.2.1.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/jquery.pogo-slider.js"></script>
+    <script src="https://www.eatogether.com.tw/js/owl.carousel.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/jquery.mixitup.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/spectragram.js"></script>
+    <script src="https://www.eatogether.com.tw/js/jquery.magnific-popup.min.js"></script>
+    
+    <script src="https://www.eatogether.com.tw/js/bootstrap-datepicker.js"></script>
+    <script src="https://www.eatogether.com.tw/js/timepicker.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/waypoints.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/jquery.counterup.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/wow.min.js"></script>
+    <script src="https://www.eatogether.com.tw/js/contact-form.js"></script>
+    <script src="https://www.eatogether.com.tw/js/jquery.sticky.js"></script>
+
+    <!--===== ACTIVE JS=====-->
+    <script src="https://www.eatogether.com.tw/js/main.js?ver=2021022602"></script>
+
+    <script>
+        // 外國旅客訂位跳轉
+        function foreignRedirect()
+        {
+            var confirm_text = '此訂位表單僅供外國旅客聯繫客服人員協助訂位，填完表單後必須收到客服人員回覆，才知道是否成功訂位。\n This reservation form is for foreign tourists ONLY.  Please wait for our reply after finishing the form to check if the reservation is made successfully. ';
+            var foreign_href = '';
+            if (confirm(confirm_text)) {
+                window.location.href=foreign_href;
+            }
+            return false;
+
+        }
+
+    </script>
+
+    <script>
+        var $image_slide = $('#store_block').find('.store_image_sldie');
+        $(function(){
+
+        });
+
+        $(window).load(function(){
+            //圖片slide
+            image_slide = $image_slide.owlCarousel({
+                merge: true,
+                video: true,
+                items: 1,
+                smartSpeed: 1000,
+                loop: true,
+                // animateIn: 'slideInLeft',
+                // animateOut: 'slideOutRight',
+                animateIn: 'fadeInLeft',
+                animateOut: 'fadeOutRight',
+                // nav: true,
+                // navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
+                // autoplay: false,
+                autoplay: true,
+                autoplayTimeout: 2000,
+                margin: 0,
+                responsiveClass: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 1
+                    }
+                }
+            });
+                
+        });
+
+    </script>
+    </body>
+</html>

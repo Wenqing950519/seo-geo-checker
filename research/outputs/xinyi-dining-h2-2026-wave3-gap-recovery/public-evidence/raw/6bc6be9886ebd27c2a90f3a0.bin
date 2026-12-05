@@ -1,0 +1,256 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+	欣葉日本料理 | 欣葉國際餐飲集團
+</title><meta name="format-detection" content="telephone=no" /><meta name="theme-color" content="#E5A600" /><meta name="description" /><meta name="keywords" />
+    
+
+    <!--css-->
+    <link rel="stylesheet" href="stylesheets/style.css" />
+
+    <!-- icon -->
+    <link rel="apple-touch-icon" href="imgs/apple-touch-icon.png" /><link rel="shortcut icon" href="imgs/favicon.ico" />
+
+    <!-- script -->
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+
+    <!--[if lt IE 9]>
+<script src="js/html5shiv.js"></script>
+<script src="js/respond.min.js"></script>
+<![endif]-->
+
+    
+
+
+    <style>
+        /*如果螢幕寬度為1600px以下*/
+        @media screen and (max-width: 1600px) {
+            .logo {
+                padding: 5px 30px 0px 30px;
+            }
+
+            .global-nav > ul a {
+                padding: 5px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form method="post" action="./Index.aspx?BrandId=4" id="form1" style="width: 100%; height: 100%;">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+
+<script src="/ScriptResource.axd?d=vctAlhmpZRBG20j76otBxfuM2s5RK7uynyl4RN7WGCVkc_fvh2xT3uKylqMtAixwLkz6Bneav6a7X0GfC6lnzXkHxORYG5yKUKmS6C5RQ7SfGPZ8Ca69dxl_tLax78Pxq_TEH8GHoMM27Nxrfe73frUNxFZJfxgAjVoLp53saBWx76mZ0&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="A2AA3222" />
+        
+
+        <div id="preloader">
+            <div class="loading-bar"></div>
+        </div>
+        <header>
+            <div class="inner">
+                <input type="checkbox" id="mobile_menu" />
+                <label for="mobile_menu"><span></span></label>
+                <a id="hypIndex" class="logo" href="Index.aspx?BrandId=4"><img id="imgLogo" src="../../../UploadFolder/file/fileUpload/9b51180e-093a-4d5d-9e8a-173e1ea52474.png" /></a>
+                <div class="mobile_dropdown">
+                    <nav class="global-nav">
+                        <ul>
+                            <li>
+                                <a id="hypAbout" href="About.aspx?BrandId=4">關於我們</a></li>
+                            <li>
+                                <a id="hypNews" href="News.aspx?BrandId=4">活動訊息</a></li>
+                            <li class="more">
+                                <a href="#">分店資訊<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        
+                                                <li>
+                                                    <a id="rpStore_hypStore_0" href="Store.aspx?BrandId=4&amp;Id=50">彩膳楽亭-台北松山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_1" href="Store.aspx?BrandId=4&amp;Id=15">館前店-台北市中正區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore_hypStore_2" href="Store.aspx?BrandId=4&amp;Id=17">中茂店-桃園市桃園區</a></li>
+                                            
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <a id="hypMenu" href="Menu.aspx?BrandId=4">美味佳餚</a></li>
+                            
+                            <li class="more">
+                                <a href="#">線上訂位<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        
+                                                <li>
+                                                    <a id="rpStore2_hypStore_0" href="https://www.tablecheck.com/zh-TW/shin-yeh-jiankang/reserve/message?utm_source=official_website" target="_blank">彩膳楽亭-台北松山區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore2_hypStore_1" href="https://www.tablecheck.com/zh-TW/shops/japanese-buffet-guancian/reserve?utm_source=official_website" target="_blank">館前店-台北市中正區</a></li>
+                                            
+                                                <li>
+                                                    <a id="rpStore2_hypStore_2" href="https://www.tablecheck.com/zh-TW/shops/japanese-buffet-chungmao/reserve?utm_source=official_website" target="_blank">中茂店-桃園市桃園區</a></li>
+                                            
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                            <li>
+                                <a id="hypLinkUrl_Join" title="另開視窗到人才招募" href="https://www.104.com.tw/company/5k8k3o0?job=%E6%97%A5%E6%9C%AC%E6%96%99%E7%90%86&amp;roleJobCat=0_0&amp;area=0&amp;page=1&amp;pageSize=20&amp;order=8&amp;asc=0&amp;jobsource=tab_job_to_cs&amp;tab=job" target="_blank">人才招募</a>
+                            </li>
+                            <li>
+                                <a id="hypContact" href="../info/ContactB.aspx?BrandId=4">聯絡我們</a>
+                            </li>
+                            
+                        </ul>
+                    </nav>
+                    <div class="social_media">
+                        <a id="hypLinkUrl_FB" href="https://www.facebook.com/ShinyehJapanese" target="_blank"><span class="icon-icon_facebook"></span></a>
+                        <a id="hypLinkUrl_YT" href="https://www.youtube.com/playlist?list=PLLpDVdaXz6GQ7gdpdSsIJIo96AN4eVydB" target="_blank"><span class="icon-youtube"></span></a>
+                    </div>
+                    <div class="language">
+                        <ul>
+                            <li class="more"><a href="#">Language<span class="icon-icon_arrow_r2"></span></a>
+                                <div class="sub_nav">
+                                    <ul>
+                                        <li><a href="../../zh/brand/Index.aspx?BrandId=4">中文版</a></li>
+                                        <li><a href="../../en/brand/Index.aspx?BrandId=4">English</a></li>
+                                        <li><a href="../../ja/brand/Index.aspx?BrandId=4">日本語</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+    <div class="kv">
+        
+        <div class="item">
+            <a href='https://www.shinyeh.com.tw/content/zh/brand/NewsDetail.aspx?BrandId=4&Id=3837'  ><p class="kvimg desktop" style="background-image: url(/UploadFolder/file/fileUpload/97c6f1f3-7428-40ee-8d3e-6ab6d4e353b0.jpg)"></p></a>
+            <a href='https://www.shinyeh.com.tw/content/zh/brand/NewsDetail.aspx?BrandId=4&Id=3837'  ><p class="kvimg mobile" style="background-image: url(/UploadFolder/file/fileUpload/7bd63feb-6775-41b8-9e0b-ce6735cc20ea.jpg)"></p></a>
+        </div>
+    
+        <div class="item">
+            <p class="kvimg desktop" style="background-image: url(/UploadFolder/file/fileUpload/f5ae218b-b37e-45f0-ad5b-f3daf5a8c750.jpg)"></p>
+            <p class="kvimg mobile" style="background-image: url(/UploadFolder/file/fileUpload/a3cef1f7-0ffc-4b07-b6ae-b8ea90dd418b.jpg)"></p>
+        </div>
+    
+        <div class="item">
+            <p class="kvimg desktop" style="background-image: url(/UploadFolder/file/fileUpload/5d76c258-9045-43f1-b48b-4431b55155a7.jpg)"></p>
+            <p class="kvimg mobile" style="background-image: url(/UploadFolder/file/fileUpload/912ce3e4-bec2-40e4-8f98-1309a2edbcaa.jpg)"></p>
+        </div>
+    
+        <div class="item">
+            <p class="kvimg desktop" style="background-image: url(/UploadFolder/file/fileUpload/a8d9b999-d543-432a-8a7e-949e7daa123d.jpg)"></p>
+            <p class="kvimg mobile" style="background-image: url(/UploadFolder/file/fileUpload/dab2217c-ee45-4264-b16e-2d98129f0bbc.jpg)"></p>
+        </div>
+    
+        <div class="item">
+            <p class="kvimg desktop" style="background-image: url(/UploadFolder/file/fileUpload/2dd2b8ba-df1b-47ec-b6c4-b4076b406ee5.jpg)"></p>
+            <p class="kvimg mobile" style="background-image: url(/UploadFolder/file/fileUpload/0aa35af6-b40d-4682-aa50-e7fa7d357e87.jpg)"></p>
+        </div>
+    
+
+    </div>
+
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$hdnBrandId" id="ContentPlaceHolder1_hdnBrandId" value="4" />
+
+
+        <!--logo slick-->
+        <div class="bandlogo">
+            
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_0" href="../brand/Index.aspx?BrandId=1"><img id="rpRotation_imgPic_0" src="../../../UploadFolder/file/fileUpload/19d005ff-72cf-4b7d-ad66-8032a5343905.png" alt="欣葉" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_1" href="../brand/Index.aspx?BrandId=3"><img id="rpRotation_imgPic_1" src="../../../UploadFolder/file/fileUpload/6415024c-1d82-4609-9180-e75f5df45ac7.png" alt="欣葉小聚" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_2" href="../Brand/Index.aspx?BrandId=11"><img id="rpRotation_imgPic_2" src="../../../UploadFolder/file/fileUpload/a8b77a89-80b0-4df3-b87c-daffe6a75f51.png" alt="欣葉鐘菜" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_3" href="https://www.shinyeh.com.tw/content/zh/Brand/Index.aspx?BrandId=14"><img id="rpRotation_imgPic_3" src="../../../UploadFolder/file/fileUpload/3d9878eb-343c-4532-bfa4-1d682343694e.png" alt="NAGOMI" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_4" href="../brand/Index.aspx?BrandId=4"><img id="rpRotation_imgPic_4" src="../../../UploadFolder/file/fileUpload/50ade465-0ddf-48bd-b832-367f3bafcc44.png" alt="欣葉-日本料理" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_5" href="../brand/Index.aspx?BrandId=5"><img id="rpRotation_imgPic_5" src="../../../UploadFolder/file/fileUpload/ce494a32-ec94-46b6-930c-e563220b7669.png" alt="欣葉-呷哺呷哺" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_6" href="../brand/Index.aspx?BrandId=7"><img id="rpRotation_imgPic_6" src="../../../UploadFolder/file/fileUpload/e10b49d4-8516-4670-848a-16fb4420f35d.png" alt="PAPPARICH" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_7" href="https://www.shinyeh.com.tw/content/zh/Brand/Index.aspx?BrandId=13"><img id="rpRotation_imgPic_7" src="../../../UploadFolder/file/fileUpload/420dfb4c-e9c6-4afa-8336-fb30c3331358.jpg" alt="欣葉．生活．廚房" /></a>
+                    </div>
+                
+                    <div>
+                        <a id="rpRotation_hypLinkUrl_8" href="../brand/Index.aspx?BrandId=6"><img id="rpRotation_imgPic_8" src="../../../UploadFolder/file/fileUpload/edbc7503-80cc-4bae-bef5-87ab785f53c5.png" alt="咖哩匠" /></a>
+                    </div>
+                
+        </div>
+        <!--logo slick-->
+
+        <!--footer-->
+        <footer id="index_footer">
+        <div class="footer_nav">
+            <a href="../info/Index.aspx">
+                <img src="imgs/home.svg" alt="欣葉國際官網" />欣葉國際官網</a><a id="brands">欣葉品牌<span class="icon-icon_arrow_l"></span></a>
+        </div>
+        <small>Copyright © 2019 欣葉國際餐飲股份有限公司</small>
+        </footer>
+
+    </form>
+
+    <script type="text/javascript" src="js/plugins.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+
+    <style type="text/css">
+        .global-nav > ul .sub_nav {
+            background: #204c39;
+        }
+
+        @media screen and (min-width: 992px) {
+            .global-nav > ul .sub_nav a:hover {
+                color: #204c39;
+            }
+        }
+    </style>
+
+    
+<script>
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-65959380-1', 'auto');
+    ga('send', 'pageview');
+
+</script>
+</body>
+</html>

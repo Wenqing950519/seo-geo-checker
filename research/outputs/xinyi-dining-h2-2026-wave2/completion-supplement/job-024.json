@@ -1,0 +1,17 @@
+{
+  "id": 24,
+  "input_url": "https://www.inparadise.com.tw/",
+  "store_id": "XY-015",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0039-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0039-response.txt",
+  "sequence": 24,
+  "started_at": "2026-11-10T01:24:53.608Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_16b726ce-af5a-4959-8d03-b5b986329cf5",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:56.940Z"
+}

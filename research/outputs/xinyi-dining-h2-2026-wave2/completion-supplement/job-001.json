@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "input_url": "https://www.apointsteak.com.tw/",
+  "store_id": "XY-003",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0002-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0002-response.txt",
+  "sequence": 1,
+  "started_at": "2026-11-10T01:24:14.310Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_59987f7a-6547-47d7-90ba-493c39fc3975",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:17.907Z"
+}

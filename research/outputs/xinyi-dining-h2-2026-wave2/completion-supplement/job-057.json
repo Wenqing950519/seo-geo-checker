@@ -1,0 +1,17 @@
+{
+  "id": 57,
+  "input_url": "https://www.twgtea.com/",
+  "store_id": "XY-070",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0094-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0094-response.txt",
+  "sequence": 57,
+  "started_at": "2026-11-10T01:25:50.563Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_6185f4ad-1bf4-4528-bae7-1e98fef94ed1",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:53.557Z"
+}

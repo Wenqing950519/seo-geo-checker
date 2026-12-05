@@ -1,0 +1,10 @@
+{
+  "run_id": "whitepaper-xinyi-wave3-2026-12-04-v2q",
+  "sequence": 95,
+  "provider": "deepseek",
+  "completed_at": "2026-12-04T08:04:07.774Z",
+  "http_status": 200,
+  "request_id": null,
+  "content_type": "application/json",
+  "response_file": "0095-response.txt"
+}

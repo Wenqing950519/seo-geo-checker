@@ -1,0 +1,24 @@
+{
+  "frozen_at": "2026-11-10T01:30:05.355Z",
+  "frozen": {
+    "run_id": "whitepaper-xinyi-wave2-2026-11-10-retry-xy060",
+    "input_url": "https://www.orangeshabu.com/",
+    "store_id": "XY-060",
+    "original_protocol": "research/outputs/xinyi-dining-h2-2026-wave2/protocol.json",
+    "timezone": "Asia/Taipei",
+    "collection_date": "2026-11-10",
+    "purpose": "One same-day retry of the existing input and protocol, separately preserved",
+    "caps": {
+      "perplexity": 4,
+      "deepseek": 1
+    },
+    "models": {
+      "perplexity": "sonar",
+      "deepseek": "deepseek-v4-flash",
+      "deepseek_configured_release": "0731",
+      "deepseek_serving_model_per_official_docs": "DeepSeek-V4.1-Flash",
+      "deepseek_model_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    "queries": "xinyi-dining-2026h2-v2.0"
+  }
+}

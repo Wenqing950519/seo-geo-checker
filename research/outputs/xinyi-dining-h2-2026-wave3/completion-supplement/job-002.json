@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "input_url": "https://www.85td-101.com/",
+  "store_id": "XY-066",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0003-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0003-response.txt",
+  "sequence": 2,
+  "started_at": "2026-12-04T08:07:52.516Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_338fbff0-45cd-4c27-a5ce-47f22ccc115e",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:07:55.369Z"
+}

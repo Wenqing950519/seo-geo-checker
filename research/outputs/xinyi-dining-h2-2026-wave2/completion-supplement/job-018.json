@@ -1,0 +1,17 @@
+{
+  "id": 18,
+  "input_url": "https://www.ichiran.com.tw/",
+  "store_id": "XY-012",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0029-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0029-response.txt",
+  "sequence": 18,
+  "started_at": "2026-11-10T01:24:43.074Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_03983a43-f6c5-47d1-9eae-010371680e46",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:46.300Z"
+}

@@ -1,0 +1,17 @@
+{
+  "id": 12,
+  "input_url": "https://www.gbarestaurants.com.tw/",
+  "store_id": "XY-045",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0019-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0019-response.txt",
+  "sequence": 12,
+  "started_at": "2026-11-10T01:24:32.956Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_0be5abfd-fd42-4228-8723-69519202edd9",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:36.143Z"
+}

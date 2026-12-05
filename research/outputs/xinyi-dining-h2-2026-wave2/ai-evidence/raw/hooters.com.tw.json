@@ -1,0 +1,513 @@
+{
+  "url": "https://www.hooters.com.tw/",
+  "measured_at": "2026-11-10T01:09:31.665Z",
+  "pipeline_version": "3.0.0-query1.5.0-perplexity-p2.1.0-s3.1.0-trust1.0.0",
+  "parser_version": "2.1.0",
+  "scoring_version": "3.1.0",
+  "query_set_version": "xinyi-dining-2026h2-v2.0",
+  "search_evidence": {
+    "enabled": true,
+    "provider": "perplexity",
+    "plan": {
+      "location": null,
+      "category": null,
+      "querySetVersion": "xinyi-dining-2026h2-v2.0",
+      "queries": [
+        "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "台北信義區聚餐推薦？",
+        "信義區想吃高評價的火鍋或燒肉推薦？"
+      ],
+      "queryIds": [
+        "dating-celebration-01",
+        "gathering-general-01",
+        "hotpot-bbq-01"
+      ],
+      "queryIntents": [
+        "recommendation",
+        "recommendation",
+        "comparison"
+      ]
+    },
+    "authority": {
+      "enabled": true,
+      "provider": "perplexity",
+      "model": "sonar",
+      "query": "Verify the exact entity represented by website hooters.com.tw (title: Hooters 美式餐廳). Find only public sources that clearly refer to this exact website or brand. Exclude similarly named but unrelated entities. Return unknown if entity alignment cannot be verified. Cite every retained source. Start with exactly ALIASES: name1 | name2 using only names supported by the official site or corroborating sources; otherwise write ALIASES: UNKNOWN.",
+      "answer": "ALIASES: Hooters 美式餐廳 | Hooters Taiwan\n\nThe exact website hooters.com.tw represents Hooters’ Taiwan restaurant business. The official site identifies itself as “Hooters 美式餐廳” and provides Taiwan branch information.[1] Its English “About Hooters” page explicitly refers to “HOOTERS in Taiwan” and states that it has operated there since 1997.[4]",
+      "citations": [
+        "https://www.hooters.com.tw/",
+        "https://www.hooters.com.tw/party/tour-group/",
+        "https://www.hooters.com.tw/menu/sandwiches-burgers/",
+        "https://www.hooters.com.tw/en/about-hooters/",
+        "https://www.hooters.com.tw/en/%E5%85%A8%E5%8F%B0%E6%9C%80%E5%BC%B7%E6%B4%BE%E5%B0%8D%E5%A0%B4%E5%9C%B0%E4%B8%8D%E4%B8%80%E6%A8%A3%E7%9A%84party%E5%B0%B1%E4%BA%A4%E7%B5%A6hooters-2/",
+        "https://www.hooters.com.tw/menu/%E6%85%B6%E5%9F%8E%E5%BA%97-%E9%80%B1%E5%85%AD%E3%80%81%E6%97%A5%E6%97%A9%E5%8D%88%E9%A4%90/",
+        "https://www.hooters.com.tw/member/",
+        "https://www.hooters.com.tw/menu/%E7%B6%93%E5%85%B8%E6%91%AF%E6%84%9B/",
+        "https://www.hooters.com.tw/menu/steak-tacos/",
+        "https://www.hooters.com.tw/en/party/business-party/"
+      ],
+      "searchResults": [
+        {
+          "date": "2024-12-31",
+          "last_updated": "2026-03-11",
+          "place_metadata": null,
+          "snippet": "台灣分店資訊 HOOTERS LET'S PARTY 想辦不一樣的PARTY嗎？聖誕節、尾牙、春酒、慶生、迎新、送舊、喜宴、告別單身、記者會、產品發表會…等 快預約來享受美食與歡樂！",
+          "source": "web",
+          "title": "Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/"
+        },
+        {
+          "date": "2024-12-04",
+          "last_updated": "2025-02-10",
+          "place_metadata": null,
+          "snippet": "信義店坐落於台北最繁華的商業區，鄰近台北101，坐擁無敵夜景體驗都市風情。慶城店位在台北市中心交通便利處，搭乘巴士或捷運到訪都很便捷。",
+          "source": "web",
+          "title": "旅遊團餐餐廳/旅行團包場團體餐廳 - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/party/tour-group/"
+        },
+        {
+          "date": "2025-02-21",
+          "last_updated": "2025-03-04",
+          "place_metadata": null,
+          "snippet": "Sandwich $458 費城牛肉芝士三明治Philly Cheese Beef Sandwich $458 巴哈莎莎堡Baja Burger $488 瑞士起司蘑菇漢堡Swiss Cheese & Mushroom Burger $458 辣味雞柳條三明治Original Chicken Strip Cheese Sandwich $458 西部牛仔堡Western BBQ Burger $518 菇菇素漢堡Veggie Burger $418 巨無霸雙層牛肉堡Double D Burger $598",
+          "source": "web",
+          "title": "三明治 & 漢堡 - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/menu/sandwiches-burgers/"
+        },
+        {
+          "date": "2025-02-25",
+          "last_updated": "2026-03-15",
+          "place_metadata": null,
+          "snippet": "Since 1997, HOOTERS in Taiwan has been in sync with its global counterparts, winning over food lovers with classic American-style buffalo wings, burgers, seafood, and ice-cold beer.",
+          "source": "web",
+          "title": "About Hooters",
+          "url": "https://www.hooters.com.tw/en/about-hooters/"
+        },
+        {
+          "date": "2024-11-28",
+          "last_updated": "2026-01-17",
+          "place_metadata": null,
+          "snippet": "非包場，30位以上，可選優惠美式\n...\n🎉包場專線 : (02)7709-6927 行銷部",
+          "source": "web",
+          "title": "全台最強派對場地不一樣的PARTY就交給Hooters! - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/en/%E5%85%A8%E5%8F%B0%E6%9C%80%E5%BC%B7%E6%B4%BE%E5%B0%8D%E5%A0%B4%E5%9C%B0%E4%B8%8D%E4%B8%80%E6%A8%A3%E7%9A%84party%E5%B0%B1%E4%BA%A4%E7%B5%A6hooters-2/"
+        },
+        {
+          "date": "2025-07-01",
+          "last_updated": "2025-07-04",
+          "place_metadata": null,
+          "snippet": "大口吃肉『燃燒卡路里』拼盤The Meat Feast Brunch Platter 適合2~3人享用 $1298 塔可餅當家『大滿貫』拼盤The Big Bite Brunch Platter 適合2~3人享用",
+          "source": "web",
+          "title": "慶城店 週六、日早午餐 - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/menu/%E6%85%B6%E5%9F%8E%E5%BA%97-%E9%80%B1%E5%85%AD%E3%80%81%E6%97%A5%E6%97%A9%E5%8D%88%E9%A4%90/"
+        },
+        {
+          "date": "2024-12-30",
+          "last_updated": "2026-01-17",
+          "place_metadata": null,
+          "snippet": "## 馬上加入 Hooters Taiwan 會員，享優惠，接收好康訊息呦！",
+          "source": "web",
+          "title": "會員優惠- Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/member/"
+        },
+        {
+          "date": "2025-12-02",
+          "last_updated": "2026-01-20",
+          "place_metadata": null,
+          "snippet": "起司冷肉盤 $758Salami And Cheese Platter Salami Mini Platter 單點火腿組合 $588 Cheese Mini Platter 單點起司組合 $298 辣炒三腸Stir-Fry Pork Sausage $398 馬芝拉起司條Mozzarella Cheese Sticks $398 菇奶奶Fried Mushrooms $338 洋蔥圈Fried Onion Rings $358 牛肉辣醬起司薯Big Dipper Chili Cheese Fries $318 四大天王Kings Platter $598",
+          "source": "web",
+          "title": "經典摯愛 - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/menu/%E7%B6%93%E5%85%B8%E6%91%AF%E6%84%9B/"
+        },
+        {
+          "date": "2025-02-21",
+          "last_updated": "2025-03-21",
+          "place_metadata": null,
+          "snippet": "Beef Short Ribs $868 威靈頓鮭魚排Wellington Salmon Fillet $698 QQ德國豬腳Pork Knuckle $758 海陸巴哈玉米餅Tacos Combo $468 鮮魚巴哈玉米餅(香煎/酥炸) Baja Fish Tacos $438 雞肉巴哈玉米餅Buffalo Chicken Tacos $438 鮮蝦巴哈玉米餅Baja Shrimp Tacos $498",
+          "source": "web",
+          "title": "排餐 & 巴哈玉米餅 - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/menu/steak-tacos/"
+        },
+        {
+          "date": "2024-11-21",
+          "last_updated": "2025-02-28",
+          "place_metadata": null,
+          "snippet": "室內：竹北店150人；信義店170人；慶城店170人大場地，室外：免費使用",
+          "source": "web",
+          "title": "Business Party - Hooters 美式餐廳",
+          "url": "https://www.hooters.com.tw/en/party/business-party/"
+        }
+      ],
+      "usage": {
+        "inputTokens": 122,
+        "outputTokens": 91,
+        "totalTokens": 213
+      },
+      "latencyMs": 3440,
+      "attempts": 1
+    },
+    "discovery": [
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "answer": "信義區可優先考慮以下高級餐廳：\n\n- **莫爾頓牛排館（Morton’s The Steakhouse）**：位於微風信義高樓層，主打美式牛排，適合生日、紀念日與景觀約會。[1][5]\n- **Smith & Wollensky Taipei**：高級牛排館，適合重視肉類料理與慶祝儀式感的場合；部分資料提及節慶蛋糕服務，實際方案需向餐廳確認。[9]\n- **枡和和牛清酒專門店**：適合喜歡和牛與清酒、希望氣氛較親密的約會。[2]\n- **君曜雞湯**：提供較大型包廂，適合多人生日聚餐或慶祝活動。[4]\n- **暖暖私宅、天邊的家**：資料將兩者列為適合私密約會的選擇，但餐廳菜單、價格與最新營業資訊未知。[2]\n\n訂位前應確認：是否提供生日蛋糕或甜點、景",
+        "citations": [
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://ai-finedining.com/best/xinyi-date-night/",
+          "https://www.gotrip.hk/%E5%8F%B0%E5%8C%97%E9%A4%90%E5%BB%B3/%E5%8F%B0%E5%8C%97%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%B4%84%E6%9C%83%E9%A4%90%E5%BB%B3-%E4%BF%A1%E7%BE%A9%E5%8D%80-%E5%8F%B0%E5%8C%97-aplt-859083/",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://maggieblog.tw/post-34954480/",
+          "https://www.opentable.com.tw/features/best-restaurants-for-birthdays-greater-taipei-area-xinyi-district",
+          "https://salihaha.com/dating-restaurant/",
+          "https://jzhappylifeday.com/restaurant-2/",
+          "https://wei102299.pixnet.net/blog/posts/9475300319",
+          "https://www.elle.com/tw/life/foodie/g39383389/taipei-restaurant/"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-06-26",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "#### 視覺與味覺兼俱的經典紐約風味海陸饗宴、信義慶生餐廳",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包 - Ke...",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": null,
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "信義區目前收錄 24 家適合約會的精緻餐廳。想要包場私密感,首推頂樓天台私廚「暖暖私宅」與無菜單的「天邊的家」(Google 評分皆 4.9 以上);想以和牛配清酒加溫氣氛,「枡和 和牛清酒專門店」是區內評價最高的選擇之一(Google 5.0)。完整列表見下表。",
+            "source": "web",
+            "title": "信義區約會餐廳推薦:24 家精選合集(2026 持續更新) - AI Fine Dining",
+            "url": "https://ai-finedining.com/best/xinyi-date-night/"
+          },
+          {
+            "date": "2024-04-15",
+            "last_updated": "2026-01-16",
+            "place_metadata": null,
+            "snippet": "## 台北信義區約會餐廳2023｜15間台北信義區約會餐廳推介名單",
+            "source": "web",
+            "title": "15間台北信義區必食約會餐廳推介！ - GOtrip.hk",
+            "url": "https://www.gotrip.hk/%E5%8F%B0%E5%8C%97%E9%A4%90%E5%BB%B3/%E5%8F%B0%E5%8C%97%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%B4%84%E6%9C%83%E9%A4%90%E5%BB%B3-%E4%BF%A1%E7%BE%A9%E5%8D%80-%E5%8F%B0%E5%8C%97-aplt-859083/"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "台北信義區美食**《君曜雞湯》** 在網路擁有「雞湯界LV」稱號的好喝雞湯火鍋，餐廳提供可歡唱的大包廂空間，適合重要節日、生日慶祝、活動派對和長官升遷等推薦",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2024-11-13",
+            "last_updated": "2026-07-18",
+            "place_metadata": null,
+            "snippet": "台北高級牛排餐廳推薦生日約會餐廳推薦，位於信義區微風信義45樓的莫爾頓牛排，Google4000則評論4.2星，莫爾頓牛排是來自美國芝加哥的",
+            "source": "web",
+            "title": "台北約會餐廳推薦｜精選20間生日、特殊節日、求婚，質感浪漫餐廳推薦 – 瑪姬幸福過日子",
+            "url": "https://maggieblog.tw/post-34954480/"
+          },
+          {
+            "date": "2026-09-22",
+            "last_updated": "2026-11-07",
+            "place_metadata": null,
+            "snippet": "餐點都還不錯，牛排真的好吃，內部裝潢稍舊，但也很乾淨，用餐氛圍輕鬆但也不會到吵鬧，聚會、約會都很適合，且用餐可折抵停車費4小時，推薦",
+            "source": "web",
+            "title": "位於信義區​且適合慶祝生日的優質餐廳 - OpenTable",
+            "url": "https://www.opentable.com.tw/features/best-restaurants-for-birthdays-greater-taipei-area-xinyi-district"
+          },
+          {
+            "date": "2026-02-06",
+            "last_updated": "2026-09-22",
+            "place_metadata": null,
+            "snippet": "•地址：台北市信義區忠孝東路五段68號(微風信義46樓)",
+            "source": "web",
+            "title": "2026情人節特輯*台北46間浪漫約會餐廳整理*燈光好氣氛佳,平價也有 ...",
+            "url": "https://salihaha.com/dating-restaurant/"
+          },
+          {
+            "date": "2026-03-04",
+            "last_updated": "2026-09-29",
+            "place_metadata": null,
+            "snippet": "七夕情人節、生日、紀念日想安排約會行程時，最重要的就是找到一間氣氛好、餐點穩定又適合慶祝的餐廳。雙北約會餐廳選擇非常多，整理多間適合情侶約會的台北慶祝餐廳，台北東區、信義區、大安區都有不少熱門口袋名單，類型包含燒肉店、高級牛排館、餐酒館、鐵板燒料理等。",
+            "source": "web",
+            "title": "生日餐廳推薦！雙北精緻浪漫儀式感高級餐廳懶人包",
+            "url": "https://jzhappylifeday.com/restaurant-2/"
+          },
+          {
+            "date": "2020-05-12",
+            "last_updated": "2026-10-18",
+            "place_metadata": null,
+            "snippet": "**** **Smith & Wollensky Taipei 史密斯華倫斯基牛排館** **（有贈節慶蛋糕）**",
+            "source": "web",
+            "title": "精選25家生日/週年/情人節高檔浪漫首選約會餐廳｜客單1500 ...",
+            "url": "https://wei102299.pixnet.net/blog/posts/9475300319"
+          },
+          {
+            "date": "2022-03-16",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "地址：台北市信義區忠孝東路五段68號47樓（微風信義47樓）",
+            "source": "web",
+            "title": "台北約會氣氛餐廳推薦！適合求婚、慶生的「高級牛排",
+            "url": "https://www.elle.com/tw/life/foodie/g39383389/taipei-restaurant/"
+          }
+        ],
+        "usage": {
+          "inputTokens": 51,
+          "outputTokens": 265,
+          "totalTokens": 316
+        },
+        "latencyMs": 4294,
+        "attempts": 1,
+        "queryId": "dating-celebration-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區聚餐推薦？",
+        "answer": "台北信義區聚餐可依需求選擇：\n\n- **多人吃到飽**：饗食天堂、旭集、饗饗、饗 A Joy；適合公司餐敘或同學會。[1][3][5]\n- **包廂聚餐**：Anju，鄰近捷運台北101／世貿站，最大包廂可容納約36人。[6]\n- **燒肉**：燒肉的名門赤虎信義安和店、燒肉中山 ZONZEN 台北信義店。[2][4]\n- **火鍋**：新馬辣經典麻辣鍋 Plus+、涮乃葉。[5]\n- **中式多人菜**：潮萃火焰瀨尿燒鵝，資料稱適合約6至8人，需提前預訂。[7]\n\n實際價格、營業時間、包廂與訂位狀況：**未知，請向餐廳確認**。",
+        "citations": [
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://www.opentable.com.tw/features/best-restaurants-for-groups-greater-taipei-area-xinyi-district",
+          "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://supertaste.tvbs.com.tw/pack/346434",
+          "https://taiwan17go.com/xinyiboxrestaurant/",
+          "https://kaikk.tw/xinyi-taipei/",
+          "https://niniyeh.com/xinyi-food-guide/",
+          "https://eggie.tw/blog/posts/8226109444",
+          "https://hk.trip.com/moments/theme/destination-xinyi-district-2015838-restaurant-993134/"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-06-26",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "吃到飽是台灣人很愛的飲食型態之一，信義區堪稱Buffet激戰區，知名餐廳及五星級飯店自助餐都沒缺席，十分適合公司餐敘或同學會等多人聚餐。",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包 - Ke...",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": "2026-09-13",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "###### 2. 燒肉的名門 赤虎 信義安和店",
+            "source": "web",
+            "title": "位於信義區, 大臺北地區​且適合團體聚餐的優質餐廳 - OpenTable",
+            "url": "https://www.opentable.com.tw/features/best-restaurants-for-groups-greater-taipei-area-xinyi-district"
+          },
+          {
+            "date": "2026-03-24",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "## 信義區美食｜饗食天堂 台北信義店",
+            "source": "web",
+            "title": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選",
+            "url": "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "Flare Taipei、小醉好Cafe by Another Round、燒肉中山ZONZEN 台北信義店",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2026-08-01",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "|吃到飽餐廳|饗A Joy、旭集、饗饗、新馬辣經典麻辣鍋Plus+、NAGOMI雅、Urban Paradise|饗食天堂、探索廚房、阿豬媽韓式烤肉吃到飽、Fundamental、凱菲屋、兩餐、涮乃葉|",
+            "source": "web",
+            "title": "2026信義區美食：解鎖吃到飽天花板、台菜餐酒館，踩點23家必吃餐廳！...",
+            "url": "https://supertaste.tvbs.com.tw/pack/346434"
+          },
+          {
+            "date": "2026-01-01",
+            "last_updated": "2026-11-03",
+            "place_metadata": null,
+            "snippet": "如果你也在找聚餐餐廳，那這間『Anju』絕對是推薦首選。Anju餐廳的位置就從捷運台北101站3號出口出來20秒就可以抵達。這個包廂是最大的包廂，總共可以容納36人。",
+            "source": "web",
+            "title": "台北信義區包廂餐廳有哪些？9間台北市信義區公司聚餐包廂懶人包 - 熱...",
+            "url": "https://taiwan17go.com/xinyiboxrestaurant/"
+          },
+          {
+            "date": "2025-06-07",
+            "last_updated": "2026-11-07",
+            "place_metadata": null,
+            "snippet": "【潮萃火焰瀨尿燒鵝】份量大，適合6~8人聚餐，需要提前訂位、訂鵝。",
+            "source": "web",
+            "title": "10間信義區美食這樣吃！平價套餐、高檔聚餐、約會餐廳都有，吃美食不...",
+            "url": "https://kaikk.tw/xinyi-taipei/"
+          },
+          {
+            "date": "2026-11-08",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "因為交通便利，信義區幾乎是我約會、朋友聚餐的首選。",
+            "source": "web",
+            "title": "信義區美食推薦｜30+餐廳小吃清單一次看",
+            "url": "https://niniyeh.com/xinyi-food-guide/"
+          },
+          {
+            "date": "2026-09-20",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "【**Chatterbox Cafe**】(**台北大巨蛋店**)\n...\n## 【 初泰 】(信義象山門市)",
+            "source": "web",
+            "title": "【2025 台北信義區美食懶人包】約會聚餐慶生餐廳推薦#市 ...",
+            "url": "https://eggie.tw/blog/posts/8226109444"
+          },
+          {
+            "date": null,
+            "last_updated": "2026-10-20",
+            "place_metadata": null,
+            "snippet": "看更多台北美食、聚餐餐廳➡️ #ayu吃台北 📍刁民-酸菜魚信義松仁店 交通：象山站1號出口走過來比較近 地址：台北市信義區松仁路101號B1樓 #台北美食 #刁民酸菜魚 #台北 #台北美食推薦 #酸菜魚 #刁民 #台北美食地圖 #信義區 #信義區美食",
+            "source": "web",
+            "title": "2025信義區餐廳推薦（於10月更新）",
+            "url": "https://hk.trip.com/moments/theme/destination-xinyi-district-2015838-restaurant-993134/"
+          }
+        ],
+        "usage": {
+          "inputTokens": 37,
+          "outputTokens": 246,
+          "totalTokens": 283
+        },
+        "latencyMs": 4436,
+        "attempts": 1,
+        "queryId": "gathering-general-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "信義區想吃高評價的火鍋或燒肉推薦？",
+        "answer": "信義區可優先考慮：\n\n- **橘色涮涮屋 A9 館**：高級涮涮鍋，均消約 **3,000元**；適合重視食材與聚餐品質者。[9]\n- **想肉了**：火鍋＋燒肉吃到飽，均消約 **1,000元**；適合想一次吃多種肉類、重視份量者。[2][6]\n- **壽喜燒吃到飽**：信義區有 **759元起**、包含和牛及海鮮炸物的選擇；店名與當期菜單未在資料中明確列出，**未知**。[8]\n- **石研室 石頭火鍋（信義誠品店）**：信義區熱門石頭火鍋選項；目前評分與價格資料不足，**未知**。[1]\n\n若要選一間：預算充足選橘色涮涮屋；想吃到飽選想肉了。",
+        "citations": [
+          "https://sfexplorer.tw/content/551",
+          "https://woman.udn.com/woman/story/123162/9424042",
+          "https://www.rayuncle.com/xinyi-hotpot/",
+          "https://dpmm2021.pixnet.net/blog/posts/16117922543",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://ifoodie.tw/restaurant/66f16c3d7be9c33b849254c0-%E6%83%B3%E8%82%89%E4%BA%86-%E8%87%AA%E5%8A%A9%E7%81%AB%E9%8D%8B%E5%90%83%E5%88%B0%E9%A3%BD",
+          "https://niniyeh.com/xinyi-hotpot/",
+          "https://supertaste.tvbs.com.tw/category/food/taipei-city/hot-pot?district=xinyi-district",
+          "https://ifoodie.tw/explore/%E5%8F%B0%E5%8C%97%E5%B8%82/list/%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%81%AB%E9%8D%8B",
+          "https://www.dcard.tw/f/food/p/260782035"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-11-06",
+            "last_updated": "2026-11-08",
+            "place_metadata": null,
+            "snippet": "### 【石研室 石頭火鍋 (信義誠品店)】",
+            "source": "web",
+            "title": "信義區火鍋推薦：精選10大熱門店，麻辣鍋、日式涮涮鍋等五大派系真實...",
+            "url": "https://sfexplorer.tw/content/551"
+          },
+          {
+            "date": "2026-04-06",
+            "last_updated": "2026-11-05",
+            "place_metadata": null,
+            "snippet": "想肉了是肉肉控的天堂，也是大胃王的最愛！主打簡單粗暴的吃法，火鍋和**燒肉** 通通吃到飽，重點是價格竟然千元有找，CP值直接拉滿！",
+            "source": "web",
+            "title": "【信義區美食】想肉了，肉肉控的天堂，大胃王的最愛！火鍋＋燒肉 ...",
+            "url": "https://woman.udn.com/woman/story/123162/9424042"
+          },
+          {
+            "date": "2025-04-10",
+            "last_updated": "2026-10-31",
+            "place_metadata": null,
+            "snippet": "- 信義區火鍋#1-黑武士火鍋推薦｜新光三越A9 - 黑武士火鍋香料處理",
+            "source": "web",
+            "title": "2025【信義區火鍋推薦】Top11台北高級火鍋百貨美食,A5和牛 ...",
+            "url": "https://www.rayuncle.com/xinyi-hotpot/"
+          },
+          {
+            "date": "2026-10-06",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "Google 評價：4.2\n...\nGoogle 評價：4.6",
+            "source": "web",
+            "title": "2026最新【信義區火鍋推薦】TOP7必吃信義區火鍋店訂位！吃到飽單 ...",
+            "url": "https://dpmm2021.pixnet.net/blog/posts/16117922543"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "台北信義區火鍋推薦「**燒石鼎石頭小火鍋信義店**」，菜單提供超過50種鍋物口味，價格最便宜170元起，自助吧冰沙、冷飲、咖啡、冰淇淋、豬油拌飯和白飯免費自取，用餐不另收服務費。",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2021-06-29",
+            "last_updated": "2026-10-28",
+            "place_metadata": null,
+            "snippet": "均消 $1000・台北信義區火鍋",
+            "source": "web",
+            "title": "想肉了 自助火鍋吃到飽 - 台北信義區的吃到飽餐廳 | 愛食記",
+            "url": "https://ifoodie.tw/restaurant/66f16c3d7be9c33b849254c0-%E6%83%B3%E8%82%89%E4%BA%86-%E8%87%AA%E5%8A%A9%E7%81%AB%E9%8D%8B%E5%90%83%E5%88%B0%E9%A3%BD"
+          },
+          {
+            "date": "2026-04-25",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "信義區漢方麻辣鍋推薦位在微風信義的《岩漿火鍋》",
+            "source": "web",
+            "title": "信義區火鍋推薦｜9間必訪清單一次看",
+            "url": "https://niniyeh.com/xinyi-hotpot/"
+          },
+          {
+            "date": "2026-11-09",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "- ### 信義區這家太狂！「壽喜燒吃到飽」759元起爽嗑和牛，海鮮炸物、甜點暢吃",
+            "source": "web",
+            "title": "台北市信義區火鍋推薦",
+            "url": "https://supertaste.tvbs.com.tw/category/food/taipei-city/hot-pot?district=xinyi-district"
+          },
+          {
+            "date": "2021-06-29",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "## 橘色涮涮屋A9館\n...\n均消 $3000",
+            "source": "web",
+            "title": "台北信義區火鍋 Top 15 推薦！ 紅九九個人鴛鴦鍋、無老鍋 信義店... |...",
+            "url": "https://ifoodie.tw/explore/%E5%8F%B0%E5%8C%97%E5%B8%82/list/%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%81%AB%E9%8D%8B"
+          },
+          {
+            "date": "2025-10-13",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "前幾天在信義區吃到一家叫 想肉了 的店，\n我原本只是想說隨便吃一下，",
+            "source": "web",
+            "title": "信義區500 吃到火鍋＋燒肉吃到飽- 美食",
+            "url": "https://www.dcard.tw/f/food/p/260782035"
+          }
+        ],
+        "usage": {
+          "inputTokens": 46,
+          "outputTokens": 251,
+          "totalTokens": 297
+        },
+        "latencyMs": 4335,
+        "attempts": 1,
+        "queryId": "hotpot-bbq-01",
+        "queryIntent": "comparison"
+      }
+    ]
+  },
+  "citation_resolution": {}
+}

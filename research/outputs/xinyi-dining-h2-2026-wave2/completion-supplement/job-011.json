@@ -1,0 +1,17 @@
+{
+  "id": 11,
+  "input_url": "https://www.gbarestaurants.com.tw/",
+  "store_id": "XY-045",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0018-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0018-response.txt",
+  "sequence": 11,
+  "started_at": "2026-11-10T01:24:31.455Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_4c6cf8cc-56bb-43ce-9029-e985a1babbda",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:34.580Z"
+}

@@ -1,0 +1,17 @@
+{
+  "id": 28,
+  "input_url": "https://www.kanpaiclassic.com.tw/",
+  "store_id": "XY-024",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0047-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0047-response.txt",
+  "sequence": 28,
+  "started_at": "2026-11-10T01:25:01.069Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_e49a0b2e-f041-4114-bf59-7fd2eb2ffafa",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:04.786Z"
+}

@@ -1,0 +1,17 @@
+{
+  "id": 61,
+  "input_url": "https://www.twgtea.com/",
+  "store_id": "XY-070",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0102-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0102-response.txt",
+  "sequence": 61,
+  "started_at": "2026-12-04T08:09:25.048Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_8eb30100-a913-48cb-be35-83735772f407",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:28.088Z"
+}

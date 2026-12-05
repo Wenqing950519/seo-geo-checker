@@ -1,0 +1,17 @@
+{
+  "id": 38,
+  "input_url": "https://www.lawrys.com.tw/",
+  "store_id": "XY-021",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0063-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0063-response.txt",
+  "sequence": 38,
+  "started_at": "2026-12-04T08:08:48.906Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_daa2c616-003d-4725-afae-9d1801d38071",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:52.166Z"
+}

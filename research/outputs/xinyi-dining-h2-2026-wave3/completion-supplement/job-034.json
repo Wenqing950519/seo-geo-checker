@@ -1,0 +1,17 @@
+{
+  "id": 34,
+  "input_url": "https://www.karenteppanyaki.com/",
+  "store_id": "XY-037",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0057-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0057-response.txt",
+  "sequence": 34,
+  "started_at": "2026-12-04T08:08:42.884Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_8cd17a6b-86c7-46ba-aec2-8b0c06a2f9d0",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:45.861Z"
+}

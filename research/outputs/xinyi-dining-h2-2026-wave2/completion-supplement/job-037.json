@@ -1,0 +1,17 @@
+{
+  "id": 37,
+  "input_url": "https://www.mortons.com/",
+  "store_id": "XY-042",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0062-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0062-response.txt",
+  "sequence": 37,
+  "started_at": "2026-11-10T01:25:16.386Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_2eaa9b1b-3bb7-4208-961c-fd58d9588d3c",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:19.689Z"
+}

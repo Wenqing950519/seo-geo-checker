@@ -1,0 +1,27 @@
+{
+  "run_id": "whitepaper-xinyi-wave3-2026-12-04-recovery-alternate-url",
+  "sequence": 1,
+  "provider": "perplexity",
+  "endpoint": "https://api.perplexity.ai/chat/completions",
+  "reserved_at": "2026-12-04T08:28:44.223Z",
+  "payload": {
+    "model": "sonar",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+      },
+      {
+        "role": "user",
+        "content": "Verify the exact entity represented by website skm.com.tw (title: MATSUZAKA TEI 樂軒松阪亭 專櫃/門市｜新光三越 | 新光百貨首頁 | 最新優惠 | SKM官方網站). Find only public sources that clearly refer to this exact website or brand. Exclude similarly named but unrelated entities. Return unknown if entity alignment cannot be verified. Cite every retained source. Start with exactly ALIASES: name1 | name2 using only names supported by the official site or corroborating sources; otherwise write ALIASES: UNKNOWN."
+      }
+    ],
+    "max_tokens": 260,
+    "temperature": 0,
+    "search_language_filter": [
+      "zh",
+      "en"
+    ],
+    "return_related_questions": false
+  }
+}

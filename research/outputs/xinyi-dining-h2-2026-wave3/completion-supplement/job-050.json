@@ -1,0 +1,17 @@
+{
+  "id": 50,
+  "input_url": "https://www.saffron46.com/",
+  "store_id": "XY-028",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0083-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0083-response.txt",
+  "sequence": 50,
+  "started_at": "2026-12-04T08:09:07.871Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_5d2db3ac-f6d1-4cea-9e1a-4100241444b8",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:10.537Z"
+}

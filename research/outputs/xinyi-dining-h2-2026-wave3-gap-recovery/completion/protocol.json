@@ -1,0 +1,269 @@
+{
+  "frozen_at": "2026-12-04T08:30:04.199Z",
+  "frozen": {
+    "run_id": "whitepaper-xinyi-wave3-2026-12-04-recovery-complete",
+    "timezone": "Asia/Taipei",
+    "collection_date": "2026-12-04",
+    "model": "sonar",
+    "max_tokens": 4096,
+    "requests_cap": 6,
+    "retries": 0,
+    "concurrency": 3,
+    "min_start_interval_ms": 1500,
+    "jobs": [
+      {
+        "original_url": "https://www.skm.com.tw/",
+        "measured_url": "https://www.skm.com.tw/brand/11129",
+        "store_id": "XY-006",
+        "expected_final_url": "https://www.skm.com.tw/brand/11129",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/9e00531cbc0e319c4c90a6e3.bin",
+        "supporting_official_url": "https://www.skm.com.tw/brand/11129",
+        "selection_reason": "已核准的品牌頁包含樂軒松阪亭與信義新天地 A4 6F 專櫃資訊",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "dating-celebration-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.skm.com.tw/brand/11129",
+        "primary_started_at": "2026-12-04T08:28:23.576Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0002-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0002-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/skm.com.tw.json",
+        "id": 1,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      },
+      {
+        "original_url": "https://www.skm.com.tw/",
+        "measured_url": "https://www.skm.com.tw/brand/11129",
+        "store_id": "XY-006",
+        "expected_final_url": "https://www.skm.com.tw/brand/11129",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/9e00531cbc0e319c4c90a6e3.bin",
+        "supporting_official_url": "https://www.skm.com.tw/brand/11129",
+        "selection_reason": "已核准的品牌頁包含樂軒松阪亭與信義新天地 A4 6F 專櫃資訊",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "gathering-general-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.skm.com.tw/brand/11129",
+        "primary_started_at": "2026-12-04T08:28:23.576Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0003-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0003-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/skm.com.tw.json",
+        "id": 2,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "台北信義區聚餐推薦？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      },
+      {
+        "original_url": "https://www.skm.com.tw/",
+        "measured_url": "https://www.skm.com.tw/brand/11129",
+        "store_id": "XY-006",
+        "expected_final_url": "https://www.skm.com.tw/brand/11129",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/9e00531cbc0e319c4c90a6e3.bin",
+        "supporting_official_url": "https://www.skm.com.tw/brand/11129",
+        "selection_reason": "已核准的品牌頁包含樂軒松阪亭與信義新天地 A4 6F 專櫃資訊",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "hotpot-bbq-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.skm.com.tw/brand/11129",
+        "primary_started_at": "2026-12-04T08:28:23.576Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0004-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0004-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/skm.com.tw.json",
+        "id": 3,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "信義區想吃高評價的火鍋或燒肉推薦？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      },
+      {
+        "original_url": "https://www.paradisegp.com/",
+        "measured_url": "https://www.paradisegp.com/tc/tw/",
+        "store_id": "XY-039",
+        "expected_final_url": "https://www.paradisegp.com/tc/tw/",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/07886c86c4f25c0d07730118.bin",
+        "supporting_official_url": "https://www.breeze.com.tw/stores/698",
+        "selection_reason": "已核准的集團台灣頁含樂天皇朝餐飲內容，微風官方櫃位頁確認信義店",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "dating-celebration-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.paradisegp.com/tc/tw/",
+        "primary_started_at": "2026-12-04T08:29:01.871Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0007-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0007-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/paradisegp.com.json",
+        "id": 4,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      },
+      {
+        "original_url": "https://www.paradisegp.com/",
+        "measured_url": "https://www.paradisegp.com/tc/tw/",
+        "store_id": "XY-039",
+        "expected_final_url": "https://www.paradisegp.com/tc/tw/",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/07886c86c4f25c0d07730118.bin",
+        "supporting_official_url": "https://www.breeze.com.tw/stores/698",
+        "selection_reason": "已核准的集團台灣頁含樂天皇朝餐飲內容，微風官方櫃位頁確認信義店",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "gathering-general-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.paradisegp.com/tc/tw/",
+        "primary_started_at": "2026-12-04T08:29:01.871Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0008-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0008-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/paradisegp.com.json",
+        "id": 5,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "台北信義區聚餐推薦？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      },
+      {
+        "original_url": "https://www.paradisegp.com/",
+        "measured_url": "https://www.paradisegp.com/tc/tw/",
+        "store_id": "XY-039",
+        "expected_final_url": "https://www.paradisegp.com/tc/tw/",
+        "evidence_ref": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/public-evidence/raw/07886c86c4f25c0d07730118.bin",
+        "supporting_official_url": "https://www.breeze.com.tw/stores/698",
+        "selection_reason": "已核准的集團台灣頁含樂天皇朝餐飲內容，微風官方櫃位頁確認信義店",
+        "local_browser_preload": "local-browser.cjs",
+        "phase": "alternate-url",
+        "query_id": "hotpot-bbq-01",
+        "primary_status": "success",
+        "fetched_url": "https://www.paradisegp.com/tc/tw/",
+        "primary_started_at": "2026-12-04T08:29:01.871Z",
+        "page_matches_review": true,
+        "error_stage": null,
+        "primary_finish": "length",
+        "primary_request": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0009-request.json",
+        "primary_response": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/transport/0009-response.txt",
+        "primary_site_raw": "research/outputs/xinyi-dining-h2-2026-wave3-gap-recovery/alternate-url/raw/paradisegp.com.json",
+        "id": 6,
+        "payload": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer only with factual, concise information. Cite available sources. Mark missing evidence as unknown and never infer facts from the domain name alone."
+            },
+            {
+              "role": "user",
+              "content": "信義區想吃高評價的火鍋或燒肉推薦？"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0,
+          "search_language_filter": [
+            "zh",
+            "en"
+          ],
+          "return_related_questions": false
+        }
+      }
+    ],
+    "runner_sha256": "a8770bc34a68a24057ab8043c0697dfe9c787f80e657c7e31f5b9c657090208d"
+  }
+}

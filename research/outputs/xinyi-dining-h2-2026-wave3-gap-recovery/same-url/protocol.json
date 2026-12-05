@@ -1,0 +1,74 @@
+{
+  "frozen_at": "2026-12-04T08:17:33.286Z",
+  "frozen": {
+    "run_id": "whitepaper-xinyi-wave3-2026-12-04-recovery-same-url",
+    "timezone": "Asia/Taipei",
+    "collection_date": "2026-12-04",
+    "scope": "same-url",
+    "sites": [
+      {
+        "original_url": "https://www.hostshabu.com/",
+        "measured_url": "https://www.hostshabu.com/",
+        "store_id": "XY-005"
+      },
+      {
+        "original_url": "https://www.irelandspotato.com.tw/",
+        "measured_url": "https://www.irelandspotato.com.tw/",
+        "store_id": "XY-065"
+      },
+      {
+        "original_url": "https://www.jkstudio.tw/",
+        "measured_url": "https://www.jkstudio.tw/",
+        "store_id": "XY-067"
+      },
+      {
+        "original_url": "https://www.meatlove.tw/",
+        "measured_url": "https://www.meatlove.tw/",
+        "store_id": "XY-027"
+      },
+      {
+        "original_url": "https://www.orangeshabu.com/",
+        "measured_url": "https://www.orangeshabu.com/",
+        "store_id": "XY-060"
+      },
+      {
+        "original_url": "https://www.shilingshabu.com/",
+        "measured_url": "https://www.shilingshabu.com/",
+        "store_id": "XY-002"
+      },
+      {
+        "original_url": "https://www.snmfood.com.tw/",
+        "measured_url": "https://www.snmfood.com.tw/",
+        "store_id": "XY-051"
+      },
+      {
+        "original_url": "https://www.timhowan.com.tw/",
+        "measured_url": "https://www.timhowan.com.tw/",
+        "store_id": "XY-055"
+      },
+      {
+        "original_url": "https://www.tsujihan.com.tw/",
+        "measured_url": "https://www.tsujihan.com.tw/",
+        "store_id": "XY-058"
+      }
+    ],
+    "caps": {
+      "perplexity": 36,
+      "deepseek": 9
+    },
+    "query_set_version": "xinyi-dining-2026h2-v2.0",
+    "models": {
+      "perplexity": "sonar",
+      "deepseek": "deepseek-v4-flash",
+      "deepseek_configured_release": "0731",
+      "deepseek_serving_model_per_official_docs": "DeepSeek-V4.1-Flash-1017",
+      "deepseek_model_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    "original_protocol": "research/outputs/xinyi-dining-h2-2026-wave3/protocol.json",
+    "input_sha256": "c80ab9c1761d73be8673a12629cf2a79636f533620a70c11728398ca664a76c6",
+    "runner_sha256": "546315e64ec3374400f461c451d9002916b059e39abaae8a4ac7ecde1396be29",
+    "concurrency": 1,
+    "representative_pages": 3,
+    "delay_ms": 500
+  }
+}
