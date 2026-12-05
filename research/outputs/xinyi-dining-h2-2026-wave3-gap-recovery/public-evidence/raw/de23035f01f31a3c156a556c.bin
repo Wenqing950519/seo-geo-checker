@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="探索欣葉各品牌餐廳與門市，立即前往線上訂位。">
+  <meta property="og:title" content="欣葉｜門市訂位連結">
+  <meta property="og:description" content="探索欣葉各品牌餐廳與門市，立即前往線上訂位。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="欣葉">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="欣葉｜門市訂位連結">
+  <meta name="twitter:description" content="探索欣葉各品牌餐廳與門市，立即前往線上訂位。">
+  <title>欣葉｜門市訂位連結</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">跳至訂位清單</a>
+  <main class="shell">
+    <header class="page-header">
+      <p class="eyebrow">SHINYEH · RESERVATION LIST</p>
+      <h1 id="page-title">欣葉｜門市訂位連結</h1>
+      <p id="page-description" hidden>有情·用心·真知味</p>
+      <p class="intro">從品牌到門市，選擇您要前往訂位的餐廳。</p>
+      <section class="reservation-notice" aria-label="網路訂位提醒">
+        <p>親愛貴賓您好：歡迎使用網路訂位服務，期待您的蒞臨！</p>
+        <p class="allergy-reminder">貼心提醒：預訂用餐成員有任何食物過敏，請於「特殊需求」欄位註明，並告知過敏原，謝謝。</p>
+      </section>
+    </header>
+    <section class="toolbar" aria-label="清單顯示設定">
+      <div><p class="toolbar-title">選擇訂位門市</p><p id="summary" class="muted" aria-live="polite">正在讀取資料</p></div>
+      <div class="view-switch" role="group" aria-label="顯示方式">
+        <button type="button" data-view="text" aria-pressed="true">訂位清單</button>
+        <button type="button" data-view="buttons" aria-pressed="false">品牌分類</button>
+      </div>
+    </section>
+    <p id="interaction-hint" class="interaction-hint" hidden>點選門市，前往訂位</p>
+    <p id="availability-note" class="availability" hidden>部分門市暫未開放線上訂位，如需訂位，請致電門市。</p>
+    <p id="status" role="status">正在載入訂位清單…</p>
+    <section id="directory" tabindex="-1" aria-label="訂位清單" aria-busy="true"></section>
+    <footer>欣葉 · 訂位清單</footer>
+  </main>
+</body>
+</html>

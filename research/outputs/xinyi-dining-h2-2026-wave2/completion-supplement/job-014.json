@@ -1,0 +1,17 @@
+{
+  "id": 14,
+  "input_url": "https://www.hooters.com.tw/",
+  "store_id": "XY-036",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0023-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0023-response.txt",
+  "sequence": 14,
+  "started_at": "2026-11-10T01:24:36.678Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_5cdd99ce-f087-4e21-aac1-8e3ae40231c5",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:39.381Z"
+}

@@ -1,0 +1,1204 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+	<meta charset="UTF-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<meta name="viewport"     content="width=device-width, initial-scale=1.0" />
+<meta name="format-detection" content="telephone=no"/>
+<meta name="contextbase"  content="/" />	
+<meta name="requestURL"   content="https://rsv.skm.com.tw/" />
+<meta name="twitter:card" content="summary" />
+<meta name="keywords" content=""/>
+<meta name="isFromWebView" content="0" />
+<meta name="onLoginType" content="" />
+<meta name="onLoginMemberID" content="-1" />
+<meta name="S3_SOLDOUT_IMG" content="" />
+<meta name="ec.version" content="3.45.74346"/>
+
+<meta name="onLoginMemberGTMID" content="" />
+<meta name="onLoginCompanyID"   content="727" />
+<meta name="photo_search_enabled" content="0" />
+<meta name="int_member_class"   content=""/>
+<link rel="shortcut icon" href="https://skmeats-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0802/303851fa-fcae-4d2d-b0de-b9711fdabd1a.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@200..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu&display=swap" rel="stylesheet">
+<link rel="preload" as="script" href="/assets/js/vendor/vendor2.min.js"><link rel="stylesheet" href="/assets/css/vendor/vendor.min.css"/>
+<script>
+	const GTM_code 		 = 'GTM-WMGMJCK';
+	const GTM_company_id = '727';
+
+
+	let GTM_member_id 	  = '';//encryped
+	let GTM_member_id_int = 0;
+	let GTM_member_muid = "";
+
+	let is_draft  = 0;
+	let is_sdraft = 0;
+	let ui_custom_list = [];
+	const ui_version   = "5";
+	const global_ec_base_url 	= "https://rsv.skm.com.tw/";
+	const global_shop_base_url  = "https://rsv.skm.com.tw/";
+	const social_share_activate = "";
+	const social_share_muid = "";
+	const company_engname  = "SKM";
+	const company_chtname  = "新光三越";
+    const company_engtitle = "Gourmet Map";
+
+	
+		window.dataLayer = window.dataLayer || [];
+		(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;if(!w['_hasgtmscript'])f.parentNode.insertBefore(j,f);w['_hasgtmscript']=true;
+		})(window,document,'script','dataLayer',GTM_code);
+	
+
+	var browser = '';
+	</script>
+<meta name="facebook-domain-verification" content="1zdpitlubgjwgee1s4jg2ti6wc1462" /><link rel="stylesheet" type="text/css" href="/assets/css/uicons-regular-rounded.css" /><link rel="stylesheet" type="text/css" href="/assets/css/plugin/plugins.min.css"/><link rel="stylesheet" type="text/css" href="/assets/css/product-card.css"/>
+<link rel="stylesheet" type="text/css" href="/assets/css/v5/main_v5.css?v=484985"/>
+<link rel="stylesheet" type="text/css" href="/assets/css/v5/eat_custom_icon.css" />	
+<link rel="stylesheet" type="text/css" href="/assets/css/sweetalert/sweetalert2.min.css">
+	<link rel="stylesheet" type="text/css" href="/assets/css/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/assets/css/toast/jquery.toast.min.css" /><link rel="stylesheet" type="text/css" href="/assets/css/general.css?v=484985"><link rel="stylesheet" type="text/css" href="/assets/css/margin.css?v=484985">
+<link rel="stylesheet" type="text/css" href="/assets/css/padding.css?v=484985">
+
+<script type='text/javascript' src='/asr/engine.js'></script>
+<script type="text/javascript" src="/asr/interface/HeaderWorker.js?v=484985"></script>
+<script type="text/javascript" src="/asr/interface/CartWorker.js?v=484985"></script>
+<script type="text/javascript" src="/asr/interface/RestaurantWorker.js?v=484985"></script><script type="text/javascript" src="/asr/interface/AccountWorker.js?v=484985"></script>
+<meta name="ENABLE_ENTRY_RECAPTCHA" content="false" />
+<meta name="ENABLE_GOOGLE_CAPTCHA_V3" content="true" />
+<script type="text/javascript" src="/js/entryRecaptcha.js?v=20261120b"></script>
+<script defer type='text/javascript' src='/js/iotec_statistics.js?v=484985'></script>
+<script type="text/javascript" src="/asr/interface/PageViewWorker.js?v=484985"></script>
+	<script type="text/javascript" src="/asr/interface/ShareWorker.js?v=484985"></script>
+<script type="text/javascript" src="/asr/interface/FormSubmitWorker.js?v=484985"></script>
+<script type="text/javascript" src="/asr/interface/SearchWorker.js?v=484985"></script>
+
+<script type="text/javascript" src="/js/qrcode.js"></script>
+<script type="text/javascript">asr.engine.setErrorHandler(function(msg, e){console.log("asr error: msg=" + msg);});</script>
+
+<meta name="iotec_name"  	  content=""/>
+   	<meta name="iotec_member_id"  content=""/>
+	<meta name="貴賓卡貴賓_text"    content="VIP User "/>
+	<meta name="銀卡會員_text"  	  content="VIP Card / Silver VIP Card"/>
+	<meta name="尊榮級貴賓_text"    content="VIP Card / Platinum VIP Card "/>
+	<meta name="int_member_class" content=""/>
+<script src="/assets/js/vendor/vendor2.min.js"></script><script>
+	function sanitizeUrl(url){
+		if(!url || typeof(url)==='undefined')return "";
+		url = url.trim();
+		
+		var ret = url.replace(/[^-A-Za-z0-9+&@#/%?=~_|!:,.;\(\)]/g, "");
+		if(ret.indexOf('http://') == 0 || ret.indexOf('https://') == 0
+	
+				
+				|| ret.indexOf("skmapp://") == 0
+				
+	
+				|| ret.indexOf("line://") ==0
+				|| ret.charAt(0)=='/' || ret.charAt(0)=='.')return ret;
+	    return "";
+	}
+	function isSameSiteURL(url){
+		if(!url)return false;
+		if(global_ec_base_url){
+			try{
+				let target_url = new URL(url, global_ec_base_url);
+				let base_url = new URL(global_ec_base_url);
+				
+				return target_url.hostname === base_url.hostname;
+			}catch(e){}
+		}
+		return false;
+	}
+	function ImgErrorReset(element, input_img_url, type){
+		$(element).off("error");
+	
+		var img_url = sanitizeUrl( encodeURI(input_img_url) );
+		if(img_url != null && img_url.trim().length > 0){
+			$(element).attr("src", img_url);
+			$(element).attr("srcset", img_url+" 480w");
+			$(element).trigger("load");
+			
+			if(type != null && type === "product"){
+				// 2021.11.24 Freya
+				$(element).on('error', function(){
+					$(element).off("error");
+					if (Number.isSafeInteger(+ui_version) && (+ui_version === 6 || +ui_version === 14)) {
+						$(element).attr('src', global_ec_base_url+"assets/img/v"+ui_version+"/no_img.webp");
+						$(element).attr("srcset", global_ec_base_url+"assets/img/v"+ui_version+"/no_img.webp");
+					}else{
+						$(element).attr('src', global_ec_base_url+"assets/img/no_img.webp");
+						$(element).attr("srcset", global_ec_base_url+"assets/img/no_img.webp");
+					}
+			  	});
+			}else{
+				$(element).attr('src', input_img_url);
+                $(element).on('error', function() {
+                    $(element).off("error");
+                    $(element).hide();
+                });
+			}
+		}else{
+			$(element).hide();
+		}
+	}
+</script>
+	<title>新光三越美食地圖 skmeats｜線上訂位/候位/外帶/外送服務</title>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta http-equiv="Content-Language" content="zh-tw">
+	<meta name="description"  content="新光三越美食地圖為您精選各家分店美食餐廳，並提供給您訂位/候位/外帶/外送等服務。立即線上瀏覽與預訂您心目中的餐廳。新光三越美食地圖提供24小時線上訂位，選擇時間、人數，立即訂位不用等！"/>
+	<meta property="og:title" content="新光三越美食地圖 skmeats｜線上訂位/候位/外帶/外送服務"/>
+	<meta property="og:type"  content="website" />
+	<meta property="og:description" content="新光三越美食地圖為您精選各家分店美食餐廳，並提供給您訂位/候位/外帶/外送等服務。立即線上瀏覽與預訂您心目中的餐廳。新光三越美食地圖提供24小時線上訂位，選擇時間、人數，立即訂位不用等！" />
+	<meta property="og:url"   content="https://rsv.skm.com.tw/" />
+	<meta property="og:image" content="https://skmeats2023-iot-images.s3.ap-northeast-1.amazonaws.com/logo.svg" />
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="新光三越美食地圖 skmeats｜線上訂位/候位/外帶/外送服務">
+	<meta name="twitter:description" content="新光三越美食地圖為您精選各家分店美食餐廳，並提供給您訂位/候位/外帶/外送等服務。立即線上瀏覽與預訂您心目中的餐廳。新光三越美食地圖提供24小時線上訂位，選擇時間、人數，立即訂位不用等！">
+	<meta name="twitter:url"   content="https://rsv.skm.com.tw/">
+	<meta name="twitter:image" content="https://skmeats2023-iot-images.s3.ap-northeast-1.amazonaws.com/logo.svg">
+    <link rel="canonical" href="https://rsv.skm.com.tw/?request_locale=zh_TW" />
+    <link rel="alternate" href="https://rsv.skm.com.tw/?request_locale=zh_TW" hreflang="zh-TW"/>    
+	<link rel="alternate" href="https://rsv.skm.com.tw/?request_locale=zh_TW" hreflang="x-default" />	
+    <script type="application/ld+json">
+{"@context":"https://schema.org/","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":"1","name":"美食地圖","item":"https://rsv.skm.com.tw/"}]}
+    	</script>
+</head>
+<body>
+	
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMGMJCK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+	
+    <div id="page-preloader"><span class="spinner border-t_second_b border-t_prim_a"></span></div>
+	    
+	<div class="wrap">		
+	    
+	    <input type="hidden" name="rec_header" value="{&quot;logo_m&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg&quot;,&quot;max_page_web&quot;:5,&quot;type&quot;:&quot;header&quot;,&quot;logo_m_thumbnail&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg&quot;,&quot;btn_top_f_color&quot;:&quot;#ffffff&quot;,&quot;logo_w_thumbnail&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg&quot;,&quot;updateBy&quot;:&quot;admin@skm.com&quot;,&quot;X1&quot;:&quot;https://skmeats-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0725/2cc7ea4c-6166-497b-aa8d-909cb17a9073.thumb.png&quot;,&quot;model&quot;:8,&quot;X2&quot;:&quot;美食地圖 skmeats&quot;,&quot;id&quot;:84,&quot;X3&quot;:&quot;新光三越美食地圖為您精選各家分店美食餐廳，並提供給您訂位/候位/外帶/外送等服務。立即線上瀏覽與預訂您心目中的餐廳。新光三越美食地圖提供24小時線上訂位，選擇時間、人數，立即訂位不用等！&quot;,&quot;main_bg_color&quot;:&quot;#ffffff&quot;,&quot;X4&quot;:&quot;https://skmeats-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0802/303851fa-fcae-4d2d-b0de-b9711fdabd1a.png&quot;,&quot;is_defaule&quot;:1,&quot;seo_title_en&quot;:&quot;美食地圖 skmeats&quot;,&quot;page_count&quot;:10,&quot;RTKCODE&quot;:&quot;JW_ST_dQHUS1&quot;,&quot;btn_top_bg_color&quot;:&quot;#df0716&quot;,&quot;btn_main_f_color_f&quot;:&quot;#000000&quot;,&quot;favicon_icon&quot;:&quot;https://skmeats-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0802/303851fa-fcae-4d2d-b0de-b9711fdabd1a.png&quot;,&quot;btn_main_hover_color_s&quot;:&quot;#000000&quot;,&quot;company_id&quot;:727,&quot;main_f_color&quot;:&quot;#df0716&quot;,&quot;sub_bg_color&quot;:&quot;#df0716&quot;,&quot;link_hover_color&quot;:&quot;#df0716&quot;,&quot;updateTime&quot;:1708394057013,&quot;btn_main_color_f&quot;:&quot;#000000&quot;,&quot;wall_module_id&quot;:47,&quot;link_f_color&quot;:&quot;#000000&quot;,&quot;btn_main_hover_color_f&quot;:&quot;#000000&quot;,&quot;btn_main_f_color_s&quot;:&quot;#000000&quot;,&quot;name&quot;:&quot;美食地圖header&quot;,&quot;X12&quot;:&quot;#000000&quot;,&quot;X11&quot;:&quot;#000000&quot;,&quot;X14&quot;:&quot;#000000&quot;,&quot;logo_w&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg&quot;,&quot;X13&quot;:&quot;#000000&quot;,&quot;X16&quot;:&quot;#000000&quot;,&quot;btn_main_color_s&quot;:&quot;#000000&quot;,&quot;X15&quot;:&quot;#000000&quot;,&quot;max_page_mobile&quot;:3}" id="rec_header"/><input type="hidden" name="rec_c_header" value="" id="rec_c_header"/><input type="hidden" name="rec_footer" value="{&quot;max_page_web&quot;:5,&quot;qrcode&quot;:&quot;\u003cp\u003e瑞賦科技股份有限公司\u003c/p\u003e\u003cp\u003e新竹縣竹北市嘉興一街5號\u003c/p\u003e\u003cp\u003e(03)558-6888（上班時間9:00-18:00,例假日除外)\u003c/p\u003e&quot;,&quot;type&quot;:&quot;footer&quot;,&quot;logo_w_thumbnail&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/5e1d9772-ac90-4771-bc5c-a961c5d33e8f.svg&quot;,&quot;updateBy&quot;:&quot;admin@skm.com&quot;,&quot;model&quot;:5,&quot;id&quot;:23,&quot;X3&quot;:&quot;\u003cdiv class\u003d\&quot;footer-text m-b-20\&quot;\u003eSHIN KONG MITSUKOSHI.\u003c/div\u003e&quot;,&quot;main_bg_color&quot;:&quot;#f3f4f5&quot;,&quot;X5&quot;:&quot;\u003cli\u003e瑞賦科技股份有限公司\u003c/li\u003e\u003cli\u003e新竹縣竹北市嘉興一街5號\u003c/li\u003e\u003cli\u003e(03)558-6888（上班時間9:00-18:00,例假日除外)\u003c/li\u003e&quot;,&quot;is_defaule&quot;:0,&quot;X6&quot;:0,&quot;page_count&quot;:10,&quot;X7&quot;:1,&quot;RTKCODE&quot;:&quot;JW_ST_dQFUS1&quot;,&quot;X8&quot;:1,&quot;X9&quot;:1,&quot;company_id&quot;:727,&quot;main_f_color&quot;:&quot;#999999&quot;,&quot;sub_bg_color&quot;:&quot;#df0716&quot;,&quot;link_hover_color&quot;:&quot;#df0716&quot;,&quot;updateTime&quot;:1690800550877,&quot;wall_module_id&quot;:47,&quot;link_f_color&quot;:&quot;#ffffff&quot;,&quot;X10&quot;:0,&quot;name&quot;:&quot;美食地圖footer&quot;,&quot;X12&quot;:&quot;0&quot;,&quot;X11&quot;:&quot;1&quot;,&quot;logo_w&quot;:&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/5e1d9772-ac90-4771-bc5c-a961c5d33e8f.svg&quot;,&quot;X13&quot;:&quot;\u003cimg class\u003d\&quot;logo\&quot; src\u003d\&quot;https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/5e1d9772-ac90-4771-bc5c-a961c5d33e8f.svg\&quot;\u003e&quot;,&quot;max_page_mobile&quot;:3}" id="rec_footer"/><input type="hidden" name="rec_c_footer" value="" id="rec_c_footer"/><script type="text/javascript">
+let company_id = '727';
+var header_base_ui_obj = {};
+let header_base_ui_str = document.getElementById("rec_header")?document.getElementById("rec_header").value:"";
+let header_customer_ui_str = document.getElementById("rec_c_header")?document.getElementById("rec_c_header").value:"";
+var footer_base_ui_obj = {};
+let footer_base_ui_str = document.getElementById("rec_footer")?document.getElementById("rec_footer").value:"";
+let footer_customer_ui_str = document.getElementById("rec_c_footer")?document.getElementById("rec_c_footer").value:"";
+
+//JW 2026/02/27 避免 Header 首屏先閃預設紅色：先同步套用主色，別等 defer 的 custom_theme.js 才改
+try {
+	let headerThemeRaw = header_customer_ui_str && header_customer_ui_str.trim() !== "" ? header_customer_ui_str : header_base_ui_str;
+	if (headerThemeRaw && headerThemeRaw.trim() !== "") {
+		let headerThemeObj = JSON.parse(headerThemeRaw);
+		if (headerThemeObj && headerThemeObj.main_bg_color) {
+			document.documentElement.style.setProperty("--header_main_bg_color", headerThemeObj.main_bg_color);
+		}
+	}
+} catch (e) {
+	//JW 2026/02/27 若客製 JSON 異常就維持舊行為，避免影響頁面可用性
+}
+
+var ini_cart_header_cart_items = [[]];
+let ini_sid = 'E3B3CA6F4F27A862F5520D17D2404B4E';//
+function checkLSInit(){
+	if(typeof clearLS =='function' && typeof isCartPage !=='undefined' && typeof isCheckoutPage !=='undefined'){
+		if(isCartPage ===false && isCheckoutPage===false){
+		clearLS();
+		rendorHeaderCart('initCart');	
+		}
+	}else{
+		setTimeout(function(){
+			checkLSInit();		
+		},500);
+	}
+}
+
+
+CartWorker.GETInit(function (ret) {
+	
+	ini_sid = ret.obj.ini_sid;
+	
+	checkLSInit();
+
+});
+
+//
+if (ini_cart_header_cart_items.length>0){
+	ini_cart_header_cart_items = ini_cart_header_cart_items[0];
+}
+let enable_share_fb = 'false';
+let enable_share_twitter = 'false';
+let enable_share_email = 'false';
+let enable_share_whatsapp = 'false';
+let enable_share_line = 'false';
+let enable_share_copy = 'false';
+let product_share_prefix = '';
+let enable_gift_visitor = '';
+
+/* AL 25.06.13 +landing 事件 [Clio] */
+// target_id
+let current_url = document.URL;
+// platform_type
+let current_url_utm_source = "";
+const current_url_param = new URLSearchParams(window.location.search);
+if(current_url_param != null){
+	if(current_url_param.has('utm_source') 	 === true) current_url_utm_source = current_url_param.get('utm_source');
+}
+// creative_slot
+let current_url_action = "";
+var current_url_path = window.location.pathname;
+if(current_url === global_ec_base_url){
+	current_url_action = "index";
+
+}else {
+	current_url_path = current_url_path.replace("/IOTEC", "");
+	current_url_path = current_url_path.split("/");
+	current_url_action = current_url_path[1];
+}
+
+</script>
+<!---->
+	<script>
+		function onIOTEC_LoginCheck(url, user_id){
+			/* clio login */
+			try {
+				if (user_id < 0) {
+					const params = new URLSearchParams(window.location.search);
+
+					// 取得特定參數值
+					const mem_uid = String(params.get("T0205"))
+					clio_login("RSV", "登入成功", "login_uid", mem_uid, url)
+				} else {
+					clio_login("RSV", "登入成功", "login", user_id, url)
+				}
+			} catch (e) {}
+		}
+	</script>
+<script defer type="text/javascript" src="/js/custom_theme.js?v=484985"></script>
+<header class=" btn-header_clickLog">
+	<div class="header header--1 d-none d-md-block div_header">
+	<div class="header__middle sticky-header header__color--red d-flex align-items-center">
+    	<div class="container">
+        	<div class="header-web-branch">
+            	<div class="header-branch-layout">
+               		<div class="web-logo">              
+                  		<a href="/" class="header__logo-link">
+                  			<img class="header__logo-img logo-map" src="https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg" alt="美食地圖 skmeats" />
+                  		</a>
+                  		</div>
+            	</div>
+                <div class="right-info">
+            		<div class="header-menu m-0"><nav id="cbp-hrmenu" class="cbp-hrmenu">
+	<ul class="header__nav">
+    	<li class="header__nav-item pos-relative">
+                  		<a role="button" id="level_1_url_a" href="javascript:VIPAuth()" class="header__nav-link header__nav-link--white header__nav-link--black-hover-golden maxw-250 d-flex clio_BClick" data-from_medium="貴賓卡會員登入">
+            貴賓卡會員登入</a>
+    </li>
+                <li class="header__nav-item pos-relative">
+                  		<a role="button" class="header__nav-link header__nav-link--white header__nav-link--black-hover-golden header-flex clio_BClick" data-from_medium="繁中">
+            繁中<i class="ion-ios-arrow-down"></i>
+        </a>
+    <ul class="dropdown__menu pos-absolute header_custom_menu">
+            <li class="dropdown__list">
+                        <a role="button" href="javascript:ChangeLanguage(1)" class="dropdown__link clio_BClick" data-from_medium="繁中">
+                                繁中</a>
+                        </li>
+                <li class="dropdown__list">
+                        <a role="button" href="javascript:ChangeLanguage(2)" class="dropdown__link clio_BClick" data-from_medium="English">
+                                English</a>
+                        </li>
+                </ul>
+    </li>
+                </ul>
+</nav></div>
+            	</div>
+        	</div>
+    	</div>
+	</div>
+</div>
+
+
+
+<div class="header-mobile">
+    <div class="top">
+        <div class="header-mobile-home">
+            <a class="red-color font22" href="https://rsv.skm.com.tw/"><i class="fa fa-home"></i></a>
+        </div>
+        <div class="mobile-logo">
+            <a href="https://rsv.skm.com.tw/">            
+                <img class="logo-map" src="https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg" alt="Gourmet Map skmeats ｜Gourmet Map" />
+            </a>
+        </div>
+        <div class="mobile-login">
+            
+            
+                <a role="button" id="header_mobile_login">Login-in</a>
+            
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="mobile-header-branch" id="div_hm_branch">
+            <div>Branch：</div>
+            <div>
+            <a class="red-color align-items-center" role="button">
+                <span class="m-r-5" id="span_hm_search_branch">
+                	
+                	Search
+                </span>
+                <i class="fa fa-angle-down"></i>
+            </a>
+            </div>
+        </div>
+        <div class="mobile-filter">
+            <div class="input-block m-l-10">
+                <i class="ion-ios-search-strong"></i>
+                <input class="w-100" placeholder="Search" type="text" id="input_hm_s_branch" disabled/>
+            </div>
+        </div>        
+    </div>    
+    
+</div>
+
+<div class="d-none" id="div_hm_search_modal">
+    <div class="modal-block">
+        
+
+
+<div class="p-20">
+    <div class="filter-content" id="div_hm_search_content">
+        
+        <div class="filter-branch-block">                	
+            <h4 class="filter-title p-r-10">The branch you want to enjoy the gourmet</h4>
+            <div class="d-flex">
+                <div class="filter-branch-layout">
+                    <div class="filter-select p-t-10">
+                        <select class="select_index select2" name="store_select">
+                            <option value="">Please choose one</option>
+                                                                                       		
+                                    <option value="4" data-code="skm-TaipeiTianmu">
+                                        Taipei Tianmu
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="3" data-code="skm-nanxi">
+                                        Taipei Nanxi
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="2" data-code="skm-TaipeiStation">
+                                        Taipei Station
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="1" data-code="skm-xinyi">
+                                        Xinyi Place
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="13" data-code="skm-diamondtowers">
+                                        DIAMOND TOWERS
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="6" data-code="skm-TaoyuanStation">
+                                        Taoyuan Station
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="7" data-code="skm-taichung">
+                                        Taichung Zhonggan
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="8" data-code="skm-ChiayiChuiyang">
+                                        Chiayi Chuiyang
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="10" data-code="skm-tainanplace">
+                                        Tainan Place
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="27" data-code="skm-xiaobeimen">
+                                        
+                                        台南小北門店
+                                    </option>
+                                                                                       		
+                                    <option value="12" data-code="skm-KaohsiungZuoying">
+                                        Kaohsiung Zuoying
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="11" data-code="skm-KaohsiungSanduo">
+                                        Kaohsiung Sanduo
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="14" data-code="skm-skmpark-kaohsiung">
+                                        SKM Park
+                                        
+                                    </option>
+                                                                                         	
+                            </select>
+                        </div>
+                    </div>
+                <button name="btn_search_branch" class="btn disabled w-116p" tabindex="-1" type="button">Go</button>
+            </div>
+        </div>
+        
+        <div class="filter-or"><div class="or">Or</div></div>
+        
+        
+        <div class="filter-delivery-block">
+            <h4 class="filter-title">Search the branch available for the food delivery service</h4>
+            <div class="delivery-group-modal">
+                <div class="filter-delivery">
+                    <div class="filter-delivery-layout">
+                        <div class="filter-select p-t-10">
+                            <select class="select_index select2" id="hm_address_county" name="target_listener">
+                                <option value="">Choose the city/county</option>
+                                
+                                    <option value="Taipei City" >Taipei City</option>
+                                
+                                    <option value="Taoyuan City" >Taoyuan City</option>
+                                
+                                    <option value="Taichung City" >Taichung City</option>
+                                
+                                    <option value="Chiayi City" >Chiayi City</option>
+                                
+                                    <option value="Tainan City" >Tainan City</option>
+                                
+                                    <option value="Kaohsiung City" >Kaohsiung City</option>
+                                
+                            </select>
+                        </div>
+                        <div class="filter-select p-t-10">
+                            <select class="select_index select2" id="hm_address_area" name="target_listener">
+                                <option value="">Choose the district</option>
+                                
+                                    
+                                        
+                                            <option value="Zhongzheng" data-zcode="100">Zhongzheng</option>
+                                        
+                                            <option value="Datong" data-zcode="103">Datong</option>
+                                        
+                                            <option value="Zhongshan" data-zcode="104">Zhongshan</option>
+                                        
+                                            <option value="Songshan" data-zcode="105">Songshan</option>
+                                        
+                                            <option value="Da An" data-zcode="106">Da An</option>
+                                        
+                                            <option value="Wanhua" data-zcode="108">Wanhua</option>
+                                        
+                                            <option value="Xinyi" data-zcode="110">Xinyi</option>
+                                        
+                                            <option value="Shilin" data-zcode="111">Shilin</option>
+                                        
+                                            <option value="Beitou" data-zcode="112">Beitou</option>
+                                        
+                                            <option value="Neihu" data-zcode="114">Neihu</option>
+                                        
+                                            <option value="Nangang" data-zcode="115">Nangang</option>
+                                        
+                                            <option value="Wenshan" data-zcode="116">Wenshan</option>
+                                        
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                            </select>
+                        </div>
+                    </div>
+                    <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_hm_address_hint" name="target_listener"><i class="fa fa-info-circle"></i>&nbsp;Choose the city/county</div>
+                    <div class="filter-addr">
+                        <div class="custom-form">
+                            <input class="effect-1" type="text" id="hm_address_full" placeholder="Fill in the address in Chinese" name="target_listener"/>
+                            <span class="focus-border"></span>
+                        </div>
+                    </div>
+                    <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_hm_address_full_hint" name="target_listener"><i class="fa fa-info-circle"></i>&nbsp;Fill in the address in Chinese</div>
+                </div>
+                <div class="delivery-btn">
+                    <button id="btn_hm_serach_address" class="btn primary w-116p align-items-center" tabindex="-1" type="button" name="target_listener">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="kv-filter-block d-none" id="div_hm_search_content_result" name="target_listener">
+        <button class="red-color target_listener" name="btn_hm_back_2_search">
+            <i class="fal fa-angle-double-left font18"></i>&nbsp;
+            Back
+        </button>
+        <div class="dialogu-layout black-color m-b-50">
+            <div class="dialogu-des">
+                Choose your favorite branch for food delivery service
+            </div>
+            <div class="dialogu-button-area" id="div_hm_store_search_result" name="target_listener"></div>
+        </div>
+    </div>
+    
+    <div class="kv-filter-block d-none" id="div_hm_search_content_empty" name="target_listener">
+    	<button class="red-color target_listener" name="btn_hm_back_2_search">
+            <i class="fal fa-angle-double-left font18"></i>&nbsp;
+            Back
+        </button>
+        <button class="btn-close" name="btn_hm_back_2_search">
+            <i class="fal fa-times font18"></i>
+        </button>
+        <div class="text-center m-t-30">
+            <i class="icon-location font80 red-color"></i>
+        </div>
+        <div class="rang-dialogu black-color">
+            Your address is not in the delivery service area. We recommend you choose the branch near where you are for the reservation / waiting / take-out service.
+            <div class="dialogu-button-area v2" id="div_hm_store_search_empty" name="target_listener"></div>
+        </div>
+    </div>
+    <button class="btn-close" id="btn_close_hm_search" data-dismiss="modal"><i class="fal fa-times font18"></i></button>
+</div>        
+    </div>
+</div>
+
+<div class="modal fade" id="web_header_branch_search" tabindex="-1" role="dialog" aria-labelledby="filter-modal01Label">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+      		<div class="modal-body">
+        		
+
+
+<div class="p-20">
+    <div class="filter-content" id="div_hm_search_content">
+        
+        <div class="filter-branch-block">                	
+            <h4 class="filter-title p-r-10">The branch you want to enjoy the gourmet</h4>
+            <div class="d-flex">
+                <div class="filter-branch-layout">
+                    <div class="filter-select p-t-10">
+                        <select class="select_index select2" name="store_select">
+                            <option value="">Please choose one</option>
+                                                                                       		
+                                    <option value="4" data-code="skm-TaipeiTianmu">
+                                        Taipei Tianmu
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="3" data-code="skm-nanxi">
+                                        Taipei Nanxi
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="2" data-code="skm-TaipeiStation">
+                                        Taipei Station
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="1" data-code="skm-xinyi">
+                                        Xinyi Place
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="13" data-code="skm-diamondtowers">
+                                        DIAMOND TOWERS
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="6" data-code="skm-TaoyuanStation">
+                                        Taoyuan Station
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="7" data-code="skm-taichung">
+                                        Taichung Zhonggan
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="8" data-code="skm-ChiayiChuiyang">
+                                        Chiayi Chuiyang
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="10" data-code="skm-tainanplace">
+                                        Tainan Place
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="27" data-code="skm-xiaobeimen">
+                                        
+                                        台南小北門店
+                                    </option>
+                                                                                       		
+                                    <option value="12" data-code="skm-KaohsiungZuoying">
+                                        Kaohsiung Zuoying
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="11" data-code="skm-KaohsiungSanduo">
+                                        Kaohsiung Sanduo
+                                        
+                                    </option>
+                                                                                       		
+                                    <option value="14" data-code="skm-skmpark-kaohsiung">
+                                        SKM Park
+                                        
+                                    </option>
+                                                                                         	
+                            </select>
+                        </div>
+                    </div>
+                <button name="btn_search_branch" class="btn disabled w-116p" tabindex="-1" type="button">Go</button>
+            </div>
+        </div>
+        
+        <div class="filter-or"><div class="or">Or</div></div>
+        
+        
+        <div class="filter-delivery-block">
+            <h4 class="filter-title">Search the branch available for the food delivery service</h4>
+            <div class="delivery-group-modal">
+                <div class="filter-delivery">
+                    <div class="filter-delivery-layout">
+                        <div class="filter-select p-t-10">
+                            <select class="select_index select2" id="hm_address_county" name="target_listener">
+                                <option value="">Choose the city/county</option>
+                                
+                                    <option value="Taipei City" >Taipei City</option>
+                                
+                                    <option value="Taoyuan City" >Taoyuan City</option>
+                                
+                                    <option value="Taichung City" >Taichung City</option>
+                                
+                                    <option value="Chiayi City" >Chiayi City</option>
+                                
+                                    <option value="Tainan City" >Tainan City</option>
+                                
+                                    <option value="Kaohsiung City" >Kaohsiung City</option>
+                                
+                            </select>
+                        </div>
+                        <div class="filter-select p-t-10">
+                            <select class="select_index select2" id="hm_address_area" name="target_listener">
+                                <option value="">Choose the district</option>
+                                
+                                    
+                                        
+                                            <option value="Zhongzheng" data-zcode="100">Zhongzheng</option>
+                                        
+                                            <option value="Datong" data-zcode="103">Datong</option>
+                                        
+                                            <option value="Zhongshan" data-zcode="104">Zhongshan</option>
+                                        
+                                            <option value="Songshan" data-zcode="105">Songshan</option>
+                                        
+                                            <option value="Da An" data-zcode="106">Da An</option>
+                                        
+                                            <option value="Wanhua" data-zcode="108">Wanhua</option>
+                                        
+                                            <option value="Xinyi" data-zcode="110">Xinyi</option>
+                                        
+                                            <option value="Shilin" data-zcode="111">Shilin</option>
+                                        
+                                            <option value="Beitou" data-zcode="112">Beitou</option>
+                                        
+                                            <option value="Neihu" data-zcode="114">Neihu</option>
+                                        
+                                            <option value="Nangang" data-zcode="115">Nangang</option>
+                                        
+                                            <option value="Wenshan" data-zcode="116">Wenshan</option>
+                                        
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                                    	
+                                
+                            </select>
+                        </div>
+                    </div>
+                    <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_hm_address_hint" name="target_listener"><i class="fa fa-info-circle"></i>&nbsp;Choose the city/county</div>
+                    <div class="filter-addr">
+                        <div class="custom-form">
+                            <input class="effect-1" type="text" id="hm_address_full" placeholder="Fill in the address in Chinese" name="target_listener"/>
+                            <span class="focus-border"></span>
+                        </div>
+                    </div>
+                    <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_hm_address_full_hint" name="target_listener"><i class="fa fa-info-circle"></i>&nbsp;Fill in the address in Chinese</div>
+                </div>
+                <div class="delivery-btn">
+                    <button id="btn_hm_serach_address" class="btn primary w-116p align-items-center" tabindex="-1" type="button" name="target_listener">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="kv-filter-block d-none" id="div_hm_search_content_result" name="target_listener">
+        <button class="red-color target_listener" name="btn_hm_back_2_search">
+            <i class="fal fa-angle-double-left font18"></i>&nbsp;
+            Back
+        </button>
+        <div class="dialogu-layout black-color m-b-50">
+            <div class="dialogu-des">
+                Choose your favorite branch for food delivery service
+            </div>
+            <div class="dialogu-button-area" id="div_hm_store_search_result" name="target_listener"></div>
+        </div>
+    </div>
+    
+    <div class="kv-filter-block d-none" id="div_hm_search_content_empty" name="target_listener">
+    	<button class="red-color target_listener" name="btn_hm_back_2_search">
+            <i class="fal fa-angle-double-left font18"></i>&nbsp;
+            Back
+        </button>
+        <button class="btn-close" name="btn_hm_back_2_search">
+            <i class="fal fa-times font18"></i>
+        </button>
+        <div class="text-center m-t-30">
+            <i class="icon-location font80 red-color"></i>
+        </div>
+        <div class="rang-dialogu black-color">
+            Your address is not in the delivery service area. We recommend you choose the branch near where you are for the reservation / waiting / take-out service.
+            <div class="dialogu-button-area v2" id="div_hm_store_search_empty" name="target_listener"></div>
+        </div>
+    </div>
+    <button class="btn-close" id="btn_close_hm_search" data-dismiss="modal"><i class="fal fa-times font18"></i></button>
+</div>        
+        	</div>
+        </div>
+    </div>
+</div>
+
+<div class="member_func_list d-none" id="div_mb_funct">
+	<ul class="dropdown__menu pos-absolute d-none">
+		<li class="dropdown__list">
+        	<a role="button" class="dropdown__link red-color">
+                
+                
+                
+                    <svg class="MuiSvgIcon-root MuiSvgIcon-colorPrimary MuiSvgIcon-fontSizeMedium css-normal-head" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="AccountCircleTwoToneIcon"><path d="M12 4c-4.41 0-8 3.59-8 8 0 1.82.62 3.49 1.64 4.83 1.43-1.74 4.9-2.33 6.36-2.33s4.93.59 6.36 2.33C19.38 15.49 20 13.82 20 12c0-4.41-3.59-8-8-8zm0 9c-1.94 0-3.5-1.56-3.5-3.5S10.06 6 12 6s3.5 1.56 3.5 3.5S13.94 13 12 13z" opacity=".3"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.07 18.28c.43-.9 3.05-1.78 4.93-1.78s4.51.88 4.93 1.78C15.57 19.36 13.86 20 12 20s-3.57-.64-4.93-1.72zm11.29-1.45c-1.43-1.74-4.9-2.33-6.36-2.33s-4.93.59-6.36 2.33C4.62 15.49 4 13.82 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.82-.62 3.49-1.64 4.83zM12 6c-1.94 0-3.5 1.56-3.5 3.5S10.06 13 12 13s3.5-1.56 3.5-3.5S13.94 6 12 6zm0 5c-.83 0-1.5-.67-1.5-1.5S11.17 8 12 8s1.5.67 1.5 1.5S12.83 11 12 11z"></path></svg>
+                    <span style='color: rgb(223, 7, 22);' >
+                		VIP User &nbsp;
+                    </span>
+                
+                
+            	<span class="black-color"></span>
+            </a>
+		</li>
+		<li class="dropdown__list bd_t_gray">
+        	<a href="https://rsv.skm.com.tw/account/records" class="dropdown__link">
+        	<i class="fal fa-file"></i>
+            	Reservation status
+            </a>
+		</li>
+		<li class="dropdown__list">
+        	<a href="https://rsv.skm.com.tw/account/preorders" class="dropdown__link">
+        	<i class="fal fa-bicycle"></i>
+            	Takeout status
+            </a>
+		</li>
+		<li class="dropdown__list">
+        	<a href="https://rsv.skm.com.tw/account/address" class="dropdown__link">
+        	<i class="fal fa-calendar"></i>
+            	Address Management
+            </a>
+		</li>
+		<li class="dropdown__list">
+        	<a href="https://rsv.skm.com.tw/preorder-tutorial/" class="dropdown__link">
+        	<i class="fal fa-question-square"></i>
+            	FAQ
+            </a>
+		</li>
+		<li class="dropdown__list bd_t_gray" id="li_mobile_logout">
+            
+                <a role="button" name="header_logout" class="dropdown__link">
+                    <i class="fal fa-sign-out"></i>
+                    Log-out
+                </a>
+
+            
+		</li>
+	</ul>
+</div>
+<input type="hidden" name="lang" value="en" id="lang"/>
+<input type="hidden" name="branch_id" value="" id="branch_id"/>
+<input type="hidden" name="DELIVERY_DISTANCE" value="2.8" id="DELIVERY_DISTANCE"/>
+<script>
+	
+	var str_gtm  = [{"visitorEmailSHA":"","envSessionId":"E3B3CA6F4F27A862F5520D17D2404B4E","visitorBirthday":"","visitorCardNumber":"","member":{"map":{"method":"","id":"","email":"null"}},"visitorLoginType":"","envPageTitle":"新光三越","visitorGender":"","visitorEmailMD5":"","envPageType":"index"}];
+	var gtm_list = 	[{"envSessionId":"E3B3CA6F4F27A862F5520D17D2404B4E","visitorBirthday":"","visitorCardNumber":"","visitorEmailSHA":"","visitorEmailMD5":"","visitorGender":"","visitorLoginType":"","member":"{\"method\":\"\",\"id\":\"\",\"email\":\"null\"}"}];
+	gtm_list.forEach(function(item) {
+	    if (item.member) {
+	        item.member = JSON.parse(item.member);
+	    }
+	});
+	
+	
+	var address_list = [{"zipcode3":"100","county":"Taipei City","township":[{"zipcode3":"100","county":"Taipei City","township":"Zhongzheng","city_code":"ZHONGZHENG_DIST_TP","township_zh":"中正區"},{"zipcode3":"103","county":"Taipei City","township":"Datong","city_code":"DATONG_DIST","township_zh":"大同區"},{"zipcode3":"104","county":"Taipei City","township":"Zhongshan","city_code":"ZHONGSHAN_DIST_TP","township_zh":"中山區"},{"zipcode3":"105","county":"Taipei City","township":"Songshan","city_code":"SONGSHAN_DIST","township_zh":"松山區"},{"zipcode3":"106","county":"Taipei City","township":"Da An","city_code":"DA_AN_DIST_TP","township_zh":"大安區"},{"zipcode3":"108","county":"Taipei City","township":"Wanhua","city_code":"WANHUA_DIST","township_zh":"萬華區"},{"zipcode3":"110","county":"Taipei City","township":"Xinyi","city_code":"XINYI_DIST_TP","township_zh":"信義區"},{"zipcode3":"111","county":"Taipei City","township":"Shilin","city_code":"SHILIN_DIST","township_zh":"士林區"},{"zipcode3":"112","county":"Taipei City","township":"Beitou","city_code":"BEITOU_DIST","township_zh":"北投區"},{"zipcode3":"114","county":"Taipei City","township":"Neihu","city_code":"NEIHU_DIST","township_zh":"內湖區"},{"zipcode3":"115","county":"Taipei City","township":"Nangang","city_code":"NANGANG_DIST","township_zh":"南港區"},{"zipcode3":"116","county":"Taipei City","township":"Wenshan","city_code":"WENSHAN_DIST","township_zh":"文山區"}]},{"zipcode3":"320","county":"Taoyuan City","township":[{"zipcode3":"320","county":"Taoyuan City","township":"Zhongli City","city_code":"ZHONGLI_CITY","township_zh":"中壢區"},{"zipcode3":"324","county":"Taoyuan City","township":"Pingzhen City","city_code":"PINGZHEN_CITY","township_zh":"平鎮區"},{"zipcode3":"325","county":"Taoyuan City","township":"Longtan","city_code":"LONGTAN_TOWNSHIP","township_zh":"龍潭區"},{"zipcode3":"326","county":"Taoyuan City","township":"Yangmei City","city_code":"YANGMEI_CITY","township_zh":"楊梅區"},{"zipcode3":"327","county":"Taoyuan City","township":"Xinwu","city_code":"XINWU_TOWNSHIP","township_zh":"新屋區"},{"zipcode3":"328","county":"Taoyuan City","township":"Guanyin","city_code":"GUANYIN_TOWNSHIP","township_zh":"觀音區"},{"zipcode3":"330","county":"Taoyuan City","township":"Taoyuan City","city_code":"TAOYUAN_CITY","township_zh":"桃園區"},{"zipcode3":"333","county":"Taoyuan City","township":"Guishan","city_code":"GUISHAN_TOWNSHIP","township_zh":"龜山區"},{"zipcode3":"334","county":"Taoyuan City","township":"Bade City","city_code":"BADE_CITY","township_zh":"八德區"},{"zipcode3":"335","county":"Taoyuan City","township":"Daxi","city_code":"DAXI_TOWNSHIP","township_zh":"大溪區"},{"zipcode3":"336","county":"Taoyuan City","township":"Fuxing Ty","city_code":"FUXING_TOWNSHIP_TY","township_zh":"復興區"},{"zipcode3":"337","county":"Taoyuan City","township":"Dayuan","city_code":"DAYUAN_TOWNSHIP","township_zh":"大園區"},{"zipcode3":"338","county":"Taoyuan City","township":"Luzhu","city_code":"LUZHU_TOWNSHIP","township_zh":"蘆竹區"}]},{"zipcode3":"400","county":"Taichung City","township":[{"zipcode3":"400","county":"Taichung City","township":"Central","city_code":"CENTRAL_DIST","township_zh":"中區"},{"zipcode3":"401","county":"Taichung City","township":"East Tc","city_code":"EAST_DIST_TC","township_zh":"東區"},{"zipcode3":"402","county":"Taichung City","township":"South Tc","city_code":"SOUTH_DIST_TC","township_zh":"南區"},{"zipcode3":"403","county":"Taichung City","township":"West Tc","city_code":"WEST_DIST_TC","township_zh":"西區"},{"zipcode3":"404","county":"Taichung City","township":"North Tc","city_code":"NORTH_DIST_TC","township_zh":"北區"},{"zipcode3":"406","county":"Taichung City","township":"Beitun","city_code":"BEITUN_DIST","township_zh":"北屯區"},{"zipcode3":"407","county":"Taichung City","township":"Xitun","city_code":"XITUN_DIST","township_zh":"西屯區"},{"zipcode3":"408","county":"Taichung City","township":"Nantun","city_code":"NANTUN_DIST","township_zh":"南屯區"},{"zipcode3":"411","county":"Taichung City","township":"Taiping","city_code":"TAIPING_DIST","township_zh":"太平區"},{"zipcode3":"412","county":"Taichung City","township":"Dali","city_code":"DALI_DIST","township_zh":"大里區"},{"zipcode3":"413","county":"Taichung City","township":"Wufeng","city_code":"WUFENG_DIST","township_zh":"霧峰區"},{"zipcode3":"414","county":"Taichung City","township":"Wuri","city_code":"WURI_DIST","township_zh":"烏日區"},{"zipcode3":"420","county":"Taichung City","township":"Fengyuan","city_code":"FENGYUAN_DIST","township_zh":"豐原區"},{"zipcode3":"421","county":"Taichung City","township":"Houli","city_code":"HOULI_DIST","township_zh":"后里區"},{"zipcode3":"422","county":"Taichung City","township":"Shigang","city_code":"SHIGANG_DIST","township_zh":"石岡區"},{"zipcode3":"423","county":"Taichung City","township":"Dongshi","city_code":"DONGSHI_DIST","township_zh":"東勢區"},{"zipcode3":"424","county":"Taichung City","township":"Heping","city_code":"HEPING_DIST","township_zh":"和平區"},{"zipcode3":"426","county":"Taichung City","township":"Xinshe","city_code":"XINSHE_DIST","township_zh":"新社區"},{"zipcode3":"427","county":"Taichung City","township":"Tanzi","city_code":"TANZI_DIST","township_zh":"潭子區"},{"zipcode3":"428","county":"Taichung City","township":"Daya","city_code":"DAYA_DIST","township_zh":"大雅區"},{"zipcode3":"429","county":"Taichung City","township":"Shengang","city_code":"SHENGANG_DIST","township_zh":"神岡區"},{"zipcode3":"432","county":"Taichung City","township":"Dadu","city_code":"DADU_DIST","township_zh":"大肚區"},{"zipcode3":"433","county":"Taichung City","township":"Shalu","city_code":"SHALU_DIST","township_zh":"沙鹿區"},{"zipcode3":"434","county":"Taichung City","township":"Longjing","city_code":"LONGJING_DIST","township_zh":"龍井區"},{"zipcode3":"435","county":"Taichung City","township":"Wuqi","city_code":"WUQI_DIST","township_zh":"梧棲區"},{"zipcode3":"436","county":"Taichung City","township":"Qingshui","city_code":"QINGSHUI_DIST","township_zh":"清水區"},{"zipcode3":"437","county":"Taichung City","township":"Dajia","city_code":"DAJIA_DIST","township_zh":"大甲區"},{"zipcode3":"438","county":"Taichung City","township":"Waipu","city_code":"WAIPU_DIST","township_zh":"外埔區"},{"zipcode3":"439","county":"Taichung City","township":"Da An Tc","city_code":"DA_AN_DIST_TC","township_zh":"大安區"}]},{"zipcode3":"600","county":"Chiayi City","township":[{"zipcode3":"600","county":"Chiayi City","township":"East Cy","city_code":"EAST_DIST_CY","township_zh":"東區"},{"zipcode3":"600","county":"Chiayi City","township":"West Cy","city_code":"WEST_DIST_CY","township_zh":"西區"}]},{"zipcode3":"700","county":"Tainan City","township":[{"zipcode3":"700","county":"Tainan City","township":"West Central","city_code":"WEST_CENTRAL_DIST","township_zh":"中西區"},{"zipcode3":"701","county":"Tainan City","township":"East Tn","city_code":"EAST_DIST_TN","township_zh":"東區"},{"zipcode3":"702","county":"Tainan City","township":"South Tn","city_code":"SOUTH_DIST_TN","township_zh":"南區"},{"zipcode3":"704","county":"Tainan City","township":"North Tn","city_code":"NORTH_DIST_TN","township_zh":"北區"},{"zipcode3":"708","county":"Tainan City","township":"Anping","city_code":"ANPING_DIST","township_zh":"安平區"},{"zipcode3":"709","county":"Tainan City","township":"Annan","city_code":"ANNAN_DIST","township_zh":"安南區"},{"zipcode3":"710","county":"Tainan City","township":"Yongkang","city_code":"YONGKANG_DIST","township_zh":"永康區"},{"zipcode3":"711","county":"Tainan City","township":"Guiren","city_code":"GUIREN_DIST","township_zh":"歸仁區"},{"zipcode3":"712","county":"Tainan City","township":"Xinhua","city_code":"XINHUA_DIST","township_zh":"新化區"},{"zipcode3":"713","county":"Tainan City","township":"Zuozhen","city_code":"ZUOZHEN_DIST","township_zh":"左鎮區"},{"zipcode3":"714","county":"Tainan City","township":"Yujing","city_code":"YUJING_DIST","township_zh":"玉井區"},{"zipcode3":"715","county":"Tainan City","township":"Nanxi","city_code":"NANXI_DIST","township_zh":"楠西區"},{"zipcode3":"716","county":"Tainan City","township":"Nanhua","city_code":"NANHUA_DIST","township_zh":"南化區"},{"zipcode3":"717","county":"Tainan City","township":"Rende","city_code":"RENDE_DIST","township_zh":"仁德區"},{"zipcode3":"718","county":"Tainan City","township":"Guanmiao","city_code":"GUANMIAO_DIST","township_zh":"關廟區"},{"zipcode3":"719","county":"Tainan City","township":"Longqi","city_code":"LONGQI_DIST","township_zh":"龍崎區"},{"zipcode3":"720","county":"Tainan City","township":"Guantian","city_code":"GUANTIAN_DIST","township_zh":"官田區"},{"zipcode3":"721","county":"Tainan City","township":"Madou","city_code":"MADOU_DIST","township_zh":"麻豆區"},{"zipcode3":"722","county":"Tainan City","township":"Jiali","city_code":"JIALI_DIST","township_zh":"佳里區"},{"zipcode3":"723","county":"Tainan City","township":"Xigang","city_code":"XIGANG_DIST","township_zh":"西港區"},{"zipcode3":"724","county":"Tainan City","township":"Qigu","city_code":"QIGU_DIST","township_zh":"七股區"},{"zipcode3":"725","county":"Tainan City","township":"Jiangjun","city_code":"JIANGJUN_DIST","township_zh":"將軍區"},{"zipcode3":"726","county":"Tainan City","township":"Xuejia","city_code":"XUEJIA_DIST","township_zh":"學甲區"},{"zipcode3":"727","county":"Tainan City","township":"Beimen","city_code":"BEIMEN_DIST","township_zh":"北門區"},{"zipcode3":"730","county":"Tainan City","township":"Xinying","city_code":"XINYING_DIST","township_zh":"新營區"},{"zipcode3":"731","county":"Tainan City","township":"Houbi","city_code":"HOUBI_DIST","township_zh":"後壁區"},{"zipcode3":"732","county":"Tainan City","township":"Baihe","city_code":"BAIHE_DIST","township_zh":"白河區"},{"zipcode3":"733","county":"Tainan City","township":"Dongshan","city_code":"DONGSHAN_DIST","township_zh":"東山區"},{"zipcode3":"734","county":"Tainan City","township":"Liujia","city_code":"LIUJIA_DIST","township_zh":"六甲區"},{"zipcode3":"735","county":"Tainan City","township":"Xiaying","city_code":"XIAYING_DIST","township_zh":"下營區"},{"zipcode3":"736","county":"Tainan City","township":"Liuying","city_code":"LIUYING_DIST","township_zh":"柳營區"},{"zipcode3":"737","county":"Tainan City","township":"Yanshui","city_code":"YANSHUI_DIST","township_zh":"鹽水區"},{"zipcode3":"741","county":"Tainan City","township":"Xinshi","city_code":"XINSHI_DIST","township_zh":"新市區"},{"zipcode3":"741","county":"Tainan City","township":"Shanhua","city_code":"SHANHUA_DIST","township_zh":"善化區"},{"zipcode3":"742","county":"Tainan City","township":"Danei","city_code":"DANEI_DIST","township_zh":"大內區"},{"zipcode3":"743","county":"Tainan City","township":"Shanshang","city_code":"SHANSHANG_DIST","township_zh":"山上區"},{"zipcode3":"745","county":"Tainan City","township":"Anding","city_code":"ANDING_DIST","township_zh":"安定區"}]},{"zipcode3":"800","county":"Kaohsiung City","township":[{"zipcode3":"800","county":"Kaohsiung City","township":"Xinxing","city_code":"XINXING_DIST","township_zh":"新興區"},{"zipcode3":"801","county":"Kaohsiung City","township":"Qianjin","city_code":"QIANJIN_DIST","township_zh":"前金區"},{"zipcode3":"802","county":"Kaohsiung City","township":"Lingya","city_code":"LINGYA_DIST","township_zh":"苓雅區"},{"zipcode3":"803","county":"Kaohsiung City","township":"Yancheng","city_code":"YANCHENG_DIST","township_zh":"鹽埕區"},{"zipcode3":"804","county":"Kaohsiung City","township":"Gushan","city_code":"GUSHAN_DIST","township_zh":"鼓山區"},{"zipcode3":"805","county":"Kaohsiung City","township":"Qijin","city_code":"QIJIN_DIST","township_zh":"旗津區"},{"zipcode3":"806","county":"Kaohsiung City","township":"Qianzhen","city_code":"QIANZHEN_DIST","township_zh":"前鎮區"},{"zipcode3":"807","county":"Kaohsiung City","township":"Sanmin","city_code":"SANMIN_DIST","township_zh":"三民區"},{"zipcode3":"811","county":"Kaohsiung City","township":"Nanzi","city_code":"NANZI_DIST","township_zh":"楠梓區"},{"zipcode3":"812","county":"Kaohsiung City","township":"Xiaogang","city_code":"XIAOGANG_DIST","township_zh":"小港區"},{"zipcode3":"813","county":"Kaohsiung City","township":"Zuoying","city_code":"ZUOYING_DIST","township_zh":"左營區"},{"zipcode3":"814","county":"Kaohsiung City","township":"Renwu","city_code":"RENWU_DIST","township_zh":"仁武區"},{"zipcode3":"815","county":"Kaohsiung City","township":"Dashe","city_code":"DASHE_DIST","township_zh":"大社區"},{"zipcode3":"820","county":"Kaohsiung City","township":"Gangshan","city_code":"GANGSHAN_DIST","township_zh":"岡山區"},{"zipcode3":"821","county":"Kaohsiung City","township":"Luzhu","city_code":"LUZHU_DIST","township_zh":"路竹區"},{"zipcode3":"822","county":"Kaohsiung City","township":"Alian","city_code":"ALIAN_DIST","township_zh":"阿蓮區"},{"zipcode3":"823","county":"Kaohsiung City","township":"Tianliao","city_code":"TIANLIAO_DIST","township_zh":"田寮區"},{"zipcode3":"824","county":"Kaohsiung City","township":"Yanchao","city_code":"YANCHAO_DIST","township_zh":"燕巢區"},{"zipcode3":"825","county":"Kaohsiung City","township":"Qiaotou","city_code":"QIAOTOU_DIST","township_zh":"橋頭區"},{"zipcode3":"826","county":"Kaohsiung City","township":"Ziguan","city_code":"ZIGUAN_DIST","township_zh":"梓官區"},{"zipcode3":"827","county":"Kaohsiung City","township":"Mituo","city_code":"MITUO_DIST","township_zh":"彌陀區"},{"zipcode3":"828","county":"Kaohsiung City","township":"Yong An","city_code":"YONG_AN_DIST","township_zh":"永安區"},{"zipcode3":"829","county":"Kaohsiung City","township":"Hunei","city_code":"HUNEI_DIST","township_zh":"湖內區"},{"zipcode3":"830","county":"Kaohsiung City","township":"Fengshan","city_code":"FENGSHAN_DIST","township_zh":"鳳山區"},{"zipcode3":"831","county":"Kaohsiung City","township":"Daliao","city_code":"DALIAO_DIST","township_zh":"大寮區"},{"zipcode3":"832","county":"Kaohsiung City","township":"Linyuan","city_code":"LINYUAN_DIST","township_zh":"林園區"},{"zipcode3":"833","county":"Kaohsiung City","township":"Niaosong","city_code":"NIAOSONG_DIST","township_zh":"鳥松區"},{"zipcode3":"840","county":"Kaohsiung City","township":"Dashu","city_code":"DASHU_DIST","township_zh":"大樹區"},{"zipcode3":"842","county":"Kaohsiung City","township":"Qishan","city_code":"QISHAN_DIST","township_zh":"旗山區"},{"zipcode3":"843","county":"Kaohsiung City","township":"Meinong","city_code":"MEINONG_DIST","township_zh":"美濃區"},{"zipcode3":"844","county":"Kaohsiung City","township":"Liugui","city_code":"LIUGUI_DIST","township_zh":"六龜區"},{"zipcode3":"845","county":"Kaohsiung City","township":"Neimen","city_code":"NEIMEN_DIST","township_zh":"內門區"},{"zipcode3":"846","county":"Kaohsiung City","township":"Shanlin","city_code":"SHANLIN_DIST","township_zh":"杉林區"},{"zipcode3":"847","county":"Kaohsiung City","township":"Jiaxian","city_code":"JIAXIAN_DIST","township_zh":"甲仙區"},{"zipcode3":"848","county":"Kaohsiung City","township":"Taoyuan","city_code":"TAOYUAN_DIST","township_zh":"桃源區"},{"zipcode3":"849","county":"Kaohsiung City","township":"Namaxia","city_code":"NAMAXIA_DIST","township_zh":"那瑪夏區"},{"zipcode3":"851","county":"Kaohsiung City","township":"Maolin","city_code":"MAOLIN_DIST","township_zh":"茂林區"},{"zipcode3":"852","county":"Kaohsiung City","township":"Qieding","city_code":"QIEDING_DIST","township_zh":"茄萣區"}]}];
+					
+</script></header>
+
+<div class="modal fade" id="Rest_Modal_Login_Area" tabindex="-1" role="dialog" aria-hidden="true" >
+		<div class="modal-lg modal-dialog  modal-dialog-centered" role="document" id="Rest_Modal_Login_Area_inner">
+
+			<div id="dialog-log-preloader">
+				<span class="spinner border-t_second_b border-t_prim_a"></span>
+			</div>
+			<div class="modal-content" id="Rest_Modal_Login_Area_Content" >
+				<div class="modal-header s5" id="Rest_Modal_Login_Area_Header" style = "position: absolute !important;z-index: 99999 !important;">
+					<button id="btn_close_modal_login" type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true"> <i class="fal fa-times"></i></span>
+					</button>
+				</div>
+				<iframe id="Rest_iframe_login" src="about:blank" width="100%" height="100%" style="border: 0px;z-index: 99998 !important;position: relative;" class="border_r10">Browser not compatible.</iframe>
+			</div>
+		</div>
+	</div>
+<script>
+</script>
+	    <main>
+	    	<div class="index-kv">
+                <div class="container">
+                    <div class="index-kv-info">
+                        <h1 class="kv-title">
+                        	Gourmet MapGourmet Map skmeats 
+                        </h1>
+                        <div id="insert_here_top"></div>
+                        <div id="insert_here_top_index"></div>
+                        <h2 class="kv-des">Recommend you restaurants and offer reservation / waiting / take-out / delivery service.</h2>
+                        
+                        <div class="index-kv-filter">
+                            <div class="kv-filter-block" id="div_search_content">
+                                <div class="filter-content">
+                                    
+                                    <div class="filter-branch-block">
+                                        <h3 class="filter-title">The branch you want to enjoy the gourmet</h3>
+                                        <div class="d-flex">
+                                            <div class="filter-branch-layout">
+                                                <div class="filter-select p-t-10">
+                                                    <select class="select_index select2" name="store_select">
+                                                   		<option value="">Please choose one</option>
+                                                       	                                                       		
+                                                       		<option value="4" data-code="skm-TaipeiTianmu">
+                                                       			Taipei Tianmu
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="3" data-code="skm-nanxi">
+                                                       			Taipei Nanxi
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="2" data-code="skm-TaipeiStation">
+                                                       			Taipei Station
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="1" data-code="skm-xinyi">
+                                                       			Xinyi Place
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="13" data-code="skm-diamondtowers">
+                                                       			DIAMOND TOWERS
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="6" data-code="skm-TaoyuanStation">
+                                                       			Taoyuan Station
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="7" data-code="skm-taichung">
+                                                       			Taichung Zhonggan
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="8" data-code="skm-ChiayiChuiyang">
+                                                       			Chiayi Chuiyang
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="10" data-code="skm-tainanplace">
+                                                       			Tainan Place
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="27" data-code="skm-xiaobeimen">
+                                                       			
+                                                       			台南小北門店
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="12" data-code="skm-KaohsiungZuoying">
+                                                       			Kaohsiung Zuoying
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="11" data-code="skm-KaohsiungSanduo">
+                                                       			Kaohsiung Sanduo
+                                                       			
+                                                       		</option>
+                                                       	                                                       		
+                                                       		<option value="14" data-code="skm-skmpark-kaohsiung">
+                                                       			SKM Park
+                                                       			
+                                                       		</option>
+                                                       	                                                         	
+													</select>
+                                                </div>
+                                            </div>
+                                            <button name="btn_search_branch" class="btn disabled w-116p" tabindex="-1" type="button">Go</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="filter-or"><div class="or">Or</div></div>
+                                    
+                                    
+                                    <div class="filter-delivery-block">
+                                        <h3 class="filter-title">Search the branch available for the food delivery service</h3>
+                                        <div class="delivery-group">
+                                            <div class="filter-delivery">
+                                                <div class="filter-delivery-layout">
+                                                    <div class="filter-select p-t-10">
+                                                        <select class="select_index select2" id="address_county">
+                                                        	<option value="">Choose the city/county</option>
+                                                            
+				                                        		<option value="Taipei City" >Taipei City</option>
+				                                        	
+				                                        		<option value="Taoyuan City" >Taoyuan City</option>
+				                                        	
+				                                        		<option value="Taichung City" >Taichung City</option>
+				                                        	
+				                                        		<option value="Chiayi City" >Chiayi City</option>
+				                                        	
+				                                        		<option value="Tainan City" >Tainan City</option>
+				                                        	
+				                                        		<option value="Kaohsiung City" >Kaohsiung City</option>
+				                                        	
+                                                         </select>
+                                                    </div>
+                                                    <div class="filter-select p-t-10">
+                                                        <select class="select_index select2" id="address_area">
+                                                            <option value="">Choose the district</option>
+                                                            
+					                                        	
+					                                        		
+					                                        			<option value="Zhongzheng" data-zcode="100">Zhongzheng</option>
+					                                        		
+					                                        			<option value="Datong" data-zcode="103">Datong</option>
+					                                        		
+					                                        			<option value="Zhongshan" data-zcode="104">Zhongshan</option>
+					                                        		
+					                                        			<option value="Songshan" data-zcode="105">Songshan</option>
+					                                        		
+					                                        			<option value="Da An" data-zcode="106">Da An</option>
+					                                        		
+					                                        			<option value="Wanhua" data-zcode="108">Wanhua</option>
+					                                        		
+					                                        			<option value="Xinyi" data-zcode="110">Xinyi</option>
+					                                        		
+					                                        			<option value="Shilin" data-zcode="111">Shilin</option>
+					                                        		
+					                                        			<option value="Beitou" data-zcode="112">Beitou</option>
+					                                        		
+					                                        			<option value="Neihu" data-zcode="114">Neihu</option>
+					                                        		
+					                                        			<option value="Nangang" data-zcode="115">Nangang</option>
+					                                        		
+					                                        			<option value="Wenshan" data-zcode="116">Wenshan</option>
+					                                        		
+					                                        		
+					                                        
+					                                        		
+					                                        
+					                                        		
+					                                        
+					                                        		
+					                                        
+					                                        		
+					                                        
+					                                        		
+					                                        
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_address_hint"><i class="fa fa-info-circle"></i>&nbsp;Choose the city/county</div>
+                                                <div class="filter-addr">
+                                                    <div class="custom-form">
+                                                        <input class="effect-1" type="text" id="address_full" placeholder="Fill in the address in Chinese"/>
+                                                        <span class="focus-border"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="title--small red-color p-l-20 m-t-5 d-none" id="div_address_full_hint"><i class="fa fa-info-circle"></i>&nbsp;Fill in the address in Chinese</div>
+                                            </div>
+                                            <div class="delivery-btn">
+                                                <button id="btn_serach_address" class="btn primary w-116p align-items-center" tabindex="-1" type="button" id="range-modal">Search</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="kv-filter-block d-none" id="div_search_content_result">
+                            	<button class="red-color" name="btn_back_2_search"><i class="fal fa-angle-double-left font18"></i>&nbsp;Back</button>              	
+				                <div class="dialogu-layout black-color m-b-50">
+				                    <div class="dialogu-des">Choose your favorite branch for food delivery service</div>
+				                    <div class="dialogu-button-area" id="div_store_search_result"></div>                    
+				                </div>           
+                            </div>                            
+                            
+                            <div class="kv-filter-block d-none" id="div_search_content_empty">                            	
+            					<button class="btn-close" name="btn_back_2_search"><i class="fal fa-times font18"></i></button>
+                            	<div class="text-center m-t-30">
+				                    <i class="icon-location font80 red-color"></i>
+				                </div>
+				                <div class="rang-dialogu black-color">
+				                    Your address is not in the delivery service area. We recommend you choose the branch near where you are for the reservation / waiting / take-out service.
+				                	<div class="dialogu-button-area v2" id="div_store_search_empty"></div>
+				                </div>
+                            </div>                                                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="insert_here_bottom"></div>
+            <div id="insert_here_bottom_index"></div>
+	    </main>
+	</div>
+
+    
+    <footer class="footer " data-click_area="footer">
+    <div class="container">
+            <div class="footer__copyright-text">
+	<div class="d-block d-md-none t_center m-b-10 small" id="div_footer_lang">
+			<a role="button" class="red-color" name="a_lang_zh">繁</a>
+			&nbsp;|&nbsp;
+			<a role="button" class="red-color" name="a_lang_en">EN</a>
+		</div>
+	<img class="logo" src="https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/5e1d9772-ac90-4771-bc5c-a961c5d33e8f.svg"><span class="footer-text">
+        © Copyright
+        <span class="append_current_year"></span>
+        <div class="footer-text m-b-20">SHIN KONG MITSUKOSHI.</div></span>
+</div></div>
+    </footer>
+
+    
+    
+    <button class="material-scrolltop" type="button" id="btn_scroll_top" aria-label="向上捲軸"></button>
+    
+    
+    <meta name="ENABLE_UPLOAD_RECAPTCHA" content="true" />
+<script src="/js/uploadRecaptcha.js?v=20261105"></script>
+
+<script defer src="/assets/js/vendor/bootstrap.bundle.min.js"></script><link rel="preload" as="script" href="/assets/js/plugin/plugins.min.js">
+    <script defer src="/assets/js/plugin/plugins.min.js"></script>
+    <script defer type="text/javascript" src="/js/clio/clio_init.js?V=2026061700001&?v=484985"></script>
+<script defer src="/js/func.js?v=484985"></script>
+    <script defer src="/assets/js/main.js?v=484985"></script>
+<script defer src="/assets/js/purify.min.js"></script>
+	<script defer src="/assets/js/js.cookie.min.js"></script>
+	<script defer src="/assets/js/jquery.lazy.min.js"></script>
+	<script defer src="/assets/js/select2/select2.js"></script>
+	<script defer src="/assets/js/sweetalert/sweetalert2.min.js"></script>
+	<script defer src="/assets/js/toast/jquery.toast.min.js"></script>
+	<script defer src="/assets/js/moment/moment.min.js"></script>
+<script defer src="/js/header.js?v=484985"></script>
+<script defer type="text/javascript" src="/js/share_log.js?v=484985"></script>
+<script>
+	var referer_url 	  = "";
+	var page_product_code = "";
+	var is_visitor_purchase = "0";
+	var isShareCartEnabled  = "0";
+	var isShareCartIntroEnabled		   = "0";
+	var product_variation_display_type = "0";
+	var headerDropdownHoverTimerRaw = '500';
+	var headerDropdownHoverTimer = Number(headerDropdownHoverTimerRaw);
+    var ENABLED_AI_SEARCH = false;
+    var AI_SEARCH_QUERY_MIN_LENGTH = 2;
+    var AI_SEARCH_QUERY_MAX_LENGTH = 22;
+	if (headerDropdownHoverTimerRaw === '' || isNaN(headerDropdownHoverTimer)) headerDropdownHoverTimer = 500;
+	if (headerDropdownHoverTimer < 0) headerDropdownHoverTimer = 0;
+	//JW 2026/04/30 Header 類別 menu 要統一尊重後台 hover delay 設定，且允許設定為 0。
+    if (typeof hover_timer_ss === "undefined") {
+        var hover_timer_ss = headerDropdownHoverTimer;
+    }else{
+        hover_timer_ss = headerDropdownHoverTimer;
+    }
+	let is_debug_enabled = "";
+
+	if (typeof(debug_consolelog) !== "function") 
+		window["debug_consolelog"] = function(str){
+			
+		}
+
+	window.addEventListener("message", async function(event) {
+		if (typeof event.data === 'string' && event.data.trim() == "iframe_ask_href") {
+			if (typeof(debug_consolelog) === "function") debug_consolelog("收到 iframe_ask_href 的request " + event.data);
+			
+			let host = location.href.substring(0, location.href.indexOf('/', 8));
+
+			
+			
+
+			let callbackurl = host + "/";
+
+			//console.log("response callbackurl: " + callbackurl);
+
+			//從哪邊 postMessage 過來的，就回傳給哪邊，修正
+			event.source.postMessage(callbackurl, event.origin);
+		}else{
+			//console.log("收到 iframe_ask_href 的request " + JSON.stringify(event.data) + " from " + event.origin);
+		}
+	}, false);
+</script>
+<script defer src="/assets/js/macy.js"></script><script defer type="text/javascript" src="/js/clio/clio.js?v=484985"></script>
+<script defer type="text/javascript" src="/js/V5/login_once.js?v=484985"></script>
+	<script>let v5_login_url = "https://vip.skm.com.tw/OAuthWeb/RegisterMemberVerify.aspx";</script>
+	<script defer src="/js/restaurant/global_v5.js?v=484985"></script>
+	<script defer src="/js/page/county_township.js?v=484985"></script>
+	<script defer src="/js/restaurant/foodMapAnalytics.js?v=484985"></script>
+	<script defer src="/js/restaurant/FoodMapGTM.js?v=484985"></script>
+	<input type="hidden" id="surl" name="surl" value="/" />
+	<script>
+		let autoLoginCallbackUrl = '';
+		let isInAWS 			 = '';
+	</script>
+	<script defer src="/js/restaurant/login.js?v=484985"></script>
+<script src="/js/Components/crumb.js?v=484985"></script>
+
+<div class="d-none"><img id="loading_preload" src="https://rsv.skm.com.tw//assets/img/loading_s.gif"/></div>
+<input type="hidden" id="CLIO_URL"  value="https://iot2.skmeats.com.tw/ClioWS/"/>
+<input type="hidden" id="CLIO_CODE" value="cs_h6daygsekCrAiy5dnF129Q"/>
+<input type="hidden" id="CLIO_GTM" value="1"/>
+<input type="hidden" id="CLIO_RECMD" value=""/>
+<input type="hidden" id="CLIO_ENABLE_INSERT_LOG" value="0"/>
+<input type="hidden" id="CLIO_ENABLE_VPON" value="1"/>
+<input type="hidden" id="CLIO_platform_type" value="RSV"/>
+<input type="hidden" id="img_header_logo_w" value="https://skm-iotwall.s3.ap-southeast-1.amazonaws.com/App_Images/727/BaseUI/2023/0619/05716766-2c5c-40db-bb81-20c443ed4988.svg"/>
+
+
+    <script src="/js/restaurant/index_5.js?v=484985"></script>
+    
+    <input type="hidden" name="auth" value="" id="auth"/>
+    
+    <input type="hidden" name="callback_url" value="" id="callback_url"/>
+
+
+</body>
+</html>

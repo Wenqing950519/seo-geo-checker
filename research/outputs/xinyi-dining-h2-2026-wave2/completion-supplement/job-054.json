@@ -1,0 +1,17 @@
+{
+  "id": 54,
+  "input_url": "https://www.tgifridays.com.tw/",
+  "store_id": "XY-040",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0089-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0089-response.txt",
+  "sequence": 54,
+  "started_at": "2026-11-10T01:25:45.141Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_bdd4d218-0228-4448-b83a-d6f180762ba8",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:48.124Z"
+}

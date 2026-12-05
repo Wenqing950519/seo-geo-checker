@@ -1,0 +1,17 @@
+{
+  "id": 20,
+  "input_url": "https://www.indianfoodtaiwan.com/",
+  "store_id": "XY-009",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0033-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0033-response.txt",
+  "sequence": 20,
+  "started_at": "2026-11-10T01:24:46.901Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_154b3de9-50b7-4e3d-815f-39e401f2d023",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:50.155Z"
+}

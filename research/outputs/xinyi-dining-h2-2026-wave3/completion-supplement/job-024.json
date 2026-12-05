@@ -1,0 +1,17 @@
+{
+  "id": 24,
+  "input_url": "https://www.indianfoodtaiwan.com/",
+  "store_id": "XY-009",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0039-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0039-response.txt",
+  "sequence": 24,
+  "started_at": "2026-12-04T08:08:26.797Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_016a9d6a-c97c-40f9-b3d1-33bc9beabe77",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:30.009Z"
+}

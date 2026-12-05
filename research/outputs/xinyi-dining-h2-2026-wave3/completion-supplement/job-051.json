@@ -1,0 +1,17 @@
+{
+  "id": 51,
+  "input_url": "https://www.saffron46.com/",
+  "store_id": "XY-028",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0084-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0084-response.txt",
+  "sequence": 51,
+  "started_at": "2026-12-04T08:09:09.372Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_9e5fba1c-7d20-48c2-b0e5-7b178545bac6",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:12.398Z"
+}

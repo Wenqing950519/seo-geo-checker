@@ -1,0 +1,10 @@
+{
+  "run_id": "whitepaper-xinyi-wave2-2026-11-10-v2q",
+  "sequence": 69,
+  "provider": "perplexity",
+  "completed_at": "2026-11-10T01:17:34.184Z",
+  "http_status": 200,
+  "request_id": "1cd19542-8d39-4e13-8a9f-6d08c21fb1de",
+  "content_type": "application/json",
+  "response_file": "0069-response.txt"
+}

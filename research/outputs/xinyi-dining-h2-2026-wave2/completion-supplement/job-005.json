@@ -1,0 +1,17 @@
+{
+  "id": 5,
+  "input_url": "https://www.celavi.com/",
+  "store_id": "XY-022",
+  "query_id": "gathering-general-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0008-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0008-response.txt",
+  "sequence": 5,
+  "started_at": "2026-11-10T01:24:20.916Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_600f8c3e-a106-4854-bb7b-aa3701432fb1",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:23.700Z"
+}

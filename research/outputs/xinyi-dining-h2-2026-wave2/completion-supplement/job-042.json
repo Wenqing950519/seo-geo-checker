@@ -1,0 +1,17 @@
+{
+  "id": 42,
+  "input_url": "https://www.ricebar.com.tw/",
+  "store_id": "XY-061",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0069-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0069-response.txt",
+  "sequence": 42,
+  "started_at": "2026-11-10T01:25:24.222Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_c7f679cb-6e88-4735-b7b6-64ce813611cb",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:27.059Z"
+}

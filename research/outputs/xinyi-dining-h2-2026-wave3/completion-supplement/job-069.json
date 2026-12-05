@@ -1,0 +1,17 @@
+{
+  "id": 69,
+  "input_url": "https://www.wildwood.com.tw/",
+  "store_id": "XY-057",
+  "query_id": "hotpot-bbq-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0114-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0114-response.txt",
+  "sequence": 69,
+  "started_at": "2026-12-04T08:09:37.558Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_829ef30d-7c0e-4b32-b0e6-a016c6db6fe0",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:40.826Z"
+}

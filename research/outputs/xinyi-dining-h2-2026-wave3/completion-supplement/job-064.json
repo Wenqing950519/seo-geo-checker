@@ -1,0 +1,17 @@
+{
+  "id": 64,
+  "input_url": "https://www.ukai-tpe.com.tw/",
+  "store_id": "XY-064",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0107-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0107-response.txt",
+  "sequence": 64,
+  "started_at": "2026-12-04T08:09:29.590Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_3cafd118-05dd-44c8-b241-a960affdc58a",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:09:33.049Z"
+}

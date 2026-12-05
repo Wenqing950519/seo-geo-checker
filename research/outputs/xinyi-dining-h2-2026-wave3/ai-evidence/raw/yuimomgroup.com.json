@@ -1,0 +1,513 @@
+{
+  "url": "https://yuimomgroup.com/brands/restaurant-bar/the-ukai-taipei",
+  "measured_at": "2026-12-04T08:06:31.677Z",
+  "pipeline_version": "3.0.0-query1.5.0-perplexity-p2.1.0-s3.1.0-trust1.0.0",
+  "parser_version": "2.1.0",
+  "scoring_version": "3.1.0",
+  "query_set_version": "xinyi-dining-2026h2-v2.0",
+  "search_evidence": {
+    "enabled": true,
+    "provider": "perplexity",
+    "plan": {
+      "location": null,
+      "category": null,
+      "querySetVersion": "xinyi-dining-2026h2-v2.0",
+      "queries": [
+        "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "台北信義區聚餐推薦？",
+        "信義區想吃高評價的火鍋或燒肉推薦？"
+      ],
+      "queryIds": [
+        "dating-celebration-01",
+        "gathering-general-01",
+        "hotpot-bbq-01"
+      ],
+      "queryIntents": [
+        "recommendation",
+        "recommendation",
+        "comparison"
+      ]
+    },
+    "authority": {
+      "enabled": true,
+      "provider": "perplexity",
+      "model": "sonar",
+      "query": "Verify the exact entity represented by website yuimomgroup.com (title: The UKAI台北 | 御盟集團). Find only public sources that clearly refer to this exact website or brand. Exclude similarly named but unrelated entities. Return unknown if entity alignment cannot be verified. Cite every retained source. Start with exactly ALIASES: name1 | name2 using only names supported by the official site or corroborating sources; otherwise write ALIASES: UNKNOWN.",
+      "answer": "ALIASES: The UKAI Taipei | 御盟集團\n\nyuimomgroup.com is the official website of **御盟集團**, which identifies its English name as **YUIMOM Group**. The site lists **The UKAI Taipei / The UKAI台北** as one of the group’s restaurant brands.[1][2][3]\n\nThe exact entity represented by the provided page is **The UKAI Taipei**, a restaurant operated under **御盟集團 / YUIMOM Group**.[1][3]",
+      "citations": [
+        "https://yuimomgroup.com/brands/restaurant-bar/the-ukai-taipei",
+        "https://www.yuimomgroup.com/",
+        "https://yuimomgroup.com/about",
+        "https://yuimomgroup.com/brands/restaurant-bar",
+        "https://yuimomgroup.com/milestones",
+        "https://yuimomgroup.com/brands",
+        "https://www.104.com.tw/company/1a2x6bl23o",
+        "https://yuimomgroup.com/en/brands/architecture/yuimom-construction",
+        "https://yuimomgroup.com/talents",
+        "https://yuimomgroup.com/news/hotel/20201126"
+      ],
+      "searchResults": [
+        {
+          "date": null,
+          "last_updated": "2026-10-10",
+          "place_metadata": null,
+          "snippet": "The UKAI台北 | 御盟集團\n## 款待之心\n## The UKAI台北\n### The UKAI Taipei\n以東京六本木店為雛形，結合備受好評的鐵板料理「Ukai-Tei」以及將日本割烹料理推向全世界的品牌「Kappou Ukai」，以既有品牌名稱延伸出「The Ukai」。在新穎摩登的餐飲空間裡，提供美味細膩料理，傳遞幸福喜悅的時刻給每位來訪人們！\n...\n獨家與日本 UKAI 集團攜手，坐落台北時尚地標南山微風廣場 46 樓，面對象山、視野遼闊的自然景緻，宛如城市裡的世外桃源。\nYUIMOM\n...\n###### THE UKAI台北\n- 台北市信義區松智路17號46樓\n......",
+          "source": "web",
+          "title": "The UKAI台北 | 御盟集團 - YUIMOM",
+          "url": "https://yuimomgroup.com/brands/restaurant-bar/the-ukai-taipei"
+        },
+        {
+          "date": "2022-02-09",
+          "last_updated": "2026-10-10",
+          "place_metadata": null,
+          "snippet": "首頁 | 御盟集團\n# 以藝術為基・行生活之真\n...\n## 國際藝術融合集團\n御盟集團以「以藝術為基，行生活之真」為發展藍圖，憑藉頂尖「四藝」－嚴謹的建築「工藝」、頂級奢華酒店的無憂「住藝」、療癒味蕾的星級「食藝」、以及藝術感知生活的「心藝」，未來將持續深耕多角化經營，以獨到眼界站上國際舞台。\n...\n#### YUIMOM Residence\n##### 御盟國際驛館\n...\n#### 高雄UKAl亭\n##### 然一酒店\n#### The UKAI 台北\n##### 南山微風廣場",
+          "source": "web",
+          "title": "首頁 | 御盟集團",
+          "url": "https://www.yuimomgroup.com/"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-19",
+          "place_metadata": null,
+          "snippet": "關於御盟 | 御盟集團\n### Innovation & Sustainability YUIMOM GROUP\n...\n### 集團版圖\n#### 料理與酒術\n・S∙S∙A∙W\n・高雄UKAI亭\n・The UKAI台北\n・雲垂樓\n・ALIEN All-Day Lounge\n・獺祭吧",
+          "source": "web",
+          "title": "關於御盟",
+          "url": "https://yuimomgroup.com/about"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-11-26",
+          "place_metadata": null,
+          "snippet": "餐廳與酒吧 | 御盟集團\n## 餐廳與酒吧\n...\n### S∙S∙A∙W\n...\n### UKAI-tei Kaohsiung\n## 高雄UKAI亭\n### The UKAI Taipei\n## The UKAI台北",
+          "source": "web",
+          "title": "餐廳與酒吧 | 御盟集團",
+          "url": "https://yuimomgroup.com/brands/restaurant-bar"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-12",
+          "place_metadata": null,
+          "snippet": "大事記 | 御盟集團\n...\n**9** 月\n• 御盟集團 The Ukai Taipei 獲選2025米其林指南推薦餐廳「「MICHELIN Guide Selected 2025」，達成2020至2025連續6年獲得米其林指南推薦餐廳的殊榮。\n...\n• 御盟集團 Ukai-tei Kaohsiung 榮獲「MICHELIN Guide Selected 2025」，連續入選臺灣米其林指南。秉持一期一會的職人精神，以極致手藝與細膩款待，持續締造感動體驗。\n...\n• 晶英國際行館榮獲 Hotels.com - 全球旅客評鑑《Loved by Guest》最受旅客歡迎 9.4 分",
+          "source": "web",
+          "title": "大事記",
+          "url": "https://yuimomgroup.com/milestones"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-19",
+          "place_metadata": null,
+          "snippet": "品牌 | 御盟集團\n#### Architecture & Craftsmanship\n...\n#### Hotel & Residence\n...\nin** **1997**",
+          "source": "web",
+          "title": "品牌 - 御盟集團",
+          "url": "https://yuimomgroup.com/brands"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-11-06",
+          "place_metadata": null,
+          "snippet": "高雄市前鎮區中山二路199號\n### 公司網址\nhttps://yuimomgroup.com/\n...\n【五星級酒店頂尖人才職涯的新視野】 御盟集團創辦於1997年，深耕高雄超過二十年。以提供至高的品質為信念，永續經營為立意，與全球頂尖餐飲旅宿品牌合作，帶給人們幸福感的產品與服務。\n...\nUkai-tei Kaohsiung、The Ukai Taipei為榮獲世界米其林星級殊榮肯定的日本頂級餐飲集團UKAI獨家授權之海外分店 -「為款待而生，堅信美味帶來的感動將深入靈魂」。\n...\n2019年再次與日本 UKAI 集團攜手，結合備受好評的鐵板料理「Ukai-Tei」以及將日本割烹料理推向...",
+          "source": "web",
+          "title": "THE AMNIS然一酒店_御盟酒店股份有限公司灣區分公司",
+          "url": "https://www.104.com.tw/company/1a2x6bl23o"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-19",
+          "place_metadata": null,
+          "snippet": "Brands | YUIMOM Group\n...\n### YUIMOM Construction\nSince YUIMOM Construction was founded in 1997, Chairman Shao Yung-Tien has always believed that architecture should not be imposed on the landscape but should be integrated within the environment and encourage sustainability.\nThis long-held mission o...",
+          "source": "web",
+          "title": "Brands | YUIMOM Group",
+          "url": "https://yuimomgroup.com/en/brands/architecture/yuimom-construction"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-27",
+          "place_metadata": null,
+          "snippet": "英雄匯 | 御盟集團\n...\n御盟集團創辦於1997年，紮根台灣29年。以至高品質要求為信念，永續經營為立意，從精良的建築團隊、國際精品酒店的興建經營、頂級料理服務、到當代藝術的推廣與耕耘，履行帶給人們幸福感的產品與服務。\n...\n御盟集團以「以藝術為基，行生活之真」為發展藍圖，憑藉頂尖「四藝」：嚴謹的建築「工藝」、頂級奢華酒店的無憂「住藝」，療癒味蕾的星級「食藝」、以及藝術感知生活的「心藝」，未來將持續深耕多角化經營，以獨到眼界站上國際舞台。",
+          "source": "web",
+          "title": "英雄匯",
+          "url": "https://yuimomgroup.com/talents"
+        },
+        {
+          "date": "2020-11-26",
+          "last_updated": "2024-12-06",
+          "place_metadata": null,
+          "snippet": "GROUP\n集團\n集團主頁\n關於御盟\n...\nS∙S∙A∙W春生夏 秋藏冬\n高雄UKAI亭\nThe UKAI台北\n雲垂樓\n...\n晶英國際行館打造可入住的美術館",
+          "source": "web",
+          "title": "| 御盟集團",
+          "url": "https://yuimomgroup.com/news/hotel/20201126"
+        }
+      ],
+      "usage": {
+        "inputTokens": 126,
+        "outputTokens": 116,
+        "totalTokens": 242
+      },
+      "latencyMs": 2773,
+      "attempts": 1
+    },
+    "discovery": [
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "answer": "信義區適合約會或慶生的高級餐廳：\n\n- **SEA TO SKY Seafood & Bar**：高樓景觀、海鮮與酒吧，適合想看夜景的約會或生日聚餐。[1]\n- **Morton’s The Steakhouse**：高空牛排餐廳，可欣賞台北101；適合生日、紀念日等正式場合。[1][9]\n- **寶艾西餐廳**：位於君悅，主打法式西餐，環境具儀式感，適合慶生或求婚。[6]\n- **明水然・樂（遠百信義店）**：無菜單鐵板燒與桌邊服務，適合重視互動感和慶祝氛圍的約會。[7]\n- **WILDWOOD**：原木燒烤牛排餐廳，適合偏好質感西餐的約會或慶生。[3]\n- **橘色涮涮屋**：高級日式涮涮鍋，適合想吃和牛、又偏好",
+        "citations": [
+          "https://buy.line.me/u/article/629560",
+          "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6",
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://stancylife.com/xinyi-steak/",
+          "https://twobunnytravel.tw/dating-restaurant-taipei/",
+          "https://blog.myfunnow.com/blog/5494",
+          "https://kaikk.tw/date-taipei/",
+          "https://jzhappylifeday.com/denuit/",
+          "https://stancylife.com/xinyieatfood/",
+          "https://niniyeh.com/xinyi-food-guide/"
+        ],
+        "searchResults": [
+          {
+            "date": "2026-11-26",
+            "last_updated": "2026-11-29",
+            "place_metadata": null,
+            "snippet": "# SEA TO SKY -Seafood & Bar\n### 台北市/信義區\nS&W Taipei集團旗下品牌，被譽為信義區最美高空海鮮餐廳，推薦天使冷麵、虎蝦多士、廣島牡蠣塔可、日本F1菲力3oz、藍色巨大絲絨蛋糕和炭烤波士頓龍蝦。\n透過大片落地窗欣賞迷人的城市夜景，享受美食與微醺交織的浪漫氛圍。無論是情侶約會、生日聚餐或紀念日慶祝，都能留下難忘的用餐回憶。\n...\n# 莫爾頓牛排館 Morton's The Steakhouse\n### 台北市/信義區\n美式頂級牛排殿堂，招牌濕式熟成牛排肉質細膩，龍蝦濃湯醇厚，結合經典海陸盛宴，打造尊貴用餐體驗，典雅奢華的用餐空間搭配高空城市美景，營造浪...",
+            "source": "web",
+            "title": "耶誕季浪漫開跑！雙北6間質感約會餐廳推薦，約會聚餐氣氛直接拉滿 | LINE購物",
+            "url": "https://buy.line.me/u/article/629560"
+          },
+          {
+            "date": "2026-09-03",
+            "last_updated": "2026-11-28",
+            "place_metadata": null,
+            "snippet": "台北信義區高級餐廳推薦！火鍋、排餐、台菜通通有！10家台北信義區高級餐廳精選\n# 台北信義區高級餐廳推薦！火鍋、排餐、台菜通通有！10家台北信義區高級餐廳精選\n### aifian\n2022 百貨週年慶熱鬧開跑，信義區貴為一級戰區，採購的同時，不妨參考本文來打打牙祭。或是與另一半約會、幫朋友慶生、又或者是商務聚會不知道怎麼選餐廳嗎？\n以下就跟大家分享 10 家精選的台北信義區高級餐廳，不管你是喜歡日式的精緻和牛火鍋、西式的典雅牛排餐廳、又或者是中式的經典台菜，通通都可以在台北信義區找到！\n...\n## 【信義區高級餐廳｜橘色涮涮屋】",
+            "source": "web",
+            "title": "排餐、台菜通通有！10家台北信義區高級餐廳精選",
+            "url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6"
+          },
+          {
+            "date": "2025-06-27",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "### ▍Wayne’s New York\n#### 視覺與味覺兼俱的經典紐約風味海陸饗宴、信義慶生餐廳\n...\n### ▍WILDWOOD-米其林餐盤 @ 信義新天地A9\n#### 香氣濃郁、風味獨特的原木燒烤牛排，台北約會餐廳推薦\n...\n(**2025.06更新**)在美食一級戰區的信義區，想尋覓精緻的約會、慶生餐廳或餐酒館，荷包總得再三思量。\n...\n#### 高空景觀的經典西餐廳，約會、慶生、平日午餐很划算",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": "2026-09-22",
+            "last_updated": "2026-11-06",
+            "place_metadata": null,
+            "snippet": "## 信義區高級牛排餐廳怎麼選？先看聚餐情境最省力\n- **慶生、紀念日、想看台北101：** 莫爾頓牛排館、史密斯華倫斯基牛排館。",
+            "source": "web",
+            "title": "信義區高級牛排餐廳懶人包｜約會慶生、高空景觀、商業午餐推薦",
+            "url": "https://stancylife.com/xinyi-steak/"
+          },
+          {
+            "date": "2026-10-06",
+            "last_updated": "2026-12-02",
+            "place_metadata": null,
+            "snippet": "**【艾朋牛排餐酒館】** 是台北市信義區的頂級牛排餐酒館，主打貼心服務、頂級食材，**CAB 美國牛**、**F1 日本和牛**～食材不簡單!!\n...\n### 台北生日餐廳怎麼選？\n慶生可以優先選擇有套餐、甜點、蛋糕服務或慶生安排的餐廳。如果想要更有儀式感，牛排館、鐵板燒、高級日料與景觀餐廳都很適合，訂位時也可以先詢問是否提供生日相關服務。",
+            "source": "web",
+            "title": "【台北約會餐廳推薦】情侶約會、生日紀念日聚餐，牛排燒肉、鐵板燒、夜景餐廳一次選",
+            "url": "https://twobunnytravel.tw/dating-restaurant-taipei/"
+          },
+          {
+            "date": "2026-07-23",
+            "last_updated": "2026-11-27",
+            "place_metadata": null,
+            "snippet": "本文為你精選台北信義區熱門質感餐酒館、米其林餐盤西餐廳與時髦鐵板酒吧，並整理周邊步行即可到達的優質飯店，讓你輕鬆安排無縫接軌的浪漫之夜。\n...\n在 Google 上擁有 4.9 星超高評價的 Hoda Bistro，是信義區極具話題性的質感約會餐酒館。店內以沉穩隱密的情境暗色調搭配溫柔黃光，營造出溫馨而私密的二人世界。\n...\n## 米其林餐盤｜君悅｜寶艾西餐廳｜台北 101 / 世貿站｜絕美求婚噴泉西餐廳\n獲得米其林餐盤肯定的寶艾西餐廳，以大理石噴泉造景與優雅古典的歐式宮廷氣派聞名，是台北最頂級的求婚與慶生聖地。主廚嚴選頂級美國乾式熟成牛排與產地直送頂級海鮮，搭配傳統法式精細工法呈現。",
+            "source": "web",
+            "title": "信義區約會去哪裡？精選質感約會餐廳與周邊飯店推薦",
+            "url": "https://blog.myfunnow.com/blog/5494"
+          },
+          {
+            "date": "2026-04-03",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "## 信義｜明水然・樂-遠百信義店\n...\n超級適合慶生、約會、過節的頂級無菜單鐵板燒，除了全程桌邊服務，尊榮感一百分，食材也是選用當令新鮮素材。",
+            "source": "web",
+            "title": "2026最新台北約會餐廳推薦！精選20間浪漫約會餐廳精選。慶生、聖誕節、情人節、求婚、紀念日、包廂需求就看這篇",
+            "url": "https://kaikk.tw/date-taipei/"
+          },
+          {
+            "date": "2026-10-01",
+            "last_updated": "2026-10-03",
+            "place_metadata": null,
+            "snippet": "de nuit｜台北米其林一星法式餐廳，信義安和約會、慶生與紀念日推薦 – JZ.Jo想吃\n...\n如果想找一間適合約會、慶生或紀念日的高級法式餐廳，位於台北信義安和的 de nuit 是不少饕客收藏的口袋名單。由港籍主廚主理，獲得米其林一星肯定，以經典法式料理為基礎，結合當令食材與創意巧思，呈現兼具細膩與層次的當代法式料理，每一道料理都像是一場味覺體驗\n...\n很適合。de nuit 用餐空間低調沉穩，燈光柔和且座位舒適，搭配細緻的法式套餐與服務，很適合情侶約會、生日慶生、紀念日，或是想好好享受一頓精緻料理",
+            "source": "web",
+            "title": "de nuit｜台北米其林一星法式餐廳，信義安和約會、慶生與紀念日推薦 –...",
+            "url": "https://jzhappylifeday.com/denuit/"
+          },
+          {
+            "date": "2026-09-09",
+            "last_updated": "2026-11-06",
+            "place_metadata": null,
+            "snippet": "以下Stancy替大家整理了【台北信義區百貨美食懶人包】信義區百貨中的新開幕餐廳和好吃餐館。高級牛排、中式合菜、麻辣火鍋、早午餐、披薩漢堡、咖啡廳等都有，無論你是要姐妹約會、家人聚餐、情人節、聖誕節、慶生吃大餐都可以看這篇懶人包參考一喔！\n...\n## 莫爾頓牛排館 Morton’s The Steakhouse Taipei\n「莫爾頓牛排館 Morton’s The Steakhouse Taipei」是信義區高空景觀牛排餐廳推薦，位在微風信義45樓，窗邊座位可以直接欣賞台北101和信義區城市景色，很適合生日、紀念日、情人節、商務聚餐。\n...\n推薦重點：信義區高空景觀牛排餐廳、台北101景...",
+            "source": "web",
+            "title": "「台北信義區美食懶人幫」精選20+信義區高級牛排、中式合菜",
+            "url": "https://stancylife.com/xinyieatfood/"
+          },
+          {
+            "date": "2026-11-08",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "## 信義區美食｜ JACK BROTHERS STEAKHOUSE 傑克兄弟牛排\n...\n餐廳採高規格服務，僅限20位客人同時用餐，菜單包含野生活龍蝦、北海道干貝及日本A5和牛等15道精緻料理，並附上視覺震撼的火焰秀，適合慶生與紀念日聚會。\n...\n餐廳內設計大氣，景觀座位能欣賞台北101的絕美夜景，適合約會或慶祝特殊場合。從捷運市政府站步行可達。\n...\n餐廳環境寬敞，設有靠窗座位和酒吧區，每晚還有現場Jazz音樂表演，適合慶祝生日或紀念日等特別場合，從捷運市政府站步行即可抵達。",
+            "source": "web",
+            "title": "信義區美食推薦｜30+餐廳小吃清單一次看",
+            "url": "https://niniyeh.com/xinyi-food-guide/"
+          }
+        ],
+        "usage": {
+          "inputTokens": 51,
+          "outputTokens": 256,
+          "totalTokens": 307
+        },
+        "latencyMs": 4278,
+        "attempts": 1,
+        "queryId": "dating-celebration-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區聚餐推薦？",
+        "answer": "台北信義區可依聚餐需求選擇：\n\n- **多人吃到飽**：饗饗（微風信義46樓）、饗食天堂（信義店）。前者約每人1,200–2,000元；後者位於松壽路12號6樓。[1][5]\n- **火鍋**：辛殿麻辣鍋、涮乃葉統一時代市府店、岩漿火鍋微風信義店。[2][5]\n- **中式合菜／包廂**：宇方圓（微風松高B2），為全包廂粵菜餐廳，適合尾牙、家庭或商務聚會。[4]\n- **高級聚餐**：犇極上微風信義館、日山割烹壽喜燒、明水然・樂遠百信義店；部分餐廳每人消費超過2,000元。[1][3]\n- **景觀／餐酒館**：Flare Taipei、SEA TO SKY；適合約會或想看城市景觀的聚",
+        "citations": [
+          "https://tw.openrice.com/zh/hsinchu-miaoli/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-1796185680000-a6591",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://kaikk.tw/xinyi-taipei/",
+          "https://tw.news.yahoo.com/%E5%B0%BE%E7%89%99%E8%81%9A%E6%9C%83%E6%96%B0%E5%8B%A2%E5%8A%9B-%E5%AE%87%E6%96%B9%E5%9C%93%E5%8C%85%E5%BB%82%E7%B2%B5%E8%8F%9C%E6%8F%92%E6%97%97%E4%BF%A1%E7%BE%A9-040000962.html",
+          "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/",
+          "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6",
+          "https://www.kkday.com/zh-tw/blog/185865/asia-taiwan-taipei-xinyi-food",
+          "https://angelababy0822.com/post-556180021/",
+          "https://travel.yam.com/article/135485",
+          "https://www.walkerland.com.tw/article/view/372421"
+        ],
+        "searchResults": [
+          {
+            "date": "2026-11-26",
+            "last_updated": "2026-12-02",
+            "place_metadata": null,
+            "snippet": "# 信義區餐廳推薦24間｜百貨、市政府站到象山，2026聚餐約會這樣挑\n...\n信義區餐廳推薦這篇整理 24 間：百貨裡的米其林壽喜燒、鐵板燒，市政府站火鍋、餐酒館，到象山泰式料理，20 間可線上訂位，每人 200 元到 2,000 元以上都有。\n...\n|1.\n犇 極上 微風信義館微風信義 4F|鐵板燒套餐可線上訂位|2,000 元以上|\n|2.\n饗饗 微風信義微風信義 46F|吃到飽|1,200–2,000 元|\n|3.\n日山 割烹壽喜燒新光三越 A4 4F|壽喜燒可線上訂位|2,000 元以上|\n...\n**★適合族群：** 宵夜、朋友聚餐、加班後",
+            "source": "web",
+            "title": "信義區餐廳推薦24間｜百貨、市政府站到象山，2026聚餐約會這樣挑",
+            "url": "https://tw.openrice.com/zh/hsinchu-miaoli/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-1796185680000-a6591"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單\n...\n❤ 文章快速點 ❤ - 信義區美食推薦 君曜雞湯\n...\n這篇《**信義區美食**》推薦幾間適合聚餐名單參考\n君曜雞湯、KameKona夏威夷鐵板燒逸仙店、四川吳抄手信義店\n岩漿火鍋微風信義店、Retro House 美式餐廳、神樂坂割烹\n豐雞號莊敬店、汆食作伙鍋 統一時代店、刁民酸菜魚台北信義店\n...\n## 信義區美食推薦 君曜雞湯",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2025-06-07",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "# 10間信義區美食這樣吃！平價套餐、高檔聚餐、約會餐廳都有，吃美食不怕荷包破洞\n...\n## 寒舍艾美酒店探索廚房\n台北信義區生意最好的吃到飽，首推**寒舍艾美酒店探索廚房**！\n...\n> 信義區聚餐推薦！潮品集【火焰瀨尿燒鵝】超霸氣！新光三越A4店\n## 明水然・樂-遠百信義店\nGoogle 評論4.8高分，幾乎零負評無菜單鐵板燒 信義區頂級餐選，聚餐、請客絕對尊榮享受不踩雷的頂級無菜單鐵板燒**【明水然・樂-遠百信義店】**！",
+            "source": "web",
+            "title": "10間信義區美食這樣吃！平價套餐、高檔聚餐、約會餐廳都有，吃美食不怕荷包破洞",
+            "url": "https://kaikk.tw/xinyi-taipei/"
+          },
+          {
+            "date": "2026-12-03",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "年底尾牙、聚會旺季將至，台北信義區再添一處高端宴飲空間。全包廂粵菜餐廳「宇方圓」進駐微風松高B2，斥資近2億元、耗時一年多打造。\n信義計畫區百貨、餐廳林立，堪稱台北餐飲的超級戰區；宇方圓不走會所路線，而是把包廂做到位，店名取自「爾我方圓，自成天地」，讓賓客關起門來專心吃飯、好好聊天。",
+            "source": "web",
+            "title": "尾牙聚會新勢力 宇方圓包廂粵菜插旗信義",
+            "url": "https://tw.news.yahoo.com/%E5%B0%BE%E7%89%99%E8%81%9A%E6%9C%83%E6%96%B0%E5%8B%A2%E5%8A%9B-%E5%AE%87%E6%96%B9%E5%9C%93%E5%8C%85%E5%BB%82%E7%B2%B5%E8%8F%9C%E6%8F%92%E6%97%97%E4%BF%A1%E7%BE%A9-040000962.html"
+          },
+          {
+            "date": "2026-03-24",
+            "last_updated": "2026-12-01",
+            "place_metadata": null,
+            "snippet": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選 - Klook 客路部落格\n...\n# 【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選\n...\n這次編輯幫大家整裡了台北信義區美食餐廳，編輯把口袋名單裡面好吃的吃到飽餐廳、麻辣鍋、燒肉、中西泰式料理都翻出來了，這下聚餐不用煩惱了直接文章裡選一間就好了！\n...\n**饗食天堂 用餐資訊**\n- 信義店：台北市信義區松壽路12號6樓，02-77375889\n...\n## 信義區美食｜餃子樂 信義店\n...\n## 信義區美食｜涮乃葉 統一時代市府店\n...\n## 信義區美食｜辛殿麻辣鍋 信義店\n...\n私心推薦\n…\n- 信義區美食｜...",
+            "source": "web",
+            "title": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選",
+            "url": "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/"
+          },
+          {
+            "date": "2026-09-03",
+            "last_updated": "2026-11-28",
+            "place_metadata": null,
+            "snippet": "台北信義區高級餐廳推薦！火鍋、排餐、台菜通通有！10家台北信義區高級餐廳精選\n# 台北信義區高級餐廳推薦！火鍋、排餐、台菜通通有！10家台北信義區高級餐廳精選\n...\n2022 百貨週年慶熱鬧開跑，信義區貴為一級戰區，採購的同時，不妨參考本文來打打牙祭。或是與另一半約會、幫朋友慶生、又或者是商務聚會不知道怎麼選餐廳嗎？\n以下就跟大家分享 10 家精選的台北信義區高級餐廳，不管你是喜歡日式的精緻和牛火鍋、西式的典雅牛排餐廳、又或者是中式的經典台菜，通通都可以在台北信義區找到！\n...\n食材新鮮，服務優秀，這邊誠心推薦給大家。\n...\n## 【信義區高級餐廳｜勞瑞斯牛肋排餐廳】\n...\n## 【信...",
+            "source": "web",
+            "title": "排餐、台菜通通有！10家台北信義區高級餐廳精選",
+            "url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6"
+          },
+          {
+            "date": "2024-11-11",
+            "last_updated": "2026-12-04",
+            "place_metadata": null,
+            "snippet": "3 信義區美食推薦：聚會餐廳\n3.1 信義景觀餐廳：爛醉不累\n...\n## 信義區美食推薦：聚會餐廳\n### 信義景觀餐廳：爛醉不累",
+            "source": "web",
+            "title": "信義區美食推薦！Top20火鍋燒烤/餐酒館/高級餐廳/平價美食推薦！",
+            "url": "https://www.kkday.com/zh-tw/blog/185865/asia-taiwan-taipei-xinyi-food"
+          },
+          {
+            "date": "2026-03-11",
+            "last_updated": "2026-11-12",
+            "place_metadata": null,
+            "snippet": "# 台北信義區必吃餐廳、捷運世貿站台北101餐廳推薦、聚餐包廂餐廳、台北101景觀餐廳\n...\n**信義區新開幕美式餐廳『S&W Butche’s Shop』挑戰36oz巨大乾式熟成牛肉漢堡拿2000元獎金、信義區聚餐推薦**\n...\n信義區高空海鮮餐廳『SEA TO SKY』e約會餐廳推薦\n**再訪** **SEA TO SKY** **信義區最高景觀海鮮餐廳**，即將來臨的耶誕節、跨年**、約會聚餐好選擇**",
+            "source": "web",
+            "title": "台北信義區必吃餐廳、捷運世貿站台北101餐廳推薦、聚餐包廂 ...",
+            "url": "https://angelababy0822.com/post-556180021/"
+          },
+          {
+            "date": "2026-01-08",
+            "last_updated": "2026-09-24",
+            "place_metadata": null,
+            "snippet": "信義區聚餐餐廳、酒吧推薦：景觀餐廳、自助調酒吧，一路喝到凌晨-輕旅行\n...\n…\n## 文章重點\n- 信義區餐酒館推薦｜Flare Taipei\n- 信義區餐酒館推薦｜小後苑Backyard Jr.\n- 信義區酒吧推薦｜WOOBAR\n- 信義區酒吧推薦｜KISCO Taipei\n- 信義區酒吧推薦｜GŪLŪ GURU",
+            "source": "web",
+            "title": "信義區聚餐餐廳、酒吧推薦：景觀餐廳、自助調酒吧，一路喝到凌晨",
+            "url": "https://travel.yam.com/article/135485"
+          },
+          {
+            "date": "2023-10-13",
+            "last_updated": "2026-07-07",
+            "place_metadata": null,
+            "snippet": "《信義區美食》推薦，台北信義區有什麼好吃餐廳？信義區101煙火餐廳、信義區火鍋、信義區日式料理、信義區牛肉麵，適合下班用餐、一個人吃飯、情侶約會餐廳、精緻高單價燒肉還有生日壽星慶祝餐廳。\n信義區美食推薦 汆食作伙鍋 統一時代店\n...\n信義區美食推薦 刁民酸菜魚台北信義店\n...\n信義區美食推薦 Flare Taipei\n可以看到**101大樓煙火的景觀餐廳** 推薦「**Flare Taipei**」信義區餐酒館，營業時間原本只有晚上，現在中午也有營業囉！菜單還多了商業午餐選擇，要是在台北信義區附近洽公、出差或開會想找個安靜、漂亮又有美食的餐廳推薦，可以參考空間超大的Flare Taipei...",
+            "source": "web",
+            "title": "【信義區美食】5間台北信義區美食推薦，信義區聚餐餐廳吃什麼？",
+            "url": "https://www.walkerland.com.tw/article/view/372421"
+          }
+        ],
+        "usage": {
+          "inputTokens": 37,
+          "outputTokens": 264,
+          "totalTokens": 301
+        },
+        "latencyMs": 4327,
+        "attempts": 1,
+        "queryId": "gathering-general-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "信義區想吃高評價的火鍋或燒肉推薦？",
+        "answer": "信義區可優先考慮：\n\n- **食令 shabu（台北101）**：高級和牛火鍋，Google 評分 4.8／5（1,637 則）；適合約會或正式聚餐。[2]\n- **海底撈**：服務完整、評價高，Google 評分 4.7／5（10,323 則）；適合多人聚餐。[3]\n- **馬辣頂級麻辣鴛鴦火鍋 Neo19**：吃到飽，Google 評分 4.6／5（6,371 則）；適合重視食材種類與 CP 值者。[3]\n- **老乾杯（新光三越 A9）**：高級和牛燒肉，定位偏精緻，適合慶祝或約會。[3][10]\n- **和牛 47（微風南山）**：高級和牛燒肉懷石，OpenTable 評分 4.7／5；適合正式用餐。[2][10]\n- **久碳吉炭火燒肉**：Open",
+        "citations": [
+          "https://tw.openrice.com/zh/hsinchu-miaoli/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-1796185680000-a6591",
+          "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6",
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/",
+          "https://anikofoodie.com/xinyifood/",
+          "https://stancylife.com/xinyieatfood/",
+          "https://woman.udn.com/woman/story/123162/9424042",
+          "https://www.openrice.com/zh/taoyuan/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-a6591",
+          "https://www.openrice.com/zh/taichung/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-a6591",
+          "https://www.opentable.com.tw/cuisine/best-grill-restaurants-greater-taipei-area-xinyi-district"
+        ],
+        "searchResults": [
+          {
+            "date": "2026-11-26",
+            "last_updated": "2026-12-02",
+            "place_metadata": null,
+            "snippet": "|想吃|去這幾間|\n|--|--|\n|**火鍋**|小川鍋物（4）、黑武士（6）、王鍋屋（10）、林柏食参（17）、Shavu（18）、手工殿（22）|\n|**燒肉**|梨谷（8）、道町燒肉（15）、想肉了（16）|\n|**鐵板燒、牛排**|犇極上（1）、WILDWOOD（7）、Range（9）、Kamekona（11）|\n|**吃到飽**|饗饗（2）、想肉了（16）|\n|**居酒屋、餐酒館**|Range（9）、柒息地（19）、週末炸雞俱樂部（20）、放 Fun Dining（21）|\n|**素食、蔬食友善**|MIACUCINA（5）、BaganHood（13）、初泰（23）|\n|**下午...",
+            "source": "web",
+            "title": "信義區餐廳推薦24間｜百貨、市政府站到象山，2026聚餐約會這樣挑",
+            "url": "https://tw.openrice.com/zh/hsinchu-miaoli/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-1796185680000-a6591"
+          },
+          {
+            "date": "2026-09-03",
+            "last_updated": "2026-11-28",
+            "place_metadata": null,
+            "snippet": "## 【信義區高級餐廳｜食令 shabu】\n小編認為吃火鍋是不分季節的！你們呢？不管是在寒流來襲的冬天，又或者是炎炎的八月夏日，我都無法抗拒日式精緻的和牛火鍋。家座落在台北 101 裡頭的食令 shabu 別名「火鍋界的愛馬仕」真的不容小覷。\n...\n- Google Review 評分：4.8 / 5.0 (1,637 評論)\n...\n## 【信義區高級餐廳｜橘色涮涮屋】\n...\n## 【信義區高級餐廳｜樂軒松阪亭】\n座落在信義區新光三越 A4 裡頭的樂軒松阪亭是一家頂級的日式燒肉餐廳。現代人吃和牛的方式越來越多元化， 如果你同時想吃壽喜燒跟燒肉的話，樂軒松阪亭會是一個優質的選項。\n...\n...",
+            "source": "web",
+            "title": "排餐、台菜通通有！10家台北信義區高級餐廳精選",
+            "url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%AB%98%E7%B4%9A%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A6"
+          },
+          {
+            "date": "2025-06-27",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "## 信義火鍋推薦\n...\n### ▍馬辣(麻辣鍋吃到飽) @Neo19\n#### 高人氣 台北吃到飽火鍋，肉品、海鮮、冰淇淋、啤酒隨你吃喝\n「馬辣」堪稱台北吃到飽麻辣火鍋霸主，三個品牌旗下十幾家分店多擁有破千好評，以物有所值的高級食材鴛鴦鍋成為座無虛席的人氣鍋物。**→閱讀全文**\n...\n- **馬辣頂級麻辣鴛鴦火鍋 Google 4.6分/6,371則**\n...\n### ▍辛殿(麻辣鍋吃到飽)\n#### 多年來屹立不搖的高CP值台北吃到飽火鍋\n...\n- **辛殿麻辣鍋 Google 4.2分/5,385則**\n...\n- **海底撈火鍋 Google 4.7分/10,323則**\n....",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": "2026-03-24",
+            "last_updated": "2026-12-01",
+            "place_metadata": null,
+            "snippet": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選\n...\n這次編輯幫大家整裡了台北信義區美食餐廳，編輯把口袋名單裡面好吃的吃到飽餐廳、麻辣鍋、燒肉、中西泰式料理都翻出來了，這下聚餐不用煩惱了直接文章裡選一間就好了！\n...\n## 信義區美食｜辛殿麻辣鍋 信義店\n...\n湯頭整鍋紅辣發亮，辣香味四溢，這就正宗四川麻辣火鍋的標配，創辦人即便是吃遍大江南北，卻念念不忘這一味！\n...\n## 信義區美食｜ 馬辣頂級麻辣鴛鴦火鍋\n...\n## 信義區美食｜醐同燒肉夜食五號店",
+            "source": "web",
+            "title": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選",
+            "url": "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/"
+          },
+          {
+            "date": "2024-10-11",
+            "last_updated": "2026-03-23",
+            "place_metadata": null,
+            "snippet": "- 【台北美食】老井極上燒肉信義店。信義區燒肉推薦！聚餐約會首選，山海豚頂級套餐開箱\n...\n- 【台北美食】黑武士特色老火鍋。信義區火鍋推薦！芋頭排骨鍋濃郁美味～澎湃雙人套餐飽足滿意\n...\n- 【台北美食】食令shabu。信義區高級火鍋推薦！101全程桌邊服務，專人海鮮去殼免動手\n...\n- 【台北美食】Maple Tree House楓樹烤肉。信義區燒肉推薦！CNN讚賞世界上最好吃的韓國烤肉",
+            "source": "web",
+            "title": "【信義區美食】20家信義區必吃美食推薦｜牛排/燒肉/火鍋/拉麵/米其林",
+            "url": "https://anikofoodie.com/xinyifood/"
+          },
+          {
+            "date": "2026-09-09",
+            "last_updated": "2026-11-06",
+            "place_metadata": null,
+            "snippet": "## 明水然・樂 遠百信義店\n信義區鐵板燒推薦【明水然・樂 遠百信義店（遠百A13）】台北信義區明水然！以「無菜單鐵板燒」為主軸，不誇張它可是連續兩年被票選為十大高CP值無菜單鐵板燒的冠軍耶！\n...\n## 辛殿麻辣鍋信義店\n**台北信義區麻辣鍋吃到飽**「**辛殿麻辣鍋信義店**」**信義A19百貨美食**。**「辛殿麻辣鍋信義店新開幕」擴大營業遷址插旗信義A19**，往後在信義區想吃他們家千萬不要跑錯店址。\n...\n食記心得：**台北信義區麻辣鍋吃到飽「辛殿麻辣鍋信義店」文藝復興殿堂吃火鍋聯名SOMA特調、西班牙雪酪無限享用**",
+            "source": "web",
+            "title": "「台北信義區美食懶人幫」精選20+信義區高級牛排、中式合菜",
+            "url": "https://stancylife.com/xinyieatfood/"
+          },
+          {
+            "date": "2026-04-06",
+            "last_updated": "2026-12-03",
+            "place_metadata": null,
+            "snippet": "【信義區美食】想肉了，肉肉控的天堂，大胃王的最愛！火鍋＋燒肉吃到飽千元有找！雞冠、老鼠肉、麻油水晶肉通通吃得到！獵奇美食 | 美食旅遊 | udn 女子漾\n...\n在**台北** **信義區**，想找一間不只是**吃到飽**，而是有記憶點的店，那就真的不能錯過這間——想肉了。\n...\n想肉了是肉肉控的天堂，也是大胃王的最愛！主打簡單粗暴的吃法，火鍋和**燒肉** 通通吃到飽，重點是價格竟然千元有找，CP值直接拉滿！",
+            "source": "web",
+            "title": "【信義區美食】想肉了，肉肉控的天堂，大胃王的最愛！火鍋＋燒肉 ...",
+            "url": "https://woman.udn.com/woman/story/123162/9424042"
+          },
+          {
+            "date": "2026-11-26",
+            "last_updated": "2026-11-30",
+            "place_metadata": null,
+            "snippet": "|想吃|去這幾間|\n|--|--|\n|**火鍋**|小川鍋物（4）、黑武士（6）、王鍋屋（10）、林柏食参（17）、Shavu（18）、手工殿（22）|\n|**燒肉**|梨谷（8）、道町燒肉（15）、想肉了（16）|\n|**鐵板燒、牛排**|犇極上（1）、WILDWOOD（7）、Range（9）、Kamekona（11）|\n|**吃到飽**|饗饗（2）、想肉了（16）|\n|**居酒屋、餐酒館**|Range（9）、柒息地（19）、週末炸雞俱樂部（20）、放 Fun Dining（21）|\n|**素食、蔬食友善**|MIACUCINA（5）、BaganHood（13）、初泰（23）|\n|**下午...",
+            "source": "web",
+            "title": "信義區餐廳推薦24間｜百貨、市政府站到象山，2026聚餐約會這樣挑 - 開飯編輯",
+            "url": "https://www.openrice.com/zh/taoyuan/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-a6591"
+          },
+          {
+            "date": "2026-11-26",
+            "last_updated": "2026-12-01",
+            "place_metadata": null,
+            "snippet": "|想吃|去這幾間|\n|--|--|\n|**火鍋**|小川鍋物（4）、黑武士（6）、王鍋屋（10）、林柏食参（17）、Shavu（18）、手工殿（22）|\n|**燒肉**|梨谷（8）、道町燒肉（15）、想肉了（16）|\n|**鐵板燒、牛排**|犇極上（1）、WILDWOOD（7）、Range（9）、Kamekona（11）|\n|**吃到飽**|饗饗（2）、想肉了（16）|\n|**居酒屋、餐酒館**|Range（9）、柒息地（19）、週末炸雞俱樂部（20）、放 Fun Dining（21）|\n|**素食、蔬食友善**|MIACUCINA（5）、BaganHood（13）、初泰（23）|\n|**下午...",
+            "source": "web",
+            "title": "信義區餐廳推薦24間｜百貨、市政府站到象山，2026聚餐約會這樣挑",
+            "url": "https://www.openrice.com/zh/taichung/article/%E4%BF%A1%E7%BE%A9%E5%8D%80%E9%A4%90%E5%BB%B3%E6%8E%A8%E8%96%A624%E9%96%93-%E7%99%BE%E8%B2%A8%E3%80%81%E5%B8%82%E6%94%BF%E5%BA%9C%E7%AB%99%E5%88%B0%E8%B1%A1%E5%B1%B1-2026%E8%81%9A%E9%A4%90%E7%B4%84%E6%9C%83%E9%80%99%E6%A8%A3%E6%8C%91-a6591"
+          },
+          {
+            "date": "2026-11-22",
+            "last_updated": "2026-11-26",
+            "place_metadata": null,
+            "snippet": "​位於信義區​的71​家優質燒烤 | OpenTable\n# 位於信義區​的優質燒烤\n...\n###### 1. 老乾杯 信義新天地 A9\n4.6\n不同凡響(15)\n$$$$\n• 燒烤 • 信義區\n...\n###### 2. 和牛47 微風南山店\n4.7\n...\n###### 8. 久碳吉炭火燒肉\n4.4",
+            "source": "web",
+            "title": "位於信義區, 大臺北地區​的72​家優質燒烤 - OpenTable",
+            "url": "https://www.opentable.com.tw/cuisine/best-grill-restaurants-greater-taipei-area-xinyi-district"
+          }
+        ],
+        "usage": {
+          "inputTokens": 46,
+          "outputTokens": 272,
+          "totalTokens": 318
+        },
+        "latencyMs": 4121,
+        "attempts": 1,
+        "queryId": "hotpot-bbq-01",
+        "queryIntent": "comparison"
+      }
+    ]
+  },
+  "citation_resolution": {}
+}

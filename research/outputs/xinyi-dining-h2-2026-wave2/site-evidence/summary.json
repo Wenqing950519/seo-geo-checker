@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-11-10T01:08:11.818Z",
+  "planned_urls": 103,
+  "recorded_urls": 103,
+  "unique_urls": 103,
+  "saved_responses": 91,
+  "http_2xx": 67,
+  "fetch_failures": 12,
+  "paid_ai_calls": 0,
+  "events_file_sha256": "c21fc8d918b84dc192a07b4807e9b20154c7d9885848e87ed616498411bd15ff"
+}

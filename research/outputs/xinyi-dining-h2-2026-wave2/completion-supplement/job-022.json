@@ -1,0 +1,17 @@
+{
+  "id": 22,
+  "input_url": "https://www.inparadise.com.tw/",
+  "store_id": "XY-015",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0037-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0037-response.txt",
+  "sequence": 22,
+  "started_at": "2026-11-10T01:24:50.602Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_32b2b561-abc8-4e6e-a5d8-71780af33019",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:54.164Z"
+}

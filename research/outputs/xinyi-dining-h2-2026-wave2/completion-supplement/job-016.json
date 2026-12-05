@@ -1,0 +1,17 @@
+{
+  "id": 16,
+  "input_url": "https://www.ichiran.com.tw/",
+  "store_id": "XY-012",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0027-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0027-response.txt",
+  "sequence": 16,
+  "started_at": "2026-11-10T01:24:40.067Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_21b86a67-38b0-45e5-b0e9-d5c126e78ac6",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:24:43.881Z"
+}

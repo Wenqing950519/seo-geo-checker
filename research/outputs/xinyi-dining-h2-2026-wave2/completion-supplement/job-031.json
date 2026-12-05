@@ -1,0 +1,17 @@
+{
+  "id": 31,
+  "input_url": "https://www.lawrys.com.tw/",
+  "store_id": "XY-021",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0052-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0052-response.txt",
+  "sequence": 31,
+  "started_at": "2026-11-10T01:25:06.292Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_d20222a3-98fe-4bd6-9aa0-9a172a8e5523",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:10.211Z"
+}

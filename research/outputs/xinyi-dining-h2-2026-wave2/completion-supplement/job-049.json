@@ -1,0 +1,17 @@
+{
+  "id": 49,
+  "input_url": "https://www.texasroadhouse.com.tw/",
+  "store_id": "XY-013",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0082-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave2/ai-evidence/transport/0082-response.txt",
+  "sequence": 49,
+  "started_at": "2026-11-10T01:25:36.538Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_c6ae3941-dbcc-4d0c-940a-f9ee0d54db02",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-11-10T01:25:40.605Z"
+}

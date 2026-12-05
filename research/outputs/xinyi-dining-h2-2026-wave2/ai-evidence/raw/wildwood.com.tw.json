@@ -1,0 +1,513 @@
+{
+  "url": "https://www.wildwood.com.tw/",
+  "measured_at": "2026-11-10T01:22:39.774Z",
+  "pipeline_version": "3.0.0-query1.5.0-perplexity-p2.1.0-s3.1.0-trust1.0.0",
+  "parser_version": "2.1.0",
+  "scoring_version": "3.1.0",
+  "query_set_version": "xinyi-dining-2026h2-v2.0",
+  "search_evidence": {
+    "enabled": true,
+    "provider": "perplexity",
+    "plan": {
+      "location": null,
+      "category": null,
+      "querySetVersion": "xinyi-dining-2026h2-v2.0",
+      "queries": [
+        "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "台北信義區聚餐推薦？",
+        "信義區想吃高評價的火鍋或燒肉推薦？"
+      ],
+      "queryIds": [
+        "dating-celebration-01",
+        "gathering-general-01",
+        "hotpot-bbq-01"
+      ],
+      "queryIntents": [
+        "recommendation",
+        "recommendation",
+        "comparison"
+      ]
+    },
+    "authority": {
+      "enabled": true,
+      "provider": "perplexity",
+      "model": "sonar",
+      "query": "Verify the exact entity represented by website wildwood.com.tw (title: wildwood live fire cuisine - Imparts a flavor that cannot be replicated by modern cooking methods.). Find only public sources that clearly refer to this exact website or brand. Exclude similarly named but unrelated entities. Return unknown if entity alignment cannot be verified. Cite every retained source. Start with exactly ALIASES: name1 | name2 using only names supported by the official site or corroborating sources; otherwise write ALIASES: UNKNOWN.",
+      "answer": "ALIASES: Wildwood Live Fire Cuisine | Wildwood 原木燒烤 牛排 海鮮餐廳\n\nWildwood Live Fire Cuisine is a Taipei restaurant associated with the address No. 9, Songshou Road, 4F, Xinyi District, Taipei, Taiwan.[2][6] Its cuisine is described as wood-fired grilling, and it has been identified as a Michelin Plate-recommended restaurant.[5][6]\n\nThe legal entity, ownership, and current operating status are unknown.",
+      "citations": [
+        "https://en.wikipedia.org/wiki/Wildwood_(film)",
+        "https://www.tripadvisor.com.tw/Restaurant_Review-g13808515-d15041710-Reviews-Wildwood_Live_Fire_Cuisine-Xinyi_District_Taipei.html",
+        "https://www.popdaily.com.tw/travel/840758",
+        "https://www.imdb.com/title/tt2056785/",
+        "https://www.nespresso.com/pro/tw/zh/business-partners",
+        "https://travelcom.com.tw/no314_wildwood/",
+        "https://en.wikipedia.org/wiki/Wildwood,_New_Jersey",
+        "https://www.saydigi.com/2019/11/462398.html",
+        "https://www.rottentomatoes.com/m/wildwood",
+        "https://today.line.me/tw/v3/article/PPJ0n5"
+      ],
+      "searchResults": [
+        {
+          "date": "2021-09-16",
+          "last_updated": "2026-11-09",
+          "place_metadata": null,
+          "snippet": "***Wildwood*** is a 2026 American stop-motion animated epic fantasy film^[7]^^[8]^^[9]^ directed by Travis Knight and written by Chris Butler, based on the 2011 novel by Colin Meloy and Carson Ellis.",
+          "source": "web",
+          "title": "Wildwood (film) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wildwood_(film)"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-11-04",
+          "place_metadata": null,
+          "snippet": "110 台灣 信義區台北 松寿路9号 4楼",
+          "source": "web",
+          "title": "Wildwood Live Fire Cuisine 原木燒烤牛排海鮮餐廳(信義區)",
+          "url": "https://www.tripadvisor.com.tw/Restaurant_Review-g13808515-d15041710-Reviews-Wildwood_Live_Fire_Cuisine-Xinyi_District_Taipei.html"
+        },
+        {
+          "date": "2024-08-31",
+          "last_updated": "2026-10-06",
+          "place_metadata": null,
+          "snippet": "地址：台北市信義區松壽路9號4樓",
+          "source": "web",
+          "title": "【2024最新台北跨年酒吧推薦】15間高空景觀酒廊賞101煙火",
+          "url": "https://www.popdaily.com.tw/travel/840758"
+        },
+        {
+          "date": "2024-08-16",
+          "last_updated": "2026-05-19",
+          "place_metadata": null,
+          "snippet": "Wildwood - IMDb\n# Wildwood\n...\nThe adventures of Prue McKeel as she sets off to the forests outside Portland to find her kidnapped brother.The adventures of Prue McKeel as she sets off to the forests outside Portland to find her kidnapped brother.The adventures of Prue McKeel as she sets off to the ...",
+          "source": "web",
+          "title": "Wildwood - IMDb",
+          "url": "https://www.imdb.com/title/tt2056785/"
+        },
+        {
+          "date": null,
+          "last_updated": "2026-10-03",
+          "place_metadata": null,
+          "snippet": "榮獲米其林餐盤推薦的原木燒烤料理，鹹食和甜點都適合搭配一杯咖啡",
+          "source": "web",
+          "title": "商業合作夥伴| 精緻餐飲| Nespresso™ 台灣商用咖啡方案",
+          "url": "https://www.nespresso.com/pro/tw/zh/business-partners"
+        },
+        {
+          "date": "2018-09-03",
+          "last_updated": "2026-10-15",
+          "place_metadata": null,
+          "snippet": "電話｜02-2722-8886\n網址｜Wildwood Live Fire Cuisine",
+          "source": "web",
+          "title": "米其林一星主廚最新力作 柴燒加醬汁誘惑味蕾 行遍天下旅遊網",
+          "url": "https://travelcom.com.tw/no314_wildwood/"
+        },
+        {
+          "date": "2002-10-22",
+          "last_updated": "2026-10-31",
+          "place_metadata": null,
+          "snippet": "Wildwood is home to the New Jersey Firefighter's Convention, held annually every September since the 1970s.",
+          "source": "web",
+          "title": "Wildwood, New Jersey - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wildwood,_New_Jersey"
+        },
+        {
+          "date": "2019-11-14",
+          "last_updated": "2026-11-08",
+          "place_metadata": null,
+          "snippet": "地址：台北市松壽路9號 新光三越信義新天地A9館4F",
+          "source": "web",
+          "title": "台北餐廳｜Wildwood原木燒烤餐廳牛排海鮮推薦(新光三越A9美食 ...",
+          "url": "https://www.saydigi.com/2019/11/462398.html"
+        },
+        {
+          "date": "2026-09-16",
+          "last_updated": "2026-11-09",
+          "place_metadata": null,
+          "snippet": "Rent Wildwood on Fandango, or buy it on Fandango.",
+          "source": "web",
+          "title": "Wildwood",
+          "url": "https://www.rottentomatoes.com/m/wildwood"
+        },
+        {
+          "date": "2019-12-12",
+          "last_updated": "2026-10-31",
+          "place_metadata": null,
+          "snippet": "地址：台北市松壽路9號（新光三越信義新天地A9館4F）",
+          "source": "web",
+          "title": "Wildwood 原木燒烤 牛排 海鮮餐廳 聖誕歡聚首選 相約信義商圈吃米其林餐盤佐台北101絕美夜景 市政府站 | 愛食記 ifoodie | LINE TODAY",
+          "url": "https://today.line.me/tw/v3/article/PPJ0n5"
+        }
+      ],
+      "usage": {
+        "inputTokens": 132,
+        "outputTokens": 111,
+        "totalTokens": 243
+      },
+      "latencyMs": 3343,
+      "attempts": 1
+    },
+    "discovery": [
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區有推薦適合約會或慶祝生日的高級餐廳嗎？",
+        "answer": "信義區可優先考慮以下高級餐廳：\n\n- **莫爾頓牛排館 Morton’s The Steakhouse**：位於微風信義高樓層，主打美式牛排，適合生日與紀念日；座位景觀與當日慶祝服務需先向餐廳確認。[1]\n- **史密斯華倫斯基牛排館 Smith & Wollensky Taipei**：高級牛排餐廳，適合正式約會與慶生；部分整理資料提及節慶蛋糕，但目前套餐、贈禮與服務內容未知，建議訂位時確認。[2]\n- **枡和和牛清酒專門店**：以和牛與清酒為主，適合偏好日式料理、想營造約會氣氛的情境；價格與生日服務未有可靠資料可確認。[3]\n- **君曜雞湯**：有包廂，適合多人生日聚餐或需要較高隱私的場合；是否屬高級餐廳及實際低消，現有資料不足。[4]\n-",
+        "citations": [
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://ai-finedining.com/best/xinyi-date-night/",
+          "https://www.gotrip.hk/%E5%8F%B0%E5%8C%97%E9%A4%90%E5%BB%B3/%E5%8F%B0%E5%8C%97%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%B4%84%E6%9C%83%E9%A4%90%E5%BB%B3-%E4%BF%A1%E7%BE%A9%E5%8D%80-%E5%8F%B0%E5%8C%97-aplt-859083/",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://maggieblog.tw/post-34954480/",
+          "https://www.opentable.com.tw/features/best-restaurants-for-birthdays-greater-taipei-area-xinyi-district",
+          "https://salihaha.com/dating-restaurant/",
+          "https://jzhappylifeday.com/restaurant-2/",
+          "https://wei102299.pixnet.net/blog/posts/9475300319",
+          "https://www.elle.com/tw/life/foodie/g39383389/taipei-restaurant/"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-06-26",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "#### 視覺與味覺兼俱的經典紐約風味海陸饗宴、信義慶生餐廳",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包 - Ke...",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": null,
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "信義區目前收錄 24 家適合約會的精緻餐廳。想要包場私密感,首推頂樓天台私廚「暖暖私宅」與無菜單的「天邊的家」(Google 評分皆 4.9 以上);想以和牛配清酒加溫氣氛,「枡和 和牛清酒專門店」是區內評價最高的選擇之一(Google 5.0)。完整列表見下表。",
+            "source": "web",
+            "title": "信義區約會餐廳推薦:24 家精選合集(2026 持續更新) - AI Fine Dining",
+            "url": "https://ai-finedining.com/best/xinyi-date-night/"
+          },
+          {
+            "date": "2024-04-15",
+            "last_updated": "2026-01-16",
+            "place_metadata": null,
+            "snippet": "## 台北信義區約會餐廳2023｜15間台北信義區約會餐廳推介名單",
+            "source": "web",
+            "title": "15間台北信義區必食約會餐廳推介！ - GOtrip.hk",
+            "url": "https://www.gotrip.hk/%E5%8F%B0%E5%8C%97%E9%A4%90%E5%BB%B3/%E5%8F%B0%E5%8C%97%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%B4%84%E6%9C%83%E9%A4%90%E5%BB%B3-%E4%BF%A1%E7%BE%A9%E5%8D%80-%E5%8F%B0%E5%8C%97-aplt-859083/"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "台北信義區美食**《君曜雞湯》** 在網路擁有「雞湯界LV」稱號的好喝雞湯火鍋，餐廳提供可歡唱的大包廂空間，適合重要節日、生日慶祝、活動派對和長官升遷等推薦",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2024-11-13",
+            "last_updated": "2026-07-18",
+            "place_metadata": null,
+            "snippet": "台北高級牛排餐廳推薦生日約會餐廳推薦，位於信義區微風信義45樓的莫爾頓牛排，Google4000則評論4.2星，莫爾頓牛排是來自美國芝加哥的",
+            "source": "web",
+            "title": "台北約會餐廳推薦｜精選20間生日、特殊節日、求婚，質感浪漫餐廳推薦 – 瑪姬幸福過日子",
+            "url": "https://maggieblog.tw/post-34954480/"
+          },
+          {
+            "date": "2026-09-22",
+            "last_updated": "2026-11-07",
+            "place_metadata": null,
+            "snippet": "餐點都還不錯，牛排真的好吃，內部裝潢稍舊，但也很乾淨，用餐氛圍輕鬆但也不會到吵鬧，聚會、約會都很適合，且用餐可折抵停車費4小時，推薦",
+            "source": "web",
+            "title": "位於信義區​且適合慶祝生日的優質餐廳 - OpenTable",
+            "url": "https://www.opentable.com.tw/features/best-restaurants-for-birthdays-greater-taipei-area-xinyi-district"
+          },
+          {
+            "date": "2026-02-06",
+            "last_updated": "2026-09-22",
+            "place_metadata": null,
+            "snippet": "•地址：台北市信義區忠孝東路五段68號(微風信義46樓)",
+            "source": "web",
+            "title": "2026情人節特輯*台北46間浪漫約會餐廳整理*燈光好氣氛佳,平價也有 ...",
+            "url": "https://salihaha.com/dating-restaurant/"
+          },
+          {
+            "date": "2026-03-04",
+            "last_updated": "2026-09-29",
+            "place_metadata": null,
+            "snippet": "七夕情人節、生日、紀念日想安排約會行程時，最重要的就是找到一間氣氛好、餐點穩定又適合慶祝的餐廳。雙北約會餐廳選擇非常多，整理多間適合情侶約會的台北慶祝餐廳，台北東區、信義區、大安區都有不少熱門口袋名單，類型包含燒肉店、高級牛排館、餐酒館、鐵板燒料理等。",
+            "source": "web",
+            "title": "生日餐廳推薦！雙北精緻浪漫儀式感高級餐廳懶人包",
+            "url": "https://jzhappylifeday.com/restaurant-2/"
+          },
+          {
+            "date": "2020-05-12",
+            "last_updated": "2026-10-18",
+            "place_metadata": null,
+            "snippet": "**** **Smith & Wollensky Taipei 史密斯華倫斯基牛排館** **（有贈節慶蛋糕）**",
+            "source": "web",
+            "title": "精選25家生日/週年/情人節高檔浪漫首選約會餐廳｜客單1500 ...",
+            "url": "https://wei102299.pixnet.net/blog/posts/9475300319"
+          },
+          {
+            "date": "2022-03-16",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "地址：台北市信義區忠孝東路五段68號47樓（微風信義47樓）",
+            "source": "web",
+            "title": "台北約會氣氛餐廳推薦！適合求婚、慶生的「高級牛排",
+            "url": "https://www.elle.com/tw/life/foodie/g39383389/taipei-restaurant/"
+          }
+        ],
+        "usage": {
+          "inputTokens": 51,
+          "outputTokens": 262,
+          "totalTokens": 313
+        },
+        "latencyMs": 4416,
+        "attempts": 1,
+        "queryId": "dating-celebration-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "台北信義區聚餐推薦？",
+        "answer": "台北信義區可依人數與預算考慮：\n\n- **多人、想一次吃多種料理**：饗食天堂、旭集、饗饗；信義區自助餐選擇多，適合公司餐敘或同學會。[1][3]\n- **想吃燒肉**：燒肉的名門赤虎信義安和店、燒肉中山 ZONZEN 台北信義店。[2][4]\n- **公司聚餐、需要包廂**：Anju；資料顯示其最大包廂可容納約36人，鄰近捷運台北101／世貿站。[6]\n- **6–8人共享菜餚**：潮萃火焰瀨尿燒鵝；資料建議提前訂位及預訂餐點。[7]\n- **想吃特色料理**：刁民酸菜魚信義松仁店，位於松仁路101號B1。[10]\n\n實際價格、營業時間、包廂與訂位狀況，**目前資料不足，請向餐廳確認",
+        "citations": [
+          "https://kenalice.tw/blog/post/xinyi",
+          "https://www.opentable.com.tw/features/best-restaurants-for-groups-greater-taipei-area-xinyi-district",
+          "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://supertaste.tvbs.com.tw/pack/346434",
+          "https://taiwan17go.com/xinyiboxrestaurant/",
+          "https://kaikk.tw/xinyi-taipei/",
+          "https://niniyeh.com/xinyi-food-guide/",
+          "https://eggie.tw/blog/posts/8226109444",
+          "https://hk.trip.com/moments/theme/destination-xinyi-district-2015838-restaurant-993134/"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-06-26",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "吃到飽是台灣人很愛的飲食型態之一，信義區堪稱Buffet激戰區，知名餐廳及五星級飯店自助餐都沒缺席，十分適合公司餐敘或同學會等多人聚餐。",
+            "source": "web",
+            "title": "【台北信義美食】45間精選信義餐廳推薦，聚餐、約會、慶生懶人包 - Ke...",
+            "url": "https://kenalice.tw/blog/post/xinyi"
+          },
+          {
+            "date": "2026-09-13",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "###### 2. 燒肉的名門 赤虎 信義安和店",
+            "source": "web",
+            "title": "位於信義區, 大臺北地區​且適合團體聚餐的優質餐廳 - OpenTable",
+            "url": "https://www.opentable.com.tw/features/best-restaurants-for-groups-greater-taipei-area-xinyi-district"
+          },
+          {
+            "date": "2026-03-24",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "## 信義區美食｜饗食天堂 台北信義店",
+            "source": "web",
+            "title": "【2026信義區美食推薦】9家必吃餐廳，早午餐、聚餐首選",
+            "url": "https://www.klook.com/zh-TW/blog/xinyi-restaurant-fnb-taipei-taiwan/"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "Flare Taipei、小醉好Cafe by Another Round、燒肉中山ZONZEN 台北信義店",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2026-08-01",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "|吃到飽餐廳|饗A Joy、旭集、饗饗、新馬辣經典麻辣鍋Plus+、NAGOMI雅、Urban Paradise|饗食天堂、探索廚房、阿豬媽韓式烤肉吃到飽、Fundamental、凱菲屋、兩餐、涮乃葉|",
+            "source": "web",
+            "title": "2026信義區美食：解鎖吃到飽天花板、台菜餐酒館，踩點23家必吃餐廳！...",
+            "url": "https://supertaste.tvbs.com.tw/pack/346434"
+          },
+          {
+            "date": "2026-01-01",
+            "last_updated": "2026-11-03",
+            "place_metadata": null,
+            "snippet": "如果你也在找聚餐餐廳，那這間『Anju』絕對是推薦首選。Anju餐廳的位置就從捷運台北101站3號出口出來20秒就可以抵達。這個包廂是最大的包廂，總共可以容納36人。",
+            "source": "web",
+            "title": "台北信義區包廂餐廳有哪些？9間台北市信義區公司聚餐包廂懶人包 - 熱...",
+            "url": "https://taiwan17go.com/xinyiboxrestaurant/"
+          },
+          {
+            "date": "2025-06-07",
+            "last_updated": "2026-11-07",
+            "place_metadata": null,
+            "snippet": "【潮萃火焰瀨尿燒鵝】份量大，適合6~8人聚餐，需要提前訂位、訂鵝。",
+            "source": "web",
+            "title": "10間信義區美食這樣吃！平價套餐、高檔聚餐、約會餐廳都有，吃美食不...",
+            "url": "https://kaikk.tw/xinyi-taipei/"
+          },
+          {
+            "date": "2026-11-08",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "因為交通便利，信義區幾乎是我約會、朋友聚餐的首選。",
+            "source": "web",
+            "title": "信義區美食推薦｜30+餐廳小吃清單一次看",
+            "url": "https://niniyeh.com/xinyi-food-guide/"
+          },
+          {
+            "date": "2026-09-20",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "【**Chatterbox Cafe**】(**台北大巨蛋店**)\n...\n## 【 初泰 】(信義象山門市)",
+            "source": "web",
+            "title": "【2025 台北信義區美食懶人包】約會聚餐慶生餐廳推薦#市 ...",
+            "url": "https://eggie.tw/blog/posts/8226109444"
+          },
+          {
+            "date": null,
+            "last_updated": "2026-10-20",
+            "place_metadata": null,
+            "snippet": "看更多台北美食、聚餐餐廳➡️ #ayu吃台北 📍刁民-酸菜魚信義松仁店 交通：象山站1號出口走過來比較近 地址：台北市信義區松仁路101號B1樓 #台北美食 #刁民酸菜魚 #台北 #台北美食推薦 #酸菜魚 #刁民 #台北美食地圖 #信義區 #信義區美食",
+            "source": "web",
+            "title": "2025信義區餐廳推薦（於10月更新）",
+            "url": "https://hk.trip.com/moments/theme/destination-xinyi-district-2015838-restaurant-993134/"
+          }
+        ],
+        "usage": {
+          "inputTokens": 37,
+          "outputTokens": 267,
+          "totalTokens": 304
+        },
+        "latencyMs": 4325,
+        "attempts": 1,
+        "queryId": "gathering-general-01",
+        "queryIntent": "recommendation"
+      },
+      {
+        "enabled": true,
+        "provider": "perplexity",
+        "model": "sonar",
+        "query": "信義區想吃高評價的火鍋或燒肉推薦？",
+        "answer": "信義區可優先考慮：\n\n- **橘色涮涮屋 A9 館**：高級涮涮鍋，均消約 **3,000 元**；適合重視食材與聚餐氛圍者。[9]\n- **岩漿火鍋（微風信義）**：主打漢方麻辣鍋，適合喜歡麻辣口味者。[7]\n- **石研室 石頭火鍋（信義誠品店）**：石頭火鍋選擇，適合想吃較有特色鍋底者。[1]\n- **想肉了**：火鍋與燒肉吃到飽，均消約 **1,000 元**；適合大食量或想一次吃兩種料理者。[2][6]\n- **壽喜燒吃到飽店**：信義區有 **759 元起**、含和牛與海鮮炸物的選擇；店名與實際評價未由搜尋資料明確確認。[8]\n\n搜尋資料未提供各店一致且可核實的",
+        "citations": [
+          "https://sfexplorer.tw/content/551",
+          "https://woman.udn.com/woman/story/123162/9424042",
+          "https://www.rayuncle.com/xinyi-hotpot/",
+          "https://dpmm2021.pixnet.net/blog/posts/16117922543",
+          "https://www.mecocute.com/xinyi-district-food/",
+          "https://ifoodie.tw/restaurant/66f16c3d7be9c33b849254c0-%E6%83%B3%E8%82%89%E4%BA%86-%E8%87%AA%E5%8A%A9%E7%81%AB%E9%8D%8B%E5%90%83%E5%88%B0%E9%A3%BD",
+          "https://niniyeh.com/xinyi-hotpot/",
+          "https://supertaste.tvbs.com.tw/category/food/taipei-city/hot-pot?district=xinyi-district",
+          "https://ifoodie.tw/explore/%E5%8F%B0%E5%8C%97%E5%B8%82/list/%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%81%AB%E9%8D%8B",
+          "https://www.dcard.tw/f/food/p/260782035"
+        ],
+        "searchResults": [
+          {
+            "date": "2025-11-06",
+            "last_updated": "2026-11-08",
+            "place_metadata": null,
+            "snippet": "### 【石研室 石頭火鍋 (信義誠品店)】",
+            "source": "web",
+            "title": "信義區火鍋推薦：精選10大熱門店，麻辣鍋、日式涮涮鍋等五大派系真實...",
+            "url": "https://sfexplorer.tw/content/551"
+          },
+          {
+            "date": "2026-04-06",
+            "last_updated": "2026-11-05",
+            "place_metadata": null,
+            "snippet": "想肉了是肉肉控的天堂，也是大胃王的最愛！主打簡單粗暴的吃法，火鍋和**燒肉** 通通吃到飽，重點是價格竟然千元有找，CP值直接拉滿！",
+            "source": "web",
+            "title": "【信義區美食】想肉了，肉肉控的天堂，大胃王的最愛！火鍋＋燒肉 ...",
+            "url": "https://woman.udn.com/woman/story/123162/9424042"
+          },
+          {
+            "date": "2025-04-10",
+            "last_updated": "2026-10-31",
+            "place_metadata": null,
+            "snippet": "- 信義區火鍋#1-黑武士火鍋推薦｜新光三越A9 - 黑武士火鍋香料處理",
+            "source": "web",
+            "title": "2025【信義區火鍋推薦】Top11台北高級火鍋百貨美食,A5和牛 ...",
+            "url": "https://www.rayuncle.com/xinyi-hotpot/"
+          },
+          {
+            "date": "2026-10-06",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "Google 評價：4.2\n...\nGoogle 評價：4.6",
+            "source": "web",
+            "title": "2026最新【信義區火鍋推薦】TOP7必吃信義區火鍋店訂位！吃到飽單 ...",
+            "url": "https://dpmm2021.pixnet.net/blog/posts/16117922543"
+          },
+          {
+            "date": "2026-04-10",
+            "last_updated": "2026-10-04",
+            "place_metadata": null,
+            "snippet": "台北信義區火鍋推薦「**燒石鼎石頭小火鍋信義店**」，菜單提供超過50種鍋物口味，價格最便宜170元起，自助吧冰沙、冷飲、咖啡、冰淇淋、豬油拌飯和白飯免費自取，用餐不另收服務費。",
+            "source": "web",
+            "title": "【信義區美食】16間信義區美食推薦，台北聚餐餐廳名單",
+            "url": "https://www.mecocute.com/xinyi-district-food/"
+          },
+          {
+            "date": "2021-06-29",
+            "last_updated": "2026-10-28",
+            "place_metadata": null,
+            "snippet": "均消 $1000・台北信義區火鍋",
+            "source": "web",
+            "title": "想肉了 自助火鍋吃到飽 - 台北信義區的吃到飽餐廳 | 愛食記",
+            "url": "https://ifoodie.tw/restaurant/66f16c3d7be9c33b849254c0-%E6%83%B3%E8%82%89%E4%BA%86-%E8%87%AA%E5%8A%A9%E7%81%AB%E9%8D%8B%E5%90%83%E5%88%B0%E9%A3%BD"
+          },
+          {
+            "date": "2026-04-25",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "信義區漢方麻辣鍋推薦位在微風信義的《岩漿火鍋》",
+            "source": "web",
+            "title": "信義區火鍋推薦｜9間必訪清單一次看",
+            "url": "https://niniyeh.com/xinyi-hotpot/"
+          },
+          {
+            "date": "2026-11-09",
+            "last_updated": "2026-11-09",
+            "place_metadata": null,
+            "snippet": "- ### 信義區這家太狂！「壽喜燒吃到飽」759元起爽嗑和牛，海鮮炸物、甜點暢吃",
+            "source": "web",
+            "title": "台北市信義區火鍋推薦",
+            "url": "https://supertaste.tvbs.com.tw/category/food/taipei-city/hot-pot?district=xinyi-district"
+          },
+          {
+            "date": "2021-06-29",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "## 橘色涮涮屋A9館\n...\n均消 $3000",
+            "source": "web",
+            "title": "台北信義區火鍋 Top 15 推薦！ 紅九九個人鴛鴦鍋、無老鍋 信義店... |...",
+            "url": "https://ifoodie.tw/explore/%E5%8F%B0%E5%8C%97%E5%B8%82/list/%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%81%AB%E9%8D%8B"
+          },
+          {
+            "date": "2025-10-13",
+            "last_updated": "2026-10-15",
+            "place_metadata": null,
+            "snippet": "前幾天在信義區吃到一家叫 想肉了 的店，\n我原本只是想說隨便吃一下，",
+            "source": "web",
+            "title": "信義區500 吃到火鍋＋燒肉吃到飽- 美食",
+            "url": "https://www.dcard.tw/f/food/p/260782035"
+          }
+        ],
+        "usage": {
+          "inputTokens": 46,
+          "outputTokens": 264,
+          "totalTokens": 310
+        },
+        "latencyMs": 4283,
+        "attempts": 1,
+        "queryId": "hotpot-bbq-01",
+        "queryIntent": "comparison"
+      }
+    ]
+  },
+  "citation_resolution": {}
+}

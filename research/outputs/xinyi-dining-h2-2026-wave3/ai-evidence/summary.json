@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-04T08:07:48.948Z",
+  "total_sites": 33,
+  "measured_sites": 24,
+  "excluded_by_master_sites": 0,
+  "failed_or_unknown_sites": 9,
+  "refusal_or_empty_queries": 0,
+  "platform_root_input_sites": 0,
+  "deepseek_profile_successes": 24,
+  "ai_trust_index": {
+    "mean": 5.4,
+    "median": 0,
+    "min": 0,
+    "max": 21.5
+  },
+  "site_readiness_score": {
+    "mean": 67.6,
+    "median": 70,
+    "min": 35,
+    "max": 95
+  },
+  "perplexity_score": {
+    "mean": 19.4,
+    "median": 23,
+    "min": 0,
+    "max": 43
+  },
+  "mean_answer_adoption_rate": 8.3,
+  "mean_source_evidence_rate": 0,
+  "entity_grounded_rate": 100,
+  "by_industry": {
+    "餐飲服務業（粵菜餐廳）": 1,
+    "餐飲業／牛排餐廳": 1,
+    "餐飲與夜生活（屋頂餐廳、空中酒吧、酒廊）": 1,
+    "餐飲業／自助百匯餐廳": 1,
+    "餐飲業（餐廳與鮮釀啤酒）": 1,
+    "餐飲業／美式餐廳": 1,
+    "食品與飲料零售／拉麵食品電商": 1,
+    "餐飲業／印度料理餐廳": 1,
+    "餐飲業（自助百匯餐廳）": 1,
+    "餐飲服務業": 1,
+    "餐飲業／燒肉餐廳": 1,
+    "餐飲業／鐵板燒餐廳": 1,
+    "餐飲業（牛排／西式餐廳）": 1,
+    "餐飲業": 1,
+    "餐飲業（牛排館／高級餐飲）": 1,
+    "餐飲業（中式料理連鎖餐廳）": 1,
+    "餐飲業（印度料理餐廳）": 1,
+    "餐飲服務業／牛排餐廳": 1,
+    "餐飲服務業／美式連鎖餐廳": 1,
+    "餐飲服務業（美式餐廳）": 1,
+    "luxury tea retail and tea salon": 1,
+    "多角化集團（建築、旅宿、餐飲、藝術）": 1,
+    "餐飲業（餐廳）": 1,
+    "餐飲與生活風格複合空間": 1
+  },
+  "dataset_sha256": "48aa30bce6f3f0c57b2570784f0cb21c8830938a28e5cbc551bd4c54b334125a"
+}

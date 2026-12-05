@@ -1,0 +1,515 @@
+[
+  {
+    "original_url": "https://www.bellavita.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.bellavita.com.tw/cht/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-023",
+        "name": "L'Atelier de Joël Robuchon 侯布雄法式餐廳",
+        "branch": "BELLAVITA店",
+        "approved_urls": [
+          "https://www.bellavita.com.tw/cht/store.php?d=94"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.breeze.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.breeze.com.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-035",
+        "name": "心潮飯店 Sinchao Rice Shoppe",
+        "branch": "微風信義店",
+        "approved_urls": [
+          "https://www.breeze.com.tw/floor/store/267"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.chunshuitang.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.chunshuitang.com.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-029",
+        "name": "春水堂人文茶館",
+        "branch": "松菸店",
+        "approved_urls": [
+          "https://www.chunshuitang.com.tw/location-detail/41"
+        ]
+      },
+      {
+        "store_id": "XY-043",
+        "name": "春水堂人文茶館",
+        "branch": "信義新光三越A9店",
+        "approved_urls": [
+          "https://www.chunshuitang.com.tw/location-detail/40"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.dannycompany.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-016",
+        "name": "Top Cap Steakhouse",
+        "branch": "信義新光A4店",
+        "approved_urls": [
+          "https://www.dannycompany.com.tw/home/top-cap-steakhouse/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.dintaifung.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.dintaifung.com.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-001",
+        "name": "鼎泰豐",
+        "branch": "101店",
+        "approved_urls": [
+          "https://www.dintaifung.com.tw/store-detail.php?id=252"
+        ]
+      },
+      {
+        "store_id": "XY-018",
+        "name": "鼎泰豐",
+        "branch": "信義新光A4店",
+        "approved_urls": [
+          "https://www.dintaifung.com.tw/store-detail.php?id=253"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.dt101.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": "ERR_SSL_TLSV1_UNRECOGNIZED_NAME",
+    "candidates": [
+      {
+        "store_id": "XY-007",
+        "name": "隨意鳥101高空觀景餐廳",
+        "branch": "101店",
+        "approved_urls": [
+          "https://www.dt101.com.tw/"
+        ]
+      },
+      {
+        "store_id": "XY-038",
+        "name": "DA ANTONIO By 大安東尼",
+        "branch": "台北101店",
+        "approved_urls": [
+          "https://www.dt101.com.tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.elite-concepts.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.elite-concepts.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-053",
+        "name": "夜上海",
+        "branch": "信義新光A4店",
+        "approved_urls": [
+          "https://www.elite-concepts.com/restaurants/ye-shanghai/taipei/zh/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.haidilao.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.haidilao.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-017",
+        "name": "海底撈火鍋",
+        "branch": "微風南山店",
+        "approved_urls": [
+          "https://www.haidilao.com/tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.hostshabu.com/",
+    "original_stage": "crawl_quality",
+    "original_http": 404,
+    "original_final_url": "https://www.hostshabu.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-005",
+        "name": "合.Shabu",
+        "branch": "BELLAVITA店",
+        "approved_urls": [
+          "https://www.hostshabu.com/hostshabulocation.html"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.humblehousehotels.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.humblehousehotels.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-008",
+        "name": "LA FARFALLA 義式餐廳",
+        "branch": "台北艾麗酒店",
+        "approved_urls": [
+          "https://www.humblehousehotels.com/zh-tw/websev?cat=restaurant&id=1"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.hyatt.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 429,
+    "original_final_url": "https://www.hyatt.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-011",
+        "name": "凱菲屋",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/cafe"
+        ]
+      },
+      {
+        "store_id": "XY-014",
+        "name": "彩日本料理",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/irodori"
+        ]
+      },
+      {
+        "store_id": "XY-046",
+        "name": "寶艾西餐廳 Bel Air Bar & Grill",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/bel-air-bar-and-grill"
+        ]
+      },
+      {
+        "store_id": "XY-047",
+        "name": "茶苑",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/cha-yuan"
+        ]
+      },
+      {
+        "store_id": "XY-048",
+        "name": "漂亮廣式海鮮餐廳",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/pearl-liang"
+        ]
+      },
+      {
+        "store_id": "XY-056",
+        "name": "Ziga Zaga 義大利餐廳",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/ziga-zaga"
+        ]
+      },
+      {
+        "store_id": "XY-068",
+        "name": "雲錦中餐廳",
+        "branch": "台北君悅酒店",
+        "approved_urls": [
+          "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/dining/yun-jin"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.irelandspotato.com.tw/",
+    "original_stage": "url_dns",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-065",
+        "name": "愛爾蘭瘋薯",
+        "branch": "信義威秀影城店",
+        "approved_urls": [
+          "http://www.irelandspotato.com.tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.jkstudio.tw/",
+    "original_stage": "translate_fetch",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": "DEPTH_ZERO_SELF_SIGNED_CERT",
+    "candidates": [
+      {
+        "store_id": "XY-067",
+        "name": "JK STUDIO 義法餐廳",
+        "branch": "台北信義店",
+        "approved_urls": [
+          "https://jkstudio.tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.lemeridien-taipei.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.lemeridien-taipei.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-020",
+        "name": "探索廚房",
+        "branch": "台北寒舍艾美酒店",
+        "approved_urls": [
+          "https://www.lemeridien-taipei.com/websev?cat=restaurant&id=5"
+        ]
+      },
+      {
+        "store_id": "XY-063",
+        "name": "寒舍食譜",
+        "branch": "台北寒舍艾美酒店",
+        "approved_urls": [
+          "https://www.lemeridien-taipei.com/websev?cat=restaurant&id=2"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.marriott.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 403,
+    "original_final_url": "https://www.marriott.com/default.mi",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-004",
+        "name": "紫艷中餐廳",
+        "branch": "台北W飯店",
+        "approved_urls": [
+          "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/yen-chinese-restaurant/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.meatlove.tw/",
+    "original_stage": "crawl_quality",
+    "original_http": 200,
+    "original_final_url": "https://meatlove.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-027",
+        "name": "Meat Love 橡木炭火韓國烤肉",
+        "branch": "信義店",
+        "approved_urls": [
+          "https://meatlove.tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.orangeshabu.com/",
+    "original_stage": "crawl_quality",
+    "original_http": 200,
+    "original_final_url": "https://orangeshabu.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-060",
+        "name": "橘色涮涮屋",
+        "branch": "信義新光A9店",
+        "approved_urls": [
+          "https://orangeshabu.com/zh-TW/store/store_A9"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.paradisegp.com/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.paradisegp.com/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-039",
+        "name": "樂天皇朝",
+        "branch": "微風信義店",
+        "approved_urls": [
+          "https://www.paradisegp.com/tc/tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.shilingshabu.com/",
+    "original_stage": "translate_fetch",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+    "candidates": [
+      {
+        "store_id": "XY-002",
+        "name": "食令 Shabu",
+        "branch": "101旗艦店",
+        "approved_urls": [
+          "http://www.shilingshabu.com/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.shinyeh.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 500,
+    "original_final_url": "https://www.shinyeh.com.tw/content/zh/info/Index.aspx",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-026",
+        "name": "欣葉台菜",
+        "branch": "信義A9店",
+        "approved_urls": [
+          "https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=1&Id=1"
+        ]
+      },
+      {
+        "store_id": "XY-041",
+        "name": "欣葉日本料理",
+        "branch": "信義新光A11店",
+        "approved_urls": [
+          "https://www.shinyeh.com.tw/content/zh/brand/Store.aspx?BrandId=4&Id=13"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.skm.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.skm.com.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-006",
+        "name": "樂軒松阪亭",
+        "branch": "信義新光A4店",
+        "approved_urls": [
+          "https://www.skm.com.tw/brand/11129"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.snmfood.com.tw/",
+    "original_stage": "url_dns",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-051",
+        "name": "小南門傳統豆花美食",
+        "branch": "微風松高店",
+        "approved_urls": [
+          "http://www.snmfood.com.tw/"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.thaitown.com.tw/",
+    "original_stage": "entity_mapping_preflight",
+    "original_http": 200,
+    "original_final_url": "https://www.thaitown.com.tw/",
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-044",
+        "name": "瓦城泰國料理",
+        "branch": "台北統一時代店（原阪急店）",
+        "approved_urls": [
+          "https://www.thaitown.com.tw/store/1"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.timhowan.com.tw/",
+    "original_stage": "translate_fetch",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": "UND_ERR_CONNECT_TIMEOUT",
+    "candidates": [
+      {
+        "store_id": "XY-055",
+        "name": "添好運",
+        "branch": "信義新光A4店",
+        "approved_urls": [
+          "https://www.timhowan.com.tw/store/xinyi"
+        ]
+      }
+    ]
+  },
+  {
+    "original_url": "https://www.tsujihan.com.tw/",
+    "original_stage": "url_dns",
+    "original_http": null,
+    "original_final_url": null,
+    "original_error_code": null,
+    "candidates": [
+      {
+        "store_id": "XY-058",
+        "name": "日本橋海鮮丼 辻半",
+        "branch": "微風信義店",
+        "approved_urls": [
+          "https://tsujihan.com.tw/"
+        ]
+      }
+    ]
+  }
+]

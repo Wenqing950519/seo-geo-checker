@@ -1,0 +1,17 @@
+{
+  "id": 7,
+  "input_url": "https://www.celavi.com/",
+  "store_id": "XY-022",
+  "query_id": "dating-celebration-01",
+  "original_request": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0012-request.json",
+  "original_response": "research/outputs/xinyi-dining-h2-2026-wave3/ai-evidence/transport/0012-response.txt",
+  "sequence": 7,
+  "started_at": "2026-12-04T08:08:00.181Z",
+  "status": "complete_answer",
+  "human_review_status": "pending",
+  "http_status": 200,
+  "response_id": "resp_15dae8e2-ace0-4e2f-9e98-e355911600c2",
+  "finish_reason": "stop",
+  "returned_model": "sonar",
+  "completed_at": "2026-12-04T08:08:02.897Z"
+}

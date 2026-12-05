@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-11-10T01:23:38.584Z",
+  "total_sites": 33,
+  "measured_sites": 22,
+  "excluded_by_master_sites": 0,
+  "failed_or_unknown_sites": 11,
+  "refusal_or_empty_queries": 0,
+  "platform_root_input_sites": 0,
+  "deepseek_profile_successes": 22,
+  "ai_trust_index": {
+    "mean": 4.9,
+    "median": 0,
+    "min": 0,
+    "max": 21.5
+  },
+  "site_readiness_score": {
+    "mean": 67.6,
+    "median": 70,
+    "min": 35,
+    "max": 97
+  },
+  "perplexity_score": {
+    "mean": 22.9,
+    "median": 28,
+    "min": 0,
+    "max": 43
+  },
+  "mean_answer_adoption_rate": 7.5,
+  "mean_source_evidence_rate": 0,
+  "entity_grounded_rate": 100,
+  "by_industry": {
+    "餐飲業／牛排餐酒館": 1,
+    "餐飲與夜生活（屋頂餐廳、酒吧、酒廊）": 1,
+    "餐飲業（自助美饌吃到飽餐廳）": 1,
+    "餐飲業（餐廳與鮮釀啤酒）": 1,
+    "餐飲業／美式餐廳": 1,
+    "食品與飲料零售／拉麵食品電商": 1,
+    "restaurant": 2,
+    "餐飲業／自助百匯餐廳": 1,
+    "餐飲服務業": 1,
+    "餐飲業／燒肉餐廳": 1,
+    "餐飲服務業（牛排／西式餐廳）": 1,
+    "餐飲業（連鎖餐飲集團）": 1,
+    "餐飲業／中式料理連鎖餐廳": 1,
+    "餐飲業／餐廳": 1,
+    "餐飲服務業／牛排餐廳": 1,
+    "餐飲服務業／美式連鎖餐廳": 2,
+    "luxury tea retail and tea salon/boutique": 1,
+    "餐飲業": 1,
+    "餐飲業（餐廳）": 1,
+    "餐飲與生活風格複合空間": 1
+  },
+  "dataset_sha256": "61096c086552c7e41c3bfcf131a6ae37ea1c3d290b058004748b8ffd754ef421"
+}
