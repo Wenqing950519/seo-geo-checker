@@ -100,7 +100,7 @@ function readResponse(target, { requestImpl, signal, maxBytes, method = "GET", h
             const decode = { gzip: gunzipSync, br: brotliDecompressSync, deflate: inflateSync }[encoding];
             if (!decode) throw new Error("public_fetch_encoding_unsupported");
             try { body = decode(body, { maxOutputLength: maxBytes }); }
-            catch (error) { if (error.code === "ERR_BUFFER_TOO_LARGE") throw new Error("public_fetch_response_too_large"); throw error; }
+            catch (error) { if (error.code === "ERR_BUFFER_TOO_LARGE") throw new Error("public_fetch_response_too_large", { cause: error }); throw error; }
             // Both Node HTML parsing and Playwright fulfillment receive decoded bytes.
             responseHeaders.delete("content-encoding");
             responseHeaders.delete("content-length");
