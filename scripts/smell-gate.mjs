@@ -213,13 +213,18 @@ function readBaseBudget(ref) {
     failures.push(`找不到基準提交 ${ref}，無法確認預算沒有放寬（CI 的 checkout 要設 fetch-depth: 0 才拿得到預設分支）。`);
     return null;
   }
-  try {
-    git(['cat-file', '-e', `${ref}:./${BUDGET_FILE}`]);
-  } catch {
+  // 用目錄清單判斷基準提交有沒有預算檔：不含檔案內容的精簡 checkout 也查得到。
+  if (!git(['ls-tree', '--name-only', ref, '--', BUDGET_FILE]).trim()) {
     console.log(`${ref} 還沒有 ${BUDGET_FILE}，略過與基準提交的比較。`);
     return null;
   }
-  return parseJson(git(['show', `${ref}:./${BUDGET_FILE}`]));
+  // 有檔卻讀不到（精簡 checkout 沒有先把它抓下來）不能當成沒有，否則預算被改時剛好查不到。
+  try {
+    return parseJson(git(['show', `${ref}:./${BUDGET_FILE}`]));
+  } catch {
+    failures.push(`${ref} 有 ${BUDGET_FILE} 但讀不到內容，無法確認預算沒有放寬（精簡 checkout 要先把這個檔抓下來）。`);
+    return null;
+  }
 }
 
 function checkAgainstBase(budget, ref) {
