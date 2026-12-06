@@ -107,11 +107,6 @@
       "count": 1
     }
   },
-  "services/api/application/query-planner.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "services/api/server.js": {
     "complexity": {
       "count": 1
