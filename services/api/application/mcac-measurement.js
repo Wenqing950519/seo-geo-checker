@@ -321,7 +321,7 @@ function cleanQuestions(values) {
 
 // Without JSON-LD the page title names the business; an h1 is often a slogan (noodle3.com.tw).
 function titleName(metadata = {}) {
-  return String(metadata.title || metadata.h1 || "").split(/[|｜—–:：\-]/)[0].trim() || null;
+  return String(metadata.title || metadata.h1 || "").split(/[|｜—–:：-]/)[0].trim() || null;
 }
 
 function safeCode(value) {

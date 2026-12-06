@@ -296,7 +296,7 @@ function selectRepresentativeQueries(candidates) {
 function buildForbiddenTerms({ entityName, siteUrl, title, h1 }) {
   const host = safeHostname(siteUrl);
   const values = [entityName, host, host.split(".")[0]];
-  const titleBrand = cleanText(title, 200).split(/[|｜—–:：\-]/)[0]?.trim();
+  const titleBrand = cleanText(title, 200).split(/[|｜—–:：-]/)[0]?.trim();
   const h1Brand = cleanText(h1, 80);
   for (const value of [titleBrand, h1Brand]) {
     if (value && value.length >= 2 && value.length <= 40) values.push(value);

@@ -121,7 +121,7 @@ function splitScriptRuns(value) {
 }
 
 // title/h1 分段：保留半形連字號在詞內（Top-Cap 不再被切開），只用明確分隔符。
-const SEGMENT_SPLIT = /[|｜—–:：、,，/／()（）\[\]「」『』【】]+/;
+const SEGMENT_SPLIT = /[|｜—–:：、,，/／()（）[\]「」『』【】]+/;
 
 const TAIWAN_AFFIXES = ["台灣", "臺灣", "taiwan"];
 
@@ -206,7 +206,7 @@ function extractMentionRank(answer, terms) {
   const lines = String(answer || "").split(/\r?\n/);
   let listItems = lines.filter((line) => /^\s*(?:[-*•]|\d{1,2}\s*[.)、]|[①②③④⑤⑥⑦⑧⑨⑩]|[一二三四五六七八九十]\s*[、.])/.test(line));
   if (!listItems.length) {
-    const tableRows = lines.filter((line) => /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:\-]+$/.test(line));
+    const tableRows = lines.filter((line) => /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:-]+$/.test(line));
     if (tableRows.length >= 2) listItems = tableRows.slice(1);
   }
   if (!listItems.length) return { rank: null, status: "no_list" };
