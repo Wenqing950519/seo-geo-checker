@@ -147,6 +147,7 @@ Agent 的成功標準不是完成最多工作，而是同時提高：
 |---|---|
 | 主程式 | `services/api/`；A 資源與報告在 `apps/web/`；共用模組在 `packages/` |
 | 測試 | `tests/regression/` 及 `tests/*layout.test.js`（`npm.cmd test`） |
+| 型別檢查與覆蓋率 | `npm.cmd run typecheck`、`npm.cmd run test:coverage`；基準與下限在 `scripts/quality/`，只能收緊 |
 | 研究 skill | `.agents/skills/geo-whitepaper-research/` |
 | 演算法規格 | `docs/AI_TRUST_INDEX_V1.md`（產品現行 v1.0.0）；`docs/archive/algorithms/` 僅供歷史追溯 |
 | 研究標準正本 | `docs/attachments/GEO_RESEARCH.md.docx` |

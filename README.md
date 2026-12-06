@@ -19,6 +19,8 @@ npm.cmd start
 npm.cmd test
 ```
 
+提交前另跑 `npm.cmd run typecheck` 與 `npm.cmd run test:coverage`，CI 也會跑這兩項。型別檢查以 `scripts/quality/typecheck-baseline.json` 記錄既有問題，只擋新增的錯誤；修掉既有錯誤後執行 `npm.cmd run typecheck:update` 收緊基準。覆蓋率下限寫在 `scripts/quality/coverage.cjs`，只能調高。
+
 `npm.cmd start` 啟動 `services/api/server.js`，預設 port 8787。原本的 `npm.cmd run mock-api` 與 `node mock-api/server.js` 仍可使用。環境設定沿用 root `.env` 或 `mock-api/.env`，本次沒有搬移金鑰、用量或聯絡人紀錄。首次安裝與部署細節見 [服務操作說明](services/api/OPERATIONS.md)。
 
 ## 目錄
