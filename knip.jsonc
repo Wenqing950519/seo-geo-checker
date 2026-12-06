@@ -16,6 +16,7 @@
     // MCAC 離線核心另以 MIT 發行（release-files.txt），各模組的匯出是對外介面；index.js 用展開彙整，knip 追不到。
     "packages/geo-core/mcac/*.js",
     // 研究程式與白皮書批次工具是正式程式的使用者：列為進入點，它們用到的匯出才不會被當成沒人用。
+    // playwright 也是靠這裡的靜態匯入被認定為已使用；packages/crawler/browser-fetch-v2.js 是以候選路徑動態載入它。
     "research/**/*.{js,mjs,cjs}",
     ".agents/skills/geo-whitepaper-research/scripts/*.mjs"
   ],
