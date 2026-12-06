@@ -1,9 +1,11 @@
 const { getEnv, requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
+const { isRetryableStatus, retryDelayMs, sleep } = require("./retry-backoff.js");
 
 const API_KEY_NAMES = ["BRAVE_API_KEY", "Brave_API_KEY"];
 const DEFAULT_BASE_URL = "https://api.search.brave.com/res/v1";
+const RETRY_BACKOFF = { baseMs: 750, maxMs: 6_000 };
 
 function getBraveConfig({ required = true } = {}) {
   return {
@@ -232,7 +234,7 @@ async function requestBraveJson(url, options) {
     } catch (error) {
       lastError = normalizeBraveError(error);
       if (!lastError.retryable || attempt === attempts) break;
-      await sleep(retryDelayMs(lastError, attempt));
+      await sleep(retryDelayMs(lastError, attempt, RETRY_BACKOFF));
     }
   }
 
@@ -285,23 +287,8 @@ function normalizeBraveError(error) {
   });
 }
 
-function isRetryableStatus(status) {
-  return status === 408 || status === 409 || status === 429 || status >= 500;
-}
-
-function retryDelayMs(error, attempt) {
-  const retryAfter = Number(error.details?.retryAfter);
-  if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, 15_000);
-  const jitter = Math.floor(Math.random() * 250);
-  return Math.min(750 * 2 ** (attempt - 1) + jitter, 6_000);
-}
-
 function clampInteger(value, min, max) {
   const number = Number.parseInt(value, 10);
   if (!Number.isFinite(number)) return min;
   return Math.max(min, Math.min(max, number));
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }

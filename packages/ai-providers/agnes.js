@@ -1,9 +1,11 @@
 const { getEnv, requireEnv } = require("../shared/env.js");
 const { extractApiError, fetchWithTimeout } = require("./provider-http.js");
 const { AppError } = require("../shared/errors.js");
+const { isRetryableStatus, retryDelayMs, sleep } = require("./retry-backoff.js");
 
 const DEFAULT_BASE_URL = "https://apihub.agnes-ai.com/v1";
 const DEFAULT_MODEL = "agnes-2.0-flash";
+const RETRY_BACKOFF = { baseMs: 500, maxMs: 5_000 };
 
 function getAgnesConfig() {
   return {
@@ -121,7 +123,7 @@ async function callAgnesJson(prompt, options = {}) {
     } catch (error) {
       lastError = normalizeAgnesError(error);
       if (!lastError.retryable || attempt === attempts) break;
-      await sleep(retryDelayMs(lastError, attempt));
+      await sleep(retryDelayMs(lastError, attempt, RETRY_BACKOFF));
     }
   }
 
@@ -204,19 +206,4 @@ function normalizeAgnesError(error) {
     stage: "agnes_api",
     retryable: true
   });
-}
-
-function isRetryableStatus(status) {
-  return status === 408 || status === 409 || status === 429 || status >= 500;
-}
-
-function retryDelayMs(error, attempt) {
-  const retryAfter = Number(error.details?.retryAfter);
-  if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, 15_000);
-  const jitter = Math.floor(Math.random() * 250);
-  return Math.min(500 * 2 ** (attempt - 1) + jitter, 5_000);
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
