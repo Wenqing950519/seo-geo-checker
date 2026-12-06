@@ -1,9 +1,4 @@
 {
-  "apps/web/report/mcac-report-html.js": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "apps/web/report/real-lite-audit-v2-core.js": {
     "complexity": {
       "count": 2
