@@ -14,13 +14,5 @@
     "max-lines-per-function": {
       "count": 1
     }
-  },
-  "services/cloudflare/audit/src/worker.js": {
-    "complexity": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
   }
 }
