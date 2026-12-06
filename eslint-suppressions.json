@@ -61,11 +61,6 @@
       "count": 1
     }
   },
-  "packages/geo-core/evidence/authority-evidence.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "packages/geo-core/evidence/perplexity-visibility.js": {
     "complexity": {
       "count": 1

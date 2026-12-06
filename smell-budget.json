@@ -6,7 +6,7 @@
   ],
   "suppressions": {
     "max-lines-per-function": 6,
-    "complexity": 32,
+    "complexity": 31,
     "max-lines": 1,
     "max-params": 2,
     "max-depth": 1
