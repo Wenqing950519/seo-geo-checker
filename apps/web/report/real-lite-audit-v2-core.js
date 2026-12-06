@@ -20,7 +20,14 @@ async function runRealLiteAudit(siteUrl, options = {}) {
   }
 
   const { homepage, technical, representativePages, searchEvidence: searchContext, queryPlanning } = measurement;
-  const auditSeed = normalizeAudit({
+  const audit = applyV2Audit(seedAudit(queryPlanning), { homepage, technical, representativePages, searchContext, measurement });
+  audit.ai_validation = aiValidation(queryPlanning);
+  return measuredReport(siteUrl, { measurement, homepage, technical, representativePages, searchContext, queryPlanning, audit });
+}
+
+// The audit before any measurement is applied: the planner's positioning and the first limitation.
+function seedAudit(queryPlanning) {
+  return normalizeAudit({
     score: {},
     positioning: queryPlanning?.positioning || {},
     technical_seo: { issues: [] },
@@ -31,8 +38,10 @@ async function runRealLiteAudit(siteUrl, options = {}) {
       ? ["測試題目不含你的店名或品牌名，模擬顧客還不認識你、只描述需求時的情況。"]
       : ["這次無法針對你的產業產生合適的測試問題，所以沒有計算 AI 信任值；這不代表 0 分。"]
   });
-  const audit = applyV2Audit(auditSeed, { homepage, technical, representativePages, searchContext, measurement });
-  audit.ai_validation = queryPlanning?.status === "ready" ? {
+}
+
+function aiValidation(queryPlanning) {
+  return queryPlanning?.status === "ready" ? {
     status: "planned",
     provider: queryPlanning.provider,
     model: queryPlanning.model,
@@ -43,7 +52,13 @@ async function runRealLiteAudit(siteUrl, options = {}) {
     model: queryPlanning?.model,
     message_zh: "DeepSeek 產題未通過驗證；為避免用錯產業問題造成偏差，本次停止 Perplexity 實測並將 AI Trust Index 標示為 unknown。"
   };
+}
 
+function searchModel(searchContext) {
+  return searchContext?.authority?.model || searchContext?.discovery?.find((item) => item?.model)?.model || "rules-v3";
+}
+
+function measuredReport(siteUrl, { measurement, homepage, technical, representativePages, searchContext, queryPlanning, audit }) {
   return {
     id: `real_lite_${randomUUID()}`,
     url: siteUrl,
@@ -51,7 +66,7 @@ async function runRealLiteAudit(siteUrl, options = {}) {
     algorithmVersion: ALGORITHM_VERSION,
     pipelineVersion: measurement.pipelineVersion,
     provider: searchContext?.enabled ? "perplexity" : "local-rules",
-    model: searchContext?.authority?.model || searchContext?.discovery?.find((item) => item?.model)?.model || "rules-v3",
+    model: searchModel(searchContext),
     interpretationProvider: queryPlanning?.provider || "deepseek",
     interpretationModel: queryPlanning?.model,
     latencyMs: Number(queryPlanning?.latencyMs) || 0,
@@ -98,15 +113,35 @@ function applyV2Audit(audit, { homepage, technical, representativePages = [], se
   audit.perplexity_observation = perplexityObservation;
   audit.authority_evidence = perplexityObservation.authority;
   audit.query_planning = summarizeQueryPlanning(measurement?.queryPlanning);
-  audit.geo_questions = measurement?.queryPlanning?.selectedQueries?.length
+  audit.geo_questions = geoQuestions(measurement, siteType);
+  audit.score = trustScore(audit.score, { aiTrustIndex, geoAssessment, scored, perplexityObservation });
+  audit.priority_actions = rankDeterministicActions(buildDeterministicActions(signals));
+  audit.technical_seo.issues = buildDeterministicIssues(signals);
+  audit.content_citeability = buildDeterministicCiteability(signals);
+  audit.positioning = hardenPositioning(audit.positioning, homepage, searchContext);
+  audit.limitations_zh = unique([
+    ...audit.limitations_zh,
+    "這份報告是某一個時間點、對首頁與公開檔案的一次檢查，不保證搜尋排名，也不保證 AI 之後一定會提到你。",
+    "要不要開放 AI 業者拿你的內容做訓練，是你的選擇，這一項不影響分數。",
+    "AI 怎麼挑選要講哪一家，業者並沒有完全公開；查不到的部分我們一律標成「不知道」，不會用猜的。"
+  ]);
+  return audit;
+}
+
+// The questions that were asked, or the site type's stock questions when no plan selected any.
+function geoQuestions(measurement, siteType) {
+  return measurement?.queryPlanning?.selectedQueries?.length
     ? measurement.queryPlanning.selectedQueries.map((query, index) => ({
         question_zh: query.text,
         intent: query.intent,
         business_value: index === 0 ? 4 : 3
       }))
     : questionsForSite(siteType);
-  audit.score = {
-    ...audit.score,
+}
+
+function trustScore(previous, { aiTrustIndex, geoAssessment, scored, perplexityObservation }) {
+  return {
+    ...previous,
     value: aiTrustIndex.value,
     ai_trust_value: aiTrustIndex.value,
     legacy_geo_value: geoAssessment.score,
@@ -134,17 +169,6 @@ function applyV2Audit(audit, { homepage, technical, representativePages = [], se
     rules: scored.checks,
     scoring_basis_zh: "AI 信任值 v1：AI 回答有提到品牌占 65%，AI 回答有引用官網占 35%。拿不到回答的題目標為未知，不當成 0 分。"
   };
-  audit.priority_actions = rankDeterministicActions(buildDeterministicActions(signals));
-  audit.technical_seo.issues = buildDeterministicIssues(signals);
-  audit.content_citeability = buildDeterministicCiteability(signals);
-  audit.positioning = hardenPositioning(audit.positioning, homepage, searchContext);
-  audit.limitations_zh = unique([
-    ...audit.limitations_zh,
-    "這份報告是某一個時間點、對首頁與公開檔案的一次檢查，不保證搜尋排名，也不保證 AI 之後一定會提到你。",
-    "要不要開放 AI 業者拿你的內容做訓練，是你的選擇，這一項不影響分數。",
-    "AI 怎麼挑選要講哪一家，業者並沒有完全公開；查不到的部分我們一律標成「不知道」，不會用猜的。"
-  ]);
-  return audit;
 }
 
 function summarizeQueryPlanning(plan = {}) {

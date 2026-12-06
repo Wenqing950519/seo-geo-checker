@@ -1,9 +1,4 @@
 {
-  "apps/web/report/real-lite-audit-v2-core.js": {
-    "complexity": {
-      "count": 2
-    }
-  },
   "apps/web/report/report-render.js": {
     "complexity": {
       "count": 2
