@@ -1,15 +1,6 @@
 {
   "apps/web/report/mcac-report-html.js": {
-    "complexity": {
-      "count": 9
-    },
     "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
       "count": 1
     }
   },

@@ -5,10 +5,9 @@
     "knip"
   ],
   "suppressions": {
-    "complexity": 22,
     "max-lines": 1,
-    "max-lines-per-function": 4,
-    "max-params": 1,
+    "complexity": 13,
+    "max-lines-per-function": 3,
     "max-depth": 1
   },
   "exemptions": {

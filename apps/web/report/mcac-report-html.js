@@ -162,21 +162,8 @@ function probeScopeText(probes) {
   return `${list.length} 題實測${parts.length ? `（${parts.join("・")}）` : ""}`;
 }
 
-function buildNaturalConclusion(report, m) {
-  const men = m.mention || {};
-  const cit = m.citation || {};
-  const acc = m.accuracy || {};
-  const conv = m.conversion || {};
-
-  const allUnknown = [men.flag, cit.flag, acc.flag, conv.flag]
-    .every((val) => !val || val === "unknown");
-
-  if (allUnknown) {
-    return report.limited
-      ? "本次因無法完整讀取網站內容，尚未進行 AI 實測與資訊核對；請確認網址可公開瀏覽後再檢查一次。"
-      : "本次尚未取得足夠可判讀的 AI 回應，暫無法評估各項表現；建議確認受測網址狀態後再檢查一次。";
-  }
-
+// How the sentence opens: whether the unbranded recommendation answers named the shop.
+function conclusionLead(men, cit) {
   let lead;
   if (men.flag === "yes" && cit.flag === "yes") {
     lead = "AI 已在推薦提問中提到你的店，且回答有附上你的網站連結";
@@ -191,20 +178,31 @@ function buildNaturalConclusion(report, m) {
   } else {
     lead = "本次推薦提問未取得足夠回應，尚無法判讀是否被提及";
   }
+  return lead;
+}
 
+// The closing clause when a phone or address differs from the page: which one to check first.
+function mismatchTail(acc) {
+  let tail;
+  const phoneDiff = acc.fields?.phone === "mismatch";
+  const addrDiff = acc.fields?.address === "mismatch";
+  if (phoneDiff && addrDiff) {
+    tail = "，但電話與地址資訊和你的頁面不一致，建議優先確認並統一各平台資料。";
+  } else if (addrDiff) {
+    tail = "，但地址資訊有差異（和你的頁面不一致），建議優先確認。";
+  } else if (phoneDiff) {
+    tail = "，但電話資訊有差異（和你的頁面不一致），建議優先確認。";
+  } else {
+    tail = "，但聯絡資訊和你的頁面不一致，建議優先確認。";
+  }
+  return tail;
+}
+
+// How the sentence closes: the first gap worth acting on, in a fixed order of importance.
+function conclusionTail(m, { men, cit, acc, conv }) {
   let tail;
   if (hasMismatch(m)) {
-    const phoneDiff = acc.fields?.phone === "mismatch";
-    const addrDiff = acc.fields?.address === "mismatch";
-    if (phoneDiff && addrDiff) {
-      tail = "，但電話與地址資訊和你的頁面不一致，建議優先確認並統一各平台資料。";
-    } else if (addrDiff) {
-      tail = "，但地址資訊有差異（和你的頁面不一致），建議優先確認。";
-    } else if (phoneDiff) {
-      tail = "，但電話資訊有差異（和你的頁面不一致），建議優先確認。";
-    } else {
-      tail = "，但聯絡資訊和你的頁面不一致，建議優先確認。";
-    }
+    tail = mismatchTail(acc);
   } else if (acc.flag === "not_provided") {
     tail = "，但 AI 未能提供你的電話或地址，建議優先在官網補齊文字版營業資訊。";
   } else if (acc.flag === "unverifiable" && conv.flag === "no") {
@@ -230,98 +228,122 @@ function buildNaturalConclusion(report, m) {
   } else {
     tail = "，部分項目因當次回應缺漏尚未判讀完整，建議參考下方各題實錄與網站基礎檢查。";
   }
+  return tail;
+}
 
-  return `${lead}${tail}`;
+function buildNaturalConclusion(report, m) {
+  const men = m.mention || {};
+  const cit = m.citation || {};
+  const acc = m.accuracy || {};
+  const conv = m.conversion || {};
+
+  const allUnknown = [men.flag, cit.flag, acc.flag, conv.flag]
+    .every((val) => !val || val === "unknown");
+
+  if (allUnknown) {
+    return report.limited
+      ? "本次因無法完整讀取網站內容，尚未進行 AI 實測與資訊核對；請確認網址可公開瀏覽後再檢查一次。"
+      : "本次尚未取得足夠可判讀的 AI 回應，暫無法評估各項表現；建議確認受測網址狀態後再檢查一次。";
+  }
+
+  return `${conclusionLead(men, cit)}${conclusionTail(m, { men, cit, acc, conv })}`;
+}
+
+// One summary tile per MCAC finding, in the order the report reads them.
+function mentionTile(men) {
+  const ranks = (men.ranks || []).filter((r) => Number.isFinite(r));
+  const bestRank = ranks.length ? Math.min(...ranks) : null;
+  return {
+    id: "mention",
+    cls: "m",
+    code: "M",
+    question: "AI 有沒有提到你？",
+    dimLabel: "提及",
+    flagValue: men.flag,
+    stat: men.n
+      ? `${men.hits} / ${men.n} 題提到${bestRank ? ` · 第 ${bestRank} 項` : ""}`
+      : "無有效回答",
+    note: men.n
+      ? (men.hits > 0 ? `不帶店名 ${men.n} 題中出現 ${men.hits} 次` : `不帶店名 ${men.n} 題均未提及`)
+      : "推薦題尚無可判讀回應"
+  };
+}
+
+function citationTile(cit, isPlatformRoot) {
+  const totalSources = Object.values(cit.by_type || {}).reduce((s, n) => s + Number(n || 0), 0);
+  const officialCount = Number(cit.by_type?.official || 0);
+  return {
+    id: "citation",
+    cls: "c1",
+    code: "C",
+    question: "AI 有沒有引用你的網站？",
+    dimLabel: "引用來源",
+    flagValue: cit.flag,
+    stat: isPlatformRoot
+      ? "共用平台網址"
+      : (cit.n ? `${cit.official_probes} / ${cit.n} 題引用官網` : "無可判讀來源"),
+    note: isPlatformRoot
+      ? "非獨立官網網域"
+      : (totalSources ? `共 ${totalSources} 筆來源${officialCount ? `（官網 ${officialCount} 筆）` : ""}` : "尚無外部引用來源")
+  };
+}
+
+function accuracyTile(acc) {
+  const phoneField = acc.fields?.phone === "mismatch" ? "不一致" : acc.fields?.phone === "correct" ? "正確" : (FIELD[acc.fields?.phone] || "未知");
+  const addrField = acc.fields?.address === "mismatch" ? "不一致" : acc.fields?.address === "correct" ? "正確" : (FIELD[acc.fields?.address] || "未知");
+  return {
+    id: "accuracy",
+    cls: "a",
+    code: "A",
+    question: "店家資訊有沒有一致？",
+    dimLabel: "資訊正確性",
+    flagValue: acc.flag,
+    stat: `電話${phoneField} ｜ 地址${addrField}`,
+    note: acc.flag === "mismatch"
+      ? "與頁面有差異，請比對下方並統一"
+      : acc.flag === "correct"
+        ? "與受測頁面公開資料相符"
+        : acc.flag === "unverifiable"
+          ? "頁面未寫文字版電話或地址"
+          : acc.flag === "not_provided"
+            ? "AI 未回覆電話或地址"
+            : "尚無可核對回應"
+  };
+}
+
+function conversionTile(conv, isPlatformRoot) {
+  const convEntries = Array.isArray(conv.entries) ? conv.entries : [];
+  return {
+    id: "conversion",
+    cls: "c2",
+    code: "C",
+    question: "顧客能不能找到聯絡入口？",
+    dimLabel: "行動資訊",
+    flagValue: conv.flag,
+    stat: conv.flag === "unknown"
+      ? "無有效回答"
+      : (convEntries.length
+        ? `${convEntries.length} 種入口${isPlatformRoot ? "" : ` · 官網直連：${conv.official_entry ? "有" : "無"}`}`
+        : "0 種聯絡入口"),
+    note: conv.flag === "unknown"
+      ? "行動題尚無可判讀回應"
+      : (convEntries.length ? convEntries.map((e) => ENTRY[e] || e).join("・") : "未給出聯絡或導航方式")
+  };
 }
 
 function buildHeroSummaryTiles(report, m) {
-  const men = m.mention || {};
   const cit = m.citation || {};
-  const acc = m.accuracy || {};
-  const conv = m.conversion || {};
-
-  const ranks = (men.ranks || []).filter((r) => Number.isFinite(r));
-  const bestRank = ranks.length ? Math.min(...ranks) : null;
-  const totalSources = Object.values(cit.by_type || {}).reduce((s, n) => s + Number(n || 0), 0);
-  const officialCount = Number(cit.by_type?.official || 0);
-  const convEntries = Array.isArray(conv.entries) ? conv.entries : [];
   const isPlatformRoot = cit.reason === "platform_root_input";
-  const phoneField = acc.fields?.phone === "mismatch" ? "不一致" : acc.fields?.phone === "correct" ? "正確" : (FIELD[acc.fields?.phone] || "未知");
-  const addrField = acc.fields?.address === "mismatch" ? "不一致" : acc.fields?.address === "correct" ? "正確" : (FIELD[acc.fields?.address] || "未知");
-
   return [
-    {
-      id: "mention",
-      cls: "m",
-      code: "M",
-      question: "AI 有沒有提到你？",
-      dimLabel: "提及",
-      flagValue: men.flag,
-      stat: men.n
-        ? `${men.hits} / ${men.n} 題提到${bestRank ? ` · 第 ${bestRank} 項` : ""}`
-        : "無有效回答",
-      note: men.n
-        ? (men.hits > 0 ? `不帶店名 ${men.n} 題中出現 ${men.hits} 次` : `不帶店名 ${men.n} 題均未提及`)
-        : "推薦題尚無可判讀回應"
-    },
-    {
-      id: "citation",
-      cls: "c1",
-      code: "C",
-      question: "AI 有沒有引用你的網站？",
-      dimLabel: "引用來源",
-      flagValue: cit.flag,
-      stat: isPlatformRoot
-        ? "共用平台網址"
-        : (cit.n ? `${cit.official_probes} / ${cit.n} 題引用官網` : "無可判讀來源"),
-      note: isPlatformRoot
-        ? "非獨立官網網域"
-        : (totalSources ? `共 ${totalSources} 筆來源${officialCount ? `（官網 ${officialCount} 筆）` : ""}` : "尚無外部引用來源")
-    },
-    {
-      id: "accuracy",
-      cls: "a",
-      code: "A",
-      question: "店家資訊有沒有一致？",
-      dimLabel: "資訊正確性",
-      flagValue: acc.flag,
-      stat: `電話${phoneField} ｜ 地址${addrField}`,
-      note: acc.flag === "mismatch"
-        ? "與頁面有差異，請比對下方並統一"
-        : acc.flag === "correct"
-          ? "與受測頁面公開資料相符"
-          : acc.flag === "unverifiable"
-            ? "頁面未寫文字版電話或地址"
-            : acc.flag === "not_provided"
-              ? "AI 未回覆電話或地址"
-              : "尚無可核對回應"
-    },
-    {
-      id: "conversion",
-      cls: "c2",
-      code: "C",
-      question: "顧客能不能找到聯絡入口？",
-      dimLabel: "行動資訊",
-      flagValue: conv.flag,
-      stat: conv.flag === "unknown"
-        ? "無有效回答"
-        : (convEntries.length
-          ? `${convEntries.length} 種入口${isPlatformRoot ? "" : ` · 官網直連：${conv.official_entry ? "有" : "無"}`}`
-          : "0 種聯絡入口"),
-      note: conv.flag === "unknown"
-        ? "行動題尚無可判讀回應"
-        : (convEntries.length ? convEntries.map((e) => ENTRY[e] || e).join("・") : "未給出聯絡或導航方式")
-    }
+    mentionTile(m.mention || {}),
+    citationTile(cit, isPlatformRoot),
+    accuracyTile(m.accuracy || {}),
+    conversionTile(m.conversion || {}, isPlatformRoot)
   ];
 }
 
-function buildPriorityItems(report, m, checks) {
-  const items = [];
-  const acc = m.accuracy || {};
-  const conv = m.conversion || {};
-  const cit = m.citation || {};
-  const men = m.mention || {};
-
+// Each step below appends at most one priority; the badge number is the item's place in the list.
+function addMismatchPriority(items, m, acc) {
   if (hasMismatch(m)) {
     const diffFields = [];
     if (acc.fields?.phone === "mismatch") diffFields.push("電話");
@@ -335,7 +357,9 @@ function buildPriorityItems(report, m, checks) {
       summary: "確認正確資訊並同步官網、Google 商家與粉專。"
     });
   }
+}
 
+function addContactFactsPriority(items, acc) {
   if (acc.flag === "unverifiable" || acc.flag === "not_provided") {
     items.push({
       priority: items.length === 0 ? "p1" : "p2",
@@ -347,7 +371,9 @@ function buildPriorityItems(report, m, checks) {
         : "在頁尾、聯絡頁與商家檔案補齊完整聯絡資訊。"
     });
   }
+}
 
+function addEntryPriority(items, conv, cit) {
   if (conv.flag === "no") {
     items.push({
       priority: items.length === 0 ? "p1" : "p2",
@@ -365,23 +391,33 @@ function buildPriorityItems(report, m, checks) {
       summary: "補齊外部平台官網網址，導回品牌自有頁面。"
     });
   }
+}
 
+// Fills the remaining places from the site checks' own recommended actions.
+function addSiteActionPriorities(items, checks) {
+  const siteActions = Array.isArray(checks?.actions) ? checks.actions : [];
+  for (const action of siteActions) {
+    if (items.length >= 3) break;
+    const title = String(action.target_zh || "").trim();
+    if (!title) continue;
+    if (items.some((it) => it.title.includes("電話") && /聯絡|service_clarity/.test(title))) continue;
+    items.push({
+      priority: `p${items.length + 1}`,
+      badge: `優先 ${items.length + 1}`,
+      basis: ACTION_TYPE_LABELS[action.type] || "網站條件",
+      title,
+      summary: String(action.recommendation_zh || action.reason_zh || "").slice(0, 68)
+    });
+  }
+}
+
+// When the shop is not mentioned or not cited, the site's own gaps become the next priorities.
+function addVisibilityPriorities(items, report, m, checks) {
+  const cit = m.citation || {};
+  const men = m.mention || {};
   const hasVisibilityGap = men.flag === "no" || men.flag === "part" || (cit.flag === "no" && cit.reason !== "platform_root_input");
   if (items.length < 3 && hasVisibilityGap && !report.limited) {
-    const siteActions = Array.isArray(checks?.actions) ? checks.actions : [];
-    for (const action of siteActions) {
-      if (items.length >= 3) break;
-      const title = String(action.target_zh || "").trim();
-      if (!title) continue;
-      if (items.some((it) => it.title.includes("電話") && /聯絡|service_clarity/.test(title))) continue;
-      items.push({
-        priority: `p${items.length + 1}`,
-        badge: `優先 ${items.length + 1}`,
-        basis: ACTION_TYPE_LABELS[action.type] || "網站條件",
-        title,
-        summary: String(action.recommendation_zh || action.reason_zh || "").slice(0, 68)
-      });
-    }
+    addSiteActionPriorities(items, checks);
     if (items.length < 3 && (men.flag === "no" || cit.flag === "no") && !items.some((it) => it.title.includes("地區"))) {
       items.push({
         priority: `p${items.length + 1}`,
@@ -392,6 +428,16 @@ function buildPriorityItems(report, m, checks) {
       });
     }
   }
+}
+
+function buildPriorityItems(report, m, checks) {
+  const items = [];
+  const acc = m.accuracy || {};
+
+  addMismatchPriority(items, m, acc);
+  addContactFactsPriority(items, acc);
+  addEntryPriority(items, m.conversion || {}, m.citation || {});
+  addVisibilityPriorities(items, report, m, checks);
 
   return items.slice(0, 3);
 }
@@ -421,7 +467,8 @@ function flagBadge(label, tone) {
   return `<span class="f f-${safeTone}">${esc(label || "未知")}</span>`;
 }
 
-function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
+// A. Who was checked, when, and over which questions.
+function heroIdentityHtml(report, probes) {
   const host = safeHost(report.finalUrl || report.url);
   const displayBrand = report.entity?.name || host;
   const subParts = [];
@@ -430,21 +477,7 @@ function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
   const measuredUrl = report.finalUrl || report.url || "";
   const entry = entryNote(report);
   const demo = isDemoReport(report);
-  const score = resolveScore(m);
-  const scoreAvailable = Number.isFinite(score.value);
-  const scoreNote = scoreAvailable
-    ? "綜合主動提及、官網引用、資訊正確性與行動入口。"
-    : score.status === "partial"
-      ? "四項都量到才給分；這次有項目沒拿到可判讀的回答，請看右側各項結果（未知不等於 0）。"
-      : "缺少可判讀回答，暫不計分（未知不等於 0）。";
-
-  const conclusion = buildNaturalConclusion(report, m);
-  const tiles = buildHeroSummaryTiles(report, m);
-  const priorities = buildPriorityItems(report, m, checks);
-  const conclusionTone = hasMismatch(m) ? "part" : (m.mention?.flag === "yes" && m.citation?.flag === "yes" ? "yes" : "info");
-
-  return `<section class="hero-sheet" aria-label="AI 能見度檢測單">
-    <!-- A. Report Identity -->
+  return `<!-- A. Report Identity -->
     <div class="hero-identity">
       <div class="hero-eyebrow-row">
         <div class="hero-eyebrow-group">
@@ -459,11 +492,18 @@ function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
         <span class="hero-meta-item">檢測日期 <b>${esc(taipeiTime(report.createdAt))}</b></span>
         <span class="hero-meta-item">檢測範圍 <b>${esc(probeScopeText(probes))}</b></span>
       </div>
-    </div>
+    </div>`;
+}
 
-    ${report.limited ? `<div class="limited-banner">本次無法完整讀取受測網站，未能詢問全部或部分 AI 題目；以下標示「未知」代表缺乏可判讀資料，不代表 0。</div>` : ""}
-
-    <!-- B + C. Unified Score Ring + 4 Colorful MCAC Summary Grid -->
+// B + C. The score ring beside the four findings.
+function heroOverviewHtml(score, tiles) {
+  const scoreAvailable = Number.isFinite(score.value);
+  const scoreNote = scoreAvailable
+    ? "綜合主動提及、官網引用、資訊正確性與行動入口。"
+    : score.status === "partial"
+      ? "四項都量到才給分；這次有項目沒拿到可判讀的回答，請看右側各項結果（未知不等於 0）。"
+      : "缺少可判讀回答，暫不計分（未知不等於 0）。";
+  return `<!-- B + C. Unified Score Ring + 4 Colorful MCAC Summary Grid -->
     <div class="overview-card" aria-label="AI 可見度總覽與四項結果摘要">
       <div class="gauge-zone">
         <div class="gauge-wrap">
@@ -490,15 +530,12 @@ function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
           <p class="hero-dim-note">${esc(t.note)}</p>
         </article>`).join("\n")}
       </div>
-    </div>
+    </div>`;
+}
 
-    <!-- One-sentence Dynamic Conclusion -->
-    <div class="hero-conclusion tone-${conclusionTone}">
-      <span class="hero-block-kicker">一句話結論</span>
-      <p class="hero-conclusion__text">${esc(conclusion)}</p>
-    </div>
-
-    <!-- D. 1-3 Priority Actions -->
+// D. Up to three things to do first, or why there are none.
+function heroPrioritiesHtml(report, m, priorities) {
+  return `<!-- D. 1-3 Priority Actions -->
     <div class="hero-section">
       <div class="hero-section-head">
         <h2>建議優先處理事項</h2>
@@ -517,9 +554,13 @@ function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
           ? "本次未能完整取得可核對資料，暫無足夠證據列出改善項目。"
           : "本次四項檢測未發現明確缺口，維持各平台資訊同步即可。"}</p>
       </div>`}
-    </div>
+    </div>`;
+}
 
-    <!-- E. Navigation to Detailed Results -->
+// E. Jump links to the evidence sections below the first screen.
+function heroDetailNavHtml(probes, checklist) {
+  const passCount = countPassed(checklist);
+  return `<!-- E. Navigation to Detailed Results -->
     <nav class="hero-detail-nav" aria-label="查看詳細結果">
       <span class="hero-detail-nav__label">詳細證據</span>
       <div class="hero-detail-nav__links">
@@ -527,31 +568,37 @@ function heroSheetHtml(report, m, probes, checklist, passCount, checks) {
         <a class="hero-jump" href="#detail-probes">AI 原始回答（${esc(probes.length)} 題）↓</a>
         <a class="hero-jump" href="#detail-checks">網站基礎檢查（${checklist.length ? `${esc(passCount)}/${esc(checklist.length)} 通過` : "查看項目"}）↓</a>
       </div>
-    </nav>
+    </nav>`;
+}
+
+function heroSheetHtml(report, m, probes, checklist, checks) {
+  const score = resolveScore(m);
+  const conclusion = buildNaturalConclusion(report, m);
+  const tiles = buildHeroSummaryTiles(report, m);
+  const priorities = buildPriorityItems(report, m, checks);
+  const conclusionTone = hasMismatch(m) ? "part" : (m.mention?.flag === "yes" && m.citation?.flag === "yes" ? "yes" : "info");
+
+  return `<section class="hero-sheet" aria-label="AI 能見度檢測單">
+    ${heroIdentityHtml(report, probes)}
+
+    ${report.limited ? `<div class="limited-banner">本次無法完整讀取受測網站，未能詢問全部或部分 AI 題目；以下標示「未知」代表缺乏可判讀資料，不代表 0。</div>` : ""}
+
+    ${heroOverviewHtml(score, tiles)}
+
+    <!-- One-sentence Dynamic Conclusion -->
+    <div class="hero-conclusion tone-${conclusionTone}">
+      <span class="hero-block-kicker">一句話結論</span>
+      <p class="hero-conclusion__text">${esc(conclusion)}</p>
+    </div>
+
+    ${heroPrioritiesHtml(report, m, priorities)}
+
+    ${heroDetailNavHtml(probes, checklist)}
   </section>`;
 }
 
-function mcacReportHtml(report) {
-  const m = report.mcac || {};
-  const probes = Array.isArray(m.probes) ? m.probes : [];
-  const checks = report.siteChecks || {};
-  const host = safeHost(report.finalUrl || report.url);
-  const brandTerms = resolveBrandTerms(report, m);
-  const checklist = buildSiteChecklist(checks, report.limited);
-  const passCount = checklist.filter((row) => row.status === "pass").length;
-
-  return `<!doctype html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>AI 可見度健檢報告｜${esc(report.entity?.name || host)}｜LS-Labs GeoCheck</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=lslabs-20261023">
-<link rel="icon" type="image/png" href="/favicon.png?v=lslabs-20261023">
-<link rel="stylesheet" href="/assets/tokens.css">
-<style>
-:root{
+// The report page's own styles, kept out of the page builder. Static: nothing is interpolated.
+const REPORT_STYLES = `:root{
   /* Compatibility & Canonical Palette Tokens */
   --ls-void:#070B14;
   --ls-navy:#0B1F3B;
@@ -954,7 +1001,57 @@ mark.brand-mark{background:rgba(59,130,246,.28);color:#BAE6FD;font-weight:700;pa
   .hero-dim-card,.hero-action-item,.dim-card{break-inside:avoid}
   details>*{display:block !important}
 }
-</style>
+`;
+
+// Opens every collapsed section for printing and the answer a jump link points at.
+const REPORT_SCRIPT = `(function(){
+  var opened = [];
+  window.addEventListener("beforeprint", function(){
+    opened = [];
+    document.querySelectorAll("details").forEach(function(d){
+      if (!d.open) { opened.push(d); d.open = true; }
+    });
+  });
+  window.addEventListener("afterprint", function(){
+    opened.forEach(function(d){ d.open = false; });
+    opened = [];
+  });
+  function openTargetDetails(hash) {
+    if (!hash || hash.charAt(0) !== "#") return;
+    var el = document.getElementById(hash.slice(1));
+    if (el && el.tagName && el.tagName.toLowerCase() === "details") el.open = true;
+  }
+  document.addEventListener("click", function(event){
+    var anchor = event.target && event.target.closest ? event.target.closest('a[href^="#probe-"]') : null;
+    if (!anchor) return;
+    openTargetDetails(anchor.getAttribute("href"));
+  });
+  window.addEventListener("hashchange", function(){ openTargetDetails(window.location.hash); });
+  openTargetDetails(window.location.hash);
+})();
+`;
+
+function mcacReportHtml(report) {
+  const m = report.mcac || {};
+  const probes = Array.isArray(m.probes) ? m.probes : [];
+  const checks = report.siteChecks || {};
+  const host = safeHost(report.finalUrl || report.url);
+  const brandTerms = resolveBrandTerms(report, m);
+  const checklist = buildSiteChecklist(checks, report.limited);
+  const passCount = countPassed(checklist);
+
+  return `<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 可見度健檢報告｜${esc(report.entity?.name || host)}｜LS-Labs GeoCheck</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=lslabs-20261023">
+<link rel="icon" type="image/png" href="/favicon.png?v=lslabs-20261023">
+<link rel="stylesheet" href="/assets/tokens.css">
+<style>
+${REPORT_STYLES}</style>
 </head>
 <body>
 
@@ -975,7 +1072,7 @@ mark.brand-mark{background:rgba(59,130,246,.28);color:#BAE6FD;font-weight:700;pa
 <main class="main">
   <div class="wrap">
     <!-- First Screen: A-E Consultant Health-Check Sheet -->
-    ${heroSheetHtml(report, m, probes, checklist, passCount, checks)}
+    ${heroSheetHtml(report, m, probes, checklist, checks)}
 
     <!-- Detailed Evidence 1: Four MCAC Dimensions -->
     <div class="sec-head" id="detail-mcac">
@@ -1023,32 +1120,7 @@ mark.brand-mark{background:rgba(59,130,246,.28);color:#BAE6FD;font-weight:700;pa
   </div>
 </main>
 <script>
-(function(){
-  var opened = [];
-  window.addEventListener("beforeprint", function(){
-    opened = [];
-    document.querySelectorAll("details").forEach(function(d){
-      if (!d.open) { opened.push(d); d.open = true; }
-    });
-  });
-  window.addEventListener("afterprint", function(){
-    opened.forEach(function(d){ d.open = false; });
-    opened = [];
-  });
-  function openTargetDetails(hash) {
-    if (!hash || hash.charAt(0) !== "#") return;
-    var el = document.getElementById(hash.slice(1));
-    if (el && el.tagName && el.tagName.toLowerCase() === "details") el.open = true;
-  }
-  document.addEventListener("click", function(event){
-    var anchor = event.target && event.target.closest ? event.target.closest('a[href^="#probe-"]') : null;
-    if (!anchor) return;
-    openTargetDetails(anchor.getAttribute("href"));
-  });
-  window.addEventListener("hashchange", function(){ openTargetDetails(window.location.hash); });
-  openTargetDetails(window.location.hash);
-})();
-</script>
+${REPORT_SCRIPT}</script>
 </body>
 </html>`;
 }
@@ -1207,15 +1279,9 @@ function accuracyCardHtml(report, m) {
   </article>`;
 }
 
-function conversionCardHtml(report, m) {
-  const conv = m.conversion || {};
-  const allProbes = Array.isArray(m.probes) ? m.probes : [];
-  const actionProbeIdx = allProbes.findIndex((p) => p?.type === "action");
-  const found = new Set(Array.isArray(conv.entries) ? conv.entries : []);
-  const actions = Array.isArray(conv.actions) ? conv.actions : [];
-  const isPlatformRoot = m?.citation?.reason === "platform_root_input";
+// One row per contact channel: provided, not provided, not tested, or not applicable.
+function conversionEntryRows(conv, found, isPlatformRoot) {
   const unknownAction = conv.flag === "unknown";
-
   const entryRows = [
     {
       name: "官網入口",
@@ -1266,6 +1332,19 @@ function conversionCardHtml(report, m) {
       note: unknownAction ? "本次未取得可判讀的行動題回答" : "行動題回答未列出以上其他預約或即時聯絡方式"
     });
   }
+  return entryRows;
+}
+
+function conversionCardHtml(report, m) {
+  const conv = m.conversion || {};
+  const allProbes = Array.isArray(m.probes) ? m.probes : [];
+  const actionProbeIdx = allProbes.findIndex((p) => p?.type === "action");
+  const found = new Set(Array.isArray(conv.entries) ? conv.entries : []);
+  const actions = Array.isArray(conv.actions) ? conv.actions : [];
+  const isPlatformRoot = m?.citation?.reason === "platform_root_input";
+  const unknownAction = conv.flag === "unknown";
+
+  const entryRows = conversionEntryRows(conv, found, isPlatformRoot);
 
   return `<article class="card dim-card" id="dim-conversion">
     <div class="dim-head">
@@ -1305,6 +1384,11 @@ function conversionCardHtml(report, m) {
   </article>`;
 }
 
+// How many rows of the site checklist passed.
+function countPassed(checklist) {
+  return checklist.filter((row) => row.status === "pass").length;
+}
+
 function resolveBrandTerms(report, m) {
   const raw = [
     report.entity?.name,
@@ -1322,39 +1406,31 @@ function resolveOptionsByProbe(m, brandTerms) {
   return discovery.map((p) => extractOptionList(p.answer, brandTerms));
 }
 
-function buildSiteChecklist(checksData, limited) {
-  const checks = Array.isArray(checksData?.checks) ? checksData.checks : [];
-  const issues = Array.isArray(checksData?.issues) ? checksData.issues : [];
-  const issueById = new Map();
-  const extraIssues = [];
-  for (const item of issues) {
-    const mappedId = ISSUE_TO_CHECK_ID[item.check];
-    if (mappedId && !issueById.has(mappedId)) issueById.set(mappedId, item);
-    else extraIssues.push(item);
-  }
-
-  if (checks.length) {
-    const rows = checks.map((check) => {
-      const meta = CHECK_META[check.id] || { label: check.id, group: "網站條件", role: "developer" };
-      const override = issueById.get(check.id);
-      const status = override ? "fail" : check.status;
-      const detail = override ? (override.detail_zh || override.detail || check.evidence) : (check.evidence || check.reason_zh || "");
-      const impact = override?.impact_zh || (status !== "pass" ? check.reason_zh : "");
-      return { id: check.id, label: meta.label, group: meta.group, role: meta.role, detail, impact, status };
+// A row per check, failed where a deterministic issue overrides it, then the issues no check covers.
+function rowsFromChecks(checks, issueById, extraIssues) {
+  const rows = checks.map((check) => {
+    const meta = CHECK_META[check.id] || { label: check.id, group: "網站條件", role: "developer" };
+    const override = issueById.get(check.id);
+    const status = override ? "fail" : check.status;
+    const detail = override ? (override.detail_zh || override.detail || check.evidence) : (check.evidence || check.reason_zh || "");
+    const impact = override?.impact_zh || (status !== "pass" ? check.reason_zh : "");
+    return { id: check.id, label: meta.label, group: meta.group, role: meta.role, detail, impact, status };
+  });
+  for (const item of extraIssues) {
+    rows.push({
+      label: item.check || "網站讀取設定",
+      group: "網站條件",
+      role: "developer",
+      detail: item.detail_zh || item.detail || "",
+      impact: item.impact_zh || "",
+      status: "fail"
     });
-    for (const item of extraIssues) {
-      rows.push({
-        label: item.check || "網站讀取設定",
-        group: "網站條件",
-        role: "developer",
-        detail: item.detail_zh || item.detail || "",
-        impact: item.impact_zh || "",
-        status: "fail"
-      });
-    }
-    return rows;
   }
+  return rows;
+}
 
+// Reports stored without per-check results: rows from the issues and the citeability notes.
+function rowsFromIssues(checksData, issues, limited) {
   const rows = issues.map((item) => ({
     label: item.check || "網站讀取設定",
     group: "網站條件",
@@ -1373,6 +1449,21 @@ function buildSiteChecklist(checksData, limited) {
     rows.push({ label: "網站讀取權限與結構", group: "基本條件", role: "developer", detail: "沒有發現阻擋讀取的網站設定。", impact: "", status: "pass" });
   }
   return rows;
+}
+
+function buildSiteChecklist(checksData, limited) {
+  const checks = Array.isArray(checksData?.checks) ? checksData.checks : [];
+  const issues = Array.isArray(checksData?.issues) ? checksData.issues : [];
+  const issueById = new Map();
+  const extraIssues = [];
+  for (const item of issues) {
+    const mappedId = ISSUE_TO_CHECK_ID[item.check];
+    if (mappedId && !issueById.has(mappedId)) issueById.set(mappedId, item);
+    else extraIssues.push(item);
+  }
+
+  if (checks.length) return rowsFromChecks(checks, issueById, extraIssues);
+  return rowsFromIssues(checksData, issues, limited);
 }
 
 function renderCheckTableRows(rows) {
@@ -1521,46 +1612,71 @@ function probeConclusionBadge(probe, brandTerms, m) {
   return "";
 }
 
+// The passage of each answer that supports its verdict, by question type.
+function discoveryEvidenceHtml(probe, brandTerms) {
+  let bodyHtml;
+  const cleanTerms = (Array.isArray(brandTerms) ? brandTerms : []).map((t) => String(t || "").trim()).filter((t) => t.length >= 2);
+  const pattern = cleanTerms.length ? new RegExp(`(${cleanTerms.map(escapeRegExp).join("|")})`, "i") : null;
+  const lines = String(probe.answer || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const matchedLines = pattern ? lines.filter((line) => pattern.test(line)) : [];
+  const listedPos = extractOptionList(probe.answer, brandTerms).find((opt) => opt.isSelf)?.rank || null;
+  if (matchedLines.length) {
+    const excerpt = matchedLines.slice(0, 2).join(" ／ ");
+    bodyHtml = `${listedPos ? `列於回答第 ${esc(listedPos)} 項（單次列出順序）：` : "回答原文提及片段："}「${highlightEscapedText(excerpt, brandTerms)}」`;
+  } else if (listedPos) {
+    bodyHtml = `品牌列於回答第 ${esc(listedPos)} 項（單次列出順序）。`;
+  } else {
+    bodyHtml = "檢索本題完整回答，未出現受檢品牌名稱。";
+  }
+  return bodyHtml;
+}
+
+function factEvidenceHtml(m) {
+  const acc = m?.accuracy || {};
+  const aiPhone = formatFactValueList(acc.claimed?.phone, "AI 未提供");
+  const aiAddress = formatFactValueList(acc.claimed?.address, "AI 未提供");
+  const diffFields = [];
+  if (acc.fields?.phone === "mismatch") diffFields.push("電話");
+  if (acc.fields?.address === "mismatch") diffFields.push("地址");
+  const note = diffFields.length
+    ? `（${diffFields.join("與")}與本站頁面不一致，需人工核對）`
+    : (acc.flag === "correct" ? "（與本站頁面文字基準一致）" : "");
+  return `AI 回答電話：${esc(aiPhone)} ｜ AI 回答地址：${esc(aiAddress)}${esc(note)}`;
+}
+
+function actionEvidenceHtml(m) {
+  let bodyHtml;
+  const actions = Array.isArray(m?.conversion?.actions) ? m.conversion.actions : [];
+  if (actions.length) {
+    bodyHtml = `本題檢出 ${esc(actions.length)} 筆行動入口：${actions.slice(0, 4).map((a) => `${esc(ENTRY[a.type] || a.type || "其他")}（${esc(a.target || "已說明")}）`).join("、")}`;
+  } else {
+    bodyHtml = "本題回答中未檢出可點擊官網、電話、地圖或訂位等明確下一步入口。";
+  }
+  return bodyHtml;
+}
+
 function buildProbeEvidenceHtml(probe, brandTerms, m, report) {
   let bodyHtml;
   if (probe.answerStatus !== "answered") {
     bodyHtml = `本次查詢未能取得有效回答（狀態：${probe.answerStatus === "failed" ? "查詢失敗" : "無法判讀"}），標示為未知。`;
   } else if (probe.type === "discovery") {
-    const cleanTerms = (Array.isArray(brandTerms) ? brandTerms : []).map((t) => String(t || "").trim()).filter((t) => t.length >= 2);
-    const pattern = cleanTerms.length ? new RegExp(`(${cleanTerms.map(escapeRegExp).join("|")})`, "i") : null;
-    const lines = String(probe.answer || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-    const matchedLines = pattern ? lines.filter((line) => pattern.test(line)) : [];
-    const listedPos = extractOptionList(probe.answer, brandTerms).find((opt) => opt.isSelf)?.rank || null;
-    if (matchedLines.length) {
-      const excerpt = matchedLines.slice(0, 2).join(" ／ ");
-      bodyHtml = `${listedPos ? `列於回答第 ${esc(listedPos)} 項（單次列出順序）：` : "回答原文提及片段："}「${highlightEscapedText(excerpt, brandTerms)}」`;
-    } else if (listedPos) {
-      bodyHtml = `品牌列於回答第 ${esc(listedPos)} 項（單次列出順序）。`;
-    } else {
-      bodyHtml = "檢索本題完整回答，未出現受檢品牌名稱。";
-    }
+    bodyHtml = discoveryEvidenceHtml(probe, brandTerms);
   } else if (probe.type === "fact") {
-    const acc = m?.accuracy || {};
-    const aiPhone = formatFactValueList(acc.claimed?.phone, "AI 未提供");
-    const aiAddress = formatFactValueList(acc.claimed?.address, "AI 未提供");
-    const diffFields = [];
-    if (acc.fields?.phone === "mismatch") diffFields.push("電話");
-    if (acc.fields?.address === "mismatch") diffFields.push("地址");
-    const note = diffFields.length
-      ? `（${diffFields.join("與")}與本站頁面不一致，需人工核對）`
-      : (acc.flag === "correct" ? "（與本站頁面文字基準一致）" : "");
-    bodyHtml = `AI 回答電話：${esc(aiPhone)} ｜ AI 回答地址：${esc(aiAddress)}${esc(note)}`;
+    bodyHtml = factEvidenceHtml(m);
   } else if (probe.type === "action") {
-    const actions = Array.isArray(m?.conversion?.actions) ? m.conversion.actions : [];
-    if (actions.length) {
-      bodyHtml = `本題檢出 ${esc(actions.length)} 筆行動入口：${actions.slice(0, 4).map((a) => `${esc(ENTRY[a.type] || a.type || "其他")}（${esc(a.target || "已說明")}）`).join("、")}`;
-    } else {
-      bodyHtml = "本題回答中未檢出可點擊官網、電話、地圖或訂位等明確下一步入口。";
-    }
+    bodyHtml = actionEvidenceHtml(m);
   } else {
     bodyHtml = `已保存本題原始回答供人工檢視${report?.entity?.name ? `（${esc(report.entity.name)}）` : ""}。`;
   }
   return `<div class="probe-evidence-box"><span class="probe-evidence-label">支持結論的關鍵證據</span>${bodyHtml}</div>`;
+}
+
+// What to highlight in an answer: the brand terms, and for the fact question the values the AI gave.
+function probeHighlightTerms(probe, brandTerms, m) {
+  const accClaimed = probe.type === "fact"
+    ? [...(Array.isArray(m?.accuracy?.claimed?.phone) ? m.accuracy.claimed.phone : []), ...(Array.isArray(m?.accuracy?.claimed?.address) ? m.accuracy.claimed.address : [])]
+    : [];
+  return [...(Array.isArray(brandTerms) ? brandTerms : []), ...accClaimed.filter((v) => String(v || "").trim().length >= 4)];
 }
 
 function probeBlock(probe, index, brandTerms, m, report) {
@@ -1572,10 +1688,7 @@ function probeBlock(probe, index, brandTerms, m, report) {
     ? `<span class="probe-src-tag is-official">含官網來源（${esc(sources.length)} 筆）</span>`
     : `<span class="probe-src-tag">${esc(sources.length)} 筆來源</span>`;
 
-  const accClaimed = probe.type === "fact"
-    ? [...(Array.isArray(m?.accuracy?.claimed?.phone) ? m.accuracy.claimed.phone : []), ...(Array.isArray(m?.accuracy?.claimed?.address) ? m.accuracy.claimed.address : [])]
-    : [];
-  const answerHighlightTerms = [...(Array.isArray(brandTerms) ? brandTerms : []), ...accClaimed.filter((v) => String(v || "").trim().length >= 4)];
+  const answerHighlightTerms = probeHighlightTerms(probe, brandTerms, m);
 
   return `<details class="probe-card" id="probe-${index + 1}"${index === 0 ? " open" : ""}>
 <summary>
@@ -1617,24 +1730,36 @@ function formatFactValueList(values, emptyLabel) {
   return Array.isArray(values) && values.length ? values.join("、") : emptyLabel;
 }
 
-function mcacReportMarkdown(report) {
-  const m = report.mcac || {};
-  const score = resolveScore(m);
-  const scoreLine = Number.isFinite(score.value)
+// The score as one line of text, or why no score is given.
+function markdownScoreLine(score) {
+  return Number.isFinite(score.value)
     ? `${score.value} / 100（${score.label}）`
     : score.status === "partial"
       ? `不給分（${score.label}，四項都量到才給分；未知不等於 0）`
       : "尚無可判讀資料（未知不等於 0）";
+}
+
+// The two rows of the accuracy table: what the page says against what the AI said.
+function markdownFactRows(report, acc) {
+  const truthPhone = formatFactValueList(report.truth?.phone?.values || (report.truth?.phone?.value ? [report.truth.phone.value] : []), "頁面沒有寫");
+  const truthAddress = formatFactValueList(report.truth?.address?.values || (report.truth?.address?.value ? [report.truth.address.value] : []), "頁面沒有寫");
+  const aiPhone = formatFactValueList(acc.claimed?.phone, "沒有提供");
+  const aiAddress = formatFactValueList(acc.claimed?.address, "沒有提供");
+  return [
+    `| 電話 | ${truthPhone} | ${aiPhone} | ${FIELD[acc.fields?.phone] || "未知"} |`,
+    `| 地址 | ${truthAddress} | ${aiAddress} | ${FIELD[acc.fields?.address] || "未知"} |`
+  ];
+}
+
+function mcacReportMarkdown(report) {
+  const m = report.mcac || {};
+  const score = resolveScore(m);
+  const scoreLine = markdownScoreLine(score);
   const checks = report.siteChecks || {};
   const checklist = buildSiteChecklist(checks, report.limited);
   const priorities = buildPriorityItems(report, m, checks);
   const conclusion = buildNaturalConclusion(report, m);
   const acc = m.accuracy || {};
-
-  const truthPhone = formatFactValueList(report.truth?.phone?.values || (report.truth?.phone?.value ? [report.truth.phone.value] : []), "頁面沒有寫");
-  const truthAddress = formatFactValueList(report.truth?.address?.values || (report.truth?.address?.value ? [report.truth.address.value] : []), "頁面沒有寫");
-  const aiPhone = formatFactValueList(acc.claimed?.phone, "沒有提供");
-  const aiAddress = formatFactValueList(acc.claimed?.address, "沒有提供");
 
   const lines = [
     `# AI 能見度檢測單（MCAC）`,
@@ -1665,8 +1790,7 @@ function mcacReportMarkdown(report) {
     ``,
     `| 欄位 | 你的頁面 | AI 回答 | 判定 |`,
     `|---|---|---|---|`,
-    `| 電話 | ${truthPhone} | ${aiPhone} | ${FIELD[acc.fields?.phone] || "未知"} |`,
-    `| 地址 | ${truthAddress} | ${aiAddress} | ${FIELD[acc.fields?.address] || "未知"} |`,
+    ...markdownFactRows(report, acc),
     ``,
     `## 每一題的原始回答`,
     ...(m.probes || []).flatMap((probe) => [``, `### ${PROBE[probe.type] || probe.type}：${probe.query || ""}`, ``, probe.answer || "（沒有回答）", ``, ...(probe.sources || []).map((source) => `- ${SOURCE[source.type] || source.type}：${source.url}`)]),
