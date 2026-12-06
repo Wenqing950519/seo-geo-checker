@@ -66,11 +66,6 @@
       "count": 2
     }
   },
-  "scripts/mcac/replay.cjs": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "services/api/application/mcac-measurement.js": {
     "complexity": {
       "count": 1
