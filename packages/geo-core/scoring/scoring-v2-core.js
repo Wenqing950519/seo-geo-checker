@@ -185,7 +185,7 @@ function computeScoreV2(signals) {
 
   const knownWeight = checks.filter((check) => check.status !== "unknown").reduce((sum, check) => sum + check.weight, 0);
   const knownPoints = checks.reduce((sum, check) => sum + check.points, 0);
-  let rawScore = knownWeight ? Math.round((knownPoints / knownWeight) * 100) : 0;
+  const rawScore = knownWeight ? Math.round((knownPoints / knownWeight) * 100) : 0;
   const caps = [];
   if (!signals.fetched) caps.push({ max: 25, reason: "首頁無法抓取" });
   if (signals.noindex) caps.push({ max: 35, reason: "首頁設定 noindex" });

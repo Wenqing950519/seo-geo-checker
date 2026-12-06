@@ -37,4 +37,4 @@ function assertPublicHttpUrl(value) {
   return url;
 }
 
-module.exports = { assertPublicHttpUrl, isPrivateHostname, isPrivateIp };
+module.exports = { assertPublicHttpUrl, isPrivateIp };

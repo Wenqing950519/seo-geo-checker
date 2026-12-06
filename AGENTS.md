@@ -153,3 +153,11 @@ Agent 的成功標準不是完成最多工作，而是同時提高：
 | 研究標準正本 | `docs/attachments/GEO_RESEARCH.md.docx` |
 
 目錄整理依 D-026。`mock-api/` 僅保留相容入口與既有私有 runtime 檔案；不得新增第二份實作。研究資料在 `research/inputs`、`outputs`、`sources`、`work`，舊路徑以 `docs/maintenance/layout-migration-2026-09-08.json` 追溯。planned README 不是功能完成或實作授權。
+
+## 壞味道守門
+
+`npm run lint` 會在 `npm test` 之前自動執行，CI 也會跑，沒過就不能交付。它檢查四件事：ESLint（沒用到的程式、空的 catch、遺留的 TODO、過於複雜或過長的函式）、jscpd（複製貼上的程式區塊）、knip（沒有被引用的檔案、匯出與套件）、`scripts/smell-gate.mjs`（守門仍接在測試與 CI 上，豁免沒有變多）。
+
+守門沒過時，修掉壞味道本身：刪掉不用的程式、把重複的部分抽成共用函式、把過大的函式拆開、在 catch 裡處理錯誤或寫下為什麼可以略過。不要用這些方式讓它變綠：加 `eslint-disable` 註解（設定已讓它無效）、把檔案加進任何 ignore 清單、關掉規則或調鬆門檻、在 `eslint-suppressions.json` 或 `smell-budget.json` 增加數字、拿掉 lint 指令或 CI 步驟。確實需要豁免時先問使用者，同意後才改，並在設定檔寫下原因。
+
+`eslint-suppressions.json` 記的是守門上線前就存在的結構性問題，只能減少。改到名單上的函式時順手拆小，再執行 `npx eslint . --prune-suppressions` 與 `node scripts/smell-gate.mjs --write`。完整標準見 LS-Labs 工作區的 `docs/code-smell-gate.md`。

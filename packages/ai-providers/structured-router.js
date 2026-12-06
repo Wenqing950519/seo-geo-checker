@@ -72,7 +72,7 @@ async function request(provider, url, headers, body, options) {
 }
 
 function parsed(provider, response, text, usage = {}, model, modelRelease) {
-  let json; try { json = JSON.parse(String(text || "").trim().replace(/^\`\`\`json\s*/i, "").replace(/\`\`\`$/i, "")); } catch { throw new AppError(`${provider} did not return valid JSON`, { statusCode: 502, stage: `${provider}_json`, retryable: true }); }
+  let json; try { json = JSON.parse(String(text || "").trim().replace(/^```json\s*/i, "").replace(/```$/i, "")); } catch { throw new AppError(`${provider} did not return valid JSON`, { statusCode: 502, stage: `${provider}_json`, retryable: true }); }
   const normalizedUsage = { inputTokens: Number(usage.prompt_tokens || usage.input_tokens) || 0, outputTokens: Number(usage.completion_tokens || usage.output_tokens) || 0, totalTokens: Number(usage.total_tokens) || 0 };
   recordAiUsage({ provider, model, operation: "structured_analysis", status: "success", ...normalizedUsage, latencyMs: response.latencyMs });
   return { json, provider, model, modelRelease, usage: normalizedUsage, latencyMs: response.latencyMs, attempts: 1 };

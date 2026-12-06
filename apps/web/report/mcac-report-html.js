@@ -57,7 +57,6 @@ const ENTRY = {
   address: "地址",
   other: "其他"
 };
-const ACTION_CHANNELS = ["website", "phone", "map", "booking", "order", "line", "address"];
 const PROBE = {
   discovery: "推薦題（不帶店名）",
   fact: "事實題",
@@ -178,7 +177,7 @@ function buildNaturalConclusion(report, m) {
       : "本次尚未取得足夠可判讀的 AI 回應，暫無法評估各項表現；建議確認受測網址狀態後再檢查一次。";
   }
 
-  let lead = "";
+  let lead;
   if (men.flag === "yes" && cit.flag === "yes") {
     lead = "AI 已在推薦提問中提到你的店，且回答有附上你的網站連結";
   } else if (men.flag === "yes") {
@@ -193,7 +192,7 @@ function buildNaturalConclusion(report, m) {
     lead = "本次推薦提問未取得足夠回應，尚無法判讀是否被提及";
   }
 
-  let tail = "";
+  let tail;
   if (hasMismatch(m)) {
     const phoneDiff = acc.fields?.phone === "mismatch";
     const addrDiff = acc.fields?.address === "mismatch";
@@ -1523,7 +1522,7 @@ function probeConclusionBadge(probe, brandTerms, m) {
 }
 
 function buildProbeEvidenceHtml(probe, brandTerms, m, report) {
-  let bodyHtml = "";
+  let bodyHtml;
   if (probe.answerStatus !== "answered") {
     bodyHtml = `本次查詢未能取得有效回答（狀態：${probe.answerStatus === "failed" ? "查詢失敗" : "無法判讀"}），標示為未知。`;
   } else if (probe.type === "discovery") {

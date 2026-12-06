@@ -108,7 +108,7 @@ function extractRawOptions(answer) {
     const numbered = outer.filter((line) => NUMBERED_LINE.test(line));
     return numbered.length ? numbered : outer;
   }
-  const rows = lines.filter((line) => /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:\-]+$/.test(line));
+  const rows = lines.filter((line) => /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:-]+$/.test(line));
   return rows.length >= 2 ? rows.slice(1) : [];
 }
 

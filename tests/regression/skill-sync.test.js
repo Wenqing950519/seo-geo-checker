@@ -11,8 +11,6 @@ const { PARSER_VERSION, PERPLEXITY_CALLS_PER_SITE, SCORING_VERSION } = require("
 
 const root = path.resolve(__dirname, "../..");
 const webCore = fs.readFileSync(path.join(root, "apps/web/report/real-lite-audit-v2-core.js"), "utf8");
-const measurementCore = fs.readFileSync(path.join(root, "services/api/application/geo-measurement.js"), "utf8");
-const perplexityProvider = fs.readFileSync(path.join(root, "packages/ai-providers/perplexity.js"), "utf8");
 const batch = fs.readFileSync(path.join(root, ".agents/skills/geo-whitepaper-research/scripts/run-ai-evidence-batch.mjs"), "utf8");
 const skill = fs.readFileSync(path.join(root, ".agents/skills/geo-whitepaper-research/SKILL.md"), "utf8");
 

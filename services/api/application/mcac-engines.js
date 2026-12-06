@@ -44,4 +44,4 @@ function createMcacEngineClient({ engine, config = process.env, fetch, model } =
   };
 }
 
-module.exports = { DEFAULT_MCAC_ENGINE, MCAC_ENGINES, createMcacEngineClient, resolveMcacEngine };
+module.exports = { MCAC_ENGINES, createMcacEngineClient, resolveMcacEngine };

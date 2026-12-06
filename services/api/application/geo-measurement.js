@@ -41,9 +41,6 @@ async function measureGeoSite(siteUrl, options = {}) {
     ? await getPerplexityGeoEvidence({
         siteUrl: finalUrl,
         title: homepage.metadata?.title,
-        description: homepage.metadata?.description,
-        siteType,
-        text: homepage.text,
         queryPlan: queryPlanning.queryPlan
       })
     : {

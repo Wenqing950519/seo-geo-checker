@@ -501,14 +501,6 @@ function toggleDiagnostic(id, btn) {
 ${reportTrackingHtml(report.id)}</body></html>`;
 }
 
-function reportTopNavHtml() {
-  return `
-    <nav class="report-nav" aria-label="報告操作">
-      <a class="button secondary" href="/home" data-track-action="run_another_analysis">← 回到主頁</a>
-    </nav>
-  `;
-}
-
 function reportTrackingHtml(reportId) {
   const safeReportId = JSON.stringify(String(reportId || "").slice(0, 120));
   return `<script>

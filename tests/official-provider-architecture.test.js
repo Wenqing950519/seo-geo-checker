@@ -8,11 +8,11 @@ const {
   OFFICIAL_ENGINE_PROFILES,
   getOfficialEngineProfile,
   listOfficialEngineProfiles
-} = require(at("services/api/application/official-engine-profiles.js"));
+} = require("../services/api/application/official-engine-profiles.js");
 const {
   SEARCH_PROVIDER_CONTRACT_VERSION,
   defineSearchProvider
-} = require(at("services/api/ports/search-provider.js"));
+} = require("../services/api/ports/search-provider.js");
 
 assert.equal(SEARCH_PROVIDER_CONTRACT_VERSION, "0.1.0");
 assert.deepEqual(

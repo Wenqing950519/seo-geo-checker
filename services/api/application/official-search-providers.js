@@ -290,12 +290,6 @@ function firstText(value) {
   return "";
 }
 
-function hasType(value, type) {
-  if (Array.isArray(value)) return value.some((item) => hasType(item, type));
-  if (value && typeof value === "object") return value.type === type || Object.values(value).some((item) => hasType(item, type));
-  return false;
-}
-
 function countType(value, type) {
   if (Array.isArray(value)) return value.reduce((sum, item) => sum + countType(item, type), 0);
   if (!value || typeof value !== "object") return 0;

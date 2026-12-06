@@ -3,6 +3,7 @@ const https = require("node:https");
 const { gunzipSync, brotliDecompressSync, inflateSync } = require("node:zlib");
 const { resolveSafePublicUrl } = require("./url-safety.js");
 const { assertPublicHttpUrl } = require("../shared/public-url.js");
+const { readLimitedChunks } = require("../shared/limited-stream.js");
 
 // Fetch untrusted website content through one checked DNS answer. Pinning the connection's
 // lookup closes the check/use DNS-rebinding window; every redirect is checked independently.
@@ -42,20 +43,7 @@ async function fetchGateway(url, { method = "GET", headers, signal, maxBytes }) 
     method: "POST", headers: { "content-type": "application/json" }, redirect: "manual", signal,
     body: JSON.stringify({ url: url.href, method, headers, maxBytes })
   });
-  const reader = response.body?.getReader();
-  const chunks = [];
-  let size = 0;
-  if (reader) {
-    try {
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        size += value.byteLength;
-        if (size > maxBytes) { await reader.cancel(); throw new Error("public_fetch_response_too_large"); }
-        chunks.push(value);
-      }
-    } finally { reader.releaseLock(); }
-  }
+  const { chunks } = await readLimitedChunks(response.body?.getReader(), maxBytes, () => new Error("public_fetch_response_too_large"));
   const noBody = method === "HEAD" || [204, 205, 304].includes(response.status);
   const responseHeaders = new Headers(response.headers);
   // Node fetch has already decoded any compression the Worker applied to the gateway hop.
@@ -100,7 +88,7 @@ function readResponse(target, { requestImpl, signal, maxBytes, method = "GET", h
             const decode = { gzip: gunzipSync, br: brotliDecompressSync, deflate: inflateSync }[encoding];
             if (!decode) throw new Error("public_fetch_encoding_unsupported");
             try { body = decode(body, { maxOutputLength: maxBytes }); }
-            catch (error) { if (error.code === "ERR_BUFFER_TOO_LARGE") throw new Error("public_fetch_response_too_large"); throw error; }
+            catch (error) { if (error.code === "ERR_BUFFER_TOO_LARGE") throw new Error("public_fetch_response_too_large", { cause: error }); throw error; }
             // Both Node HTML parsing and Playwright fulfillment receive decoded bytes.
             responseHeaders.delete("content-encoding");
             responseHeaders.delete("content-length");

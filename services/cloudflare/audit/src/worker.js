@@ -6,6 +6,7 @@ import { containerFailure, describeFailure, failure } from "./failure.mjs";
 import { EGRESS_MODE, PROVIDER_PLACEHOLDER, outboundByHost, denyOutbound, fetchPublicPage } from "./egress.mjs";
 import { admitRequest } from "./request-admission.mjs";
 import reportRender from "../../../../apps/web/report/report-render.js";
+import limitedStream from "../../../../packages/shared/limited-stream.js";
 
 export { ContainerProxy };
 
@@ -83,20 +84,7 @@ async function readBody(request, maxBytes = 16 * 1024) {
 async function readLimitedText(request, maxBytes) {
   const declared = Number(request.headers.get("content-length") || 0);
   if (declared > maxBytes) throw Object.assign(new Error("request_too_large"), { status: 413 });
-  const reader = request.body?.getReader();
-  const chunks = [];
-  let size = 0;
-  if (reader) {
-    try {
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        size += value.byteLength;
-        if (size > maxBytes) { await reader.cancel(); throw Object.assign(new Error("request_too_large"), { status: 413 }); }
-        chunks.push(value);
-      }
-    } finally { reader.releaseLock(); }
-  }
+  const { chunks, size } = await limitedStream.readLimitedChunks(request.body?.getReader(), maxBytes, () => Object.assign(new Error("request_too_large"), { status: 413 }));
   const bytes = new Uint8Array(size);
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }

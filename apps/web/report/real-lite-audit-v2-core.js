@@ -59,22 +59,27 @@ async function runRealLiteAudit(siteUrl, options = {}) {
     semanticAttempts: Number(queryPlanning?.semanticAttempts) || 0,
     repairedJson: false,
     queryPlanning,
-    homepage: {
-      metadata: homepage.metadata,
-      textLength: homepage.text.length,
-      initialTextLength: homepage.initialTextLength,
-      renderGain: homepage.renderGain || 0,
-      renderAttempted: Boolean(homepage.renderAttempted),
-      fetchMethod: homepage.fetchMethod || "http",
-      statusCode: homepage.statusCode,
-      crawlQuality: homepage.crawlQuality,
-      crawlDiagnostics: homepage.crawlDiagnostics,
-      internalLinkCount: homepage.internalLinks?.length || 0
-    },
+    homepage: summarizeHomepage(homepage),
     technical,
     representativePages,
     search: searchContext,
     audit
+  };
+}
+
+// The measured report and the provider-failure fallback store the same crawl summary.
+function summarizeHomepage(homepage) {
+  return {
+    metadata: homepage.metadata,
+    textLength: homepage.text.length,
+    initialTextLength: homepage.initialTextLength,
+    renderGain: homepage.renderGain || 0,
+    renderAttempted: Boolean(homepage.renderAttempted),
+    fetchMethod: homepage.fetchMethod || "http",
+    statusCode: homepage.statusCode,
+    crawlQuality: homepage.crawlQuality,
+    crawlDiagnostics: homepage.crawlDiagnostics,
+    internalLinkCount: homepage.internalLinks?.length || 0
   };
 }
 
@@ -345,5 +350,6 @@ module.exports = {
   buildDeterministicIssues,
   createFetchLimitedReport,
   rankDeterministicActions,
-  runRealLiteAudit
+  runRealLiteAudit,
+  summarizeHomepage
 };
