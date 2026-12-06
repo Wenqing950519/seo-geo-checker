@@ -86,11 +86,6 @@
       "count": 2
     }
   },
-  "packages/shared/public-url.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "scripts/mcac/replay.cjs": {
     "complexity": {
       "count": 1
