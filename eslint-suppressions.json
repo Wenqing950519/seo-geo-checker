@@ -1,12 +1,4 @@
 {
-  "apps/web/report/report-render.js": {
-    "complexity": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "services/api/application/provider-costs.js": {
     "complexity": {
       "count": 1
