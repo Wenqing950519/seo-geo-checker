@@ -19,16 +19,32 @@ async function fetchHomepageWithScrapling(url, previousError, options = {}) {
 
   let payload;
   try {
-    payload = await (options.runner || runScrapling)({
-      url,
-      mode,
-      timeoutMs,
-      respectRobots: options.respectRobots ?? process.env.SCRAPLING_RESPECT_ROBOTS !== "false",
-      env: options.env
-    });
+    payload = await (options.runner || runScrapling)(runnerInput(url, mode, timeoutMs, options));
   } catch (error) {
     throw scraplingError(`Scrapling ${mode} fetch failed: ${error.message}`, previousError, isRetryable(error), { mode });
   }
+  assertUsablePayload(payload, mode, previousError);
+  return {
+    html: payload.html,
+    fetchMethod: `scrapling-${mode}`,
+    statusCode: Number(payload.statusCode || 200),
+    finalUrl: payload.finalUrl || url,
+    headers: payload.headers || {},
+    scraplingDiagnostics: { mode, timeoutMs, robots: payload.robots || { checked: false, allowed: null } }
+  };
+}
+
+function runnerInput(url, mode, timeoutMs, options) {
+  return {
+    url,
+    mode,
+    timeoutMs,
+    respectRobots: options.respectRobots ?? process.env.SCRAPLING_RESPECT_ROBOTS !== "false",
+    env: options.env
+  };
+}
+
+function assertUsablePayload(payload, mode, previousError) {
   if (!payload || payload.ok !== true) {
     throw scraplingError(`Scrapling ${mode} fetch failed: ${payload?.error || "unknown error"}`, previousError, true, {
       mode,
@@ -38,14 +54,6 @@ async function fetchHomepageWithScrapling(url, previousError, options = {}) {
   if (!payload.html || payload.html.length < 100) {
     throw scraplingError(`Scrapling ${mode} fetch returned empty or very short HTML`, previousError, true, { mode, length: payload.html?.length || 0 });
   }
-  return {
-    html: payload.html,
-    fetchMethod: `scrapling-${mode}`,
-    statusCode: Number(payload.statusCode || 200),
-    finalUrl: payload.finalUrl || url,
-    headers: payload.headers || {},
-    scraplingDiagnostics: { mode, timeoutMs, robots: payload.robots || { checked: false, allowed: null } }
-  };
 }
 
 function runScrapling({ url, mode, timeoutMs, respectRobots = true, env = process.env }) {

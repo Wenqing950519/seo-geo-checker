@@ -22,11 +22,6 @@
       "count": 1
     }
   },
-  "packages/crawler/scrapling-fetch.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "services/api/application/provider-costs.js": {
     "complexity": {
       "count": 1
