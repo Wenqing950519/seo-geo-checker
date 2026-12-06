@@ -1,7 +1,7 @@
 ---
 type: decision-log
 project: GeoCheck
-last_updated: 2026-09-14
+last_updated: 2026-12-06
 tags:
   - geocheck
   - decisions
@@ -657,3 +657,13 @@ tags:
 - **尚未決定／驗證**：計價單位、單價、交付期限；個人預付承作及履約保障方式；KYC 與實際稅務狀態。使用者確認目前無營業登記，但不能因此推論永久免登記或免開統一發票。不得編造稅籍核定或保障機構。
 - **交付邊界**：本次保留付款關閉，修訂 Platform 專用草案與申請準備文件。尚未送件、聯絡綠界、部署或執行付款；帳本、回呼、退款及正式對帳仍須實作驗收。正本見 [ECPAY_READINESS.md](developer-api/ECPAY_READINESS.md)。
 - **同日追加發布授權**：使用者要求將確認可部署內容推上線並驗證，人工送審由使用者接續。已發布 Platform 公開草案、法務路由／入口與驗收發現的手機導覽修正；不等於核准收款或完成送審。發布與正式站驗收見上述正本。
+
+## D-054 — 移除暫停的 Dashboard 程式（2026-12-06）
+
+- **來源與狀態**：使用者於 2026-12-06 的 codebase 品質盤點中表示暫停的 Dashboard「基本上是棄案」，指示整個移除。Confirmed（以合併本變更為準）。
+- **決策**：自版控移除 Product A Dashboard（GeoCheck Track）的程式：前端 `apps/web/app/`、Worker 與其 D1 遷移 `services/cloudflare/dashboard/`、`services/api/` 的 `dashboard-api-http.js`、`application/dashboard-*.js`、`storage/dashboard-*`、`application/internal-measurement-client.js`，以及只有 Dashboard 使用的 `google-oauth-http.js`、`google-search-console-client.js`、`payments/newebpay-periodic.js`、`scripts/cloudflare/build-dashboard-static.cjs` 與對應的 19 支測試。`services/api/server.js` 不再掛載 `/app-api`、Google 登入與 `/app` 靜態檔。
+- **取代**：D-051 處置表的「程式碼保留不刪」與決策邊界第 2 點「這不是刪除 Dashboard」。D-051 其餘內容不變。
+- **保留不動**：`services/api/migrations/0003`–`0006`（與報告資料庫共用同一個遷移序列，屬已套用的歷史）；Pages worker 對 `/app` 與 `/app-api` 的路由行為、`_routes.json`、`robots.txt`；隱私權頁關於 Search Console 的文字；`apps/web/public/assets/` 的 banner 圖檔；`docs/product/dashboard/`（已標示退役）；全部研究資料。
+- **本次未執行、需使用者操作或另行決定**：線上部署未變更。依 `docs/CURRENT_STATE.md` 既有記載，`geocheck-dashboard` Worker、Pages 專案 `ls-labs-app`（`app.lslabs.tw`）、Dashboard 的 D1 資料庫與 secrets 仍存在，admission 與排程狀態本次未查核。是否下線這些部署、`app.lslabs.tw` 與 `/app` 轉址的去向、Google OAuth 登錄的回呼網址、隱私權頁是否修訂，皆待決定。合併前須先確認上述兩個部署沒有接在本 repo `main` 的自動建置上，否則建置會因來源不存在而失敗。
+- **回復**：最後包含 Dashboard 程式的提交是 `63b29dd`。
+- **跨 repo 待同步**：`LS-Labs/DIRECTION.md`、`PRODUCT.md`、`WORKSPACE.md`、`home/products/geocheck/ownership.json` 的 dashboard 項目與 ls-labs 的決策紀錄仍寫「暫停、程式保留」，尚未更新。

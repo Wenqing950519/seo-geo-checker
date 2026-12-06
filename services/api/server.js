@@ -22,10 +22,6 @@ const { assertSafePublicUrl } = require("../../packages/crawler/url-safety.js");
 const { testDeepSeekProvider } = require("../../packages/ai-providers/deepseek.js");
 const { searchPerplexity, testPerplexityProvider } = require("../../packages/ai-providers/perplexity.js");
 const { getUsageSummary } = require("../../packages/ai-providers/usage-meter.js");
-const { createDashboardApiHttpHandler } = require("./dashboard-api-http.js");
-const { createSqliteDashboardStore } = require("./storage/dashboard-store.js");
-const { createGoogleOAuthHttpHandler } = require("./google-oauth-http.js");
-const { createGoogleSearchConsoleClient } = require("./google-search-console-client.js");
 
 loadEnvFiles();
 
@@ -37,9 +33,6 @@ const jobs = new Map();
 const reports = new Map();
 const auditCache = createAuditCache();
 const d1ReportStore = createD1ReportStore();
-const gscClient = createGoogleSearchConsoleClient({ clientId: process.env.GOOGLE_OAUTH_CLIENT_ID, clientSecret: process.env.GOOGLE_OAUTH_CLIENT_SECRET });
-const dashboardApi = createDashboardApiHttpHandler({ gscClient, createSqliteDashboardStore });
-const googleOAuth = createGoogleOAuthHttpHandler({ dashboardApi, gscClient });
 const funnel = createFunnelRecorder();
 const SECURITY_HEADERS = Object.freeze({
   "X-Content-Type-Options": "nosniff",
@@ -313,10 +306,6 @@ async function handleRequest(req, res) {
 
   if (maybeRedirectLegacyHost(req, res, url)) return;
 
-  if (await googleOAuth.handle({ req, res, url, readJson, sendJson })) return;
-
-  if (await dashboardApi.handle({ req, res, url, readJson, sendJson })) return;
-
   if (req.method === "OPTIONS" && PRIVATE_OPERATION_PATHS.has(url.pathname)) {
     return sendPrivateJson(res, 204, null, { Allow: "GET, POST, OPTIONS" });
   }
@@ -385,42 +374,6 @@ async function handleRequest(req, res) {
       return sendHtml(res, 404, "<h1>Whitepaper HTML not found</h1>");
     }
     return sendHtml(res, 200, fs.readFileSync(whitepaperPath, "utf8"));
-  }
-
-  // Product A Marketing Dashboard (SPA Client)
-  if ((req.method === "GET" || req.method === "HEAD") && (url.pathname === "/app" || url.pathname === "/app/" || url.pathname.startsWith("/app/"))) {
-    const appDir = path.resolve(__dirname, "../../apps/web/app");
-    let relativePath = url.pathname.replace(/^\/app\/?/, "");
-    if (!relativePath || relativePath === "" || relativePath.indexOf(".") === -1) {
-      relativePath = "index.html";
-    }
-    const safeFilePath = path.resolve(appDir, relativePath);
-    if (!safeFilePath.toLowerCase().startsWith(appDir.toLowerCase()) || !fs.existsSync(safeFilePath)) {
-      const indexPath = path.resolve(appDir, "index.html");
-      if (fs.existsSync(indexPath)) {
-        return sendHtml(res, 200, fs.readFileSync(indexPath, "utf8"));
-      }
-      return sendHtml(res, 404, "<h1>Dashboard not found</h1>");
-    }
-
-    const ext = path.extname(safeFilePath).toLowerCase();
-    const mimeMap = {
-      ".html": "text/html; charset=utf-8",
-      ".js": "application/javascript; charset=utf-8",
-      ".mjs": "application/javascript; charset=utf-8",
-      ".css": "text/css; charset=utf-8",
-      ".svg": "image/svg+xml",
-      ".png": "image/png",
-      ".json": "application/json; charset=utf-8"
-    };
-    const contentType = mimeMap[ext] || "text/plain; charset=utf-8";
-    res.writeHead(200, {
-      ...SECURITY_HEADERS,
-      "Content-Type": contentType,
-      "Cache-Control": "no-cache",
-      "Access-Control-Allow-Origin": "*"
-    });
-    return res.end(fs.readFileSync(safeFilePath));
   }
 
   // 靜態資產:og-image 與 favicon(缺檔時回 404,不再讓 meta 指向不存在的資源)

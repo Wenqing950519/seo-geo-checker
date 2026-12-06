@@ -27,5 +27,5 @@
     "scripts/**/*.mjs",
     "scripts/**/*.cjs"
   ],
-  "exclude": ["node_modules", "dist", "research", "apps/web/app", "services/cloudflare/dashboard"]
+  "exclude": ["node_modules", "dist", "research"]
 }

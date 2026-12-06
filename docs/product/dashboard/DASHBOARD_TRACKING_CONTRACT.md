@@ -1,3 +1,5 @@
+> **已退役（2026-12-06，[D-054](../../DECISION_LOG.md)）**：Dashboard 程式已自本 repo 移除，本文件僅供追溯，不是現行規格或可執行的操作手冊。最後包含相關程式的提交是 `63b29dd`。
+
 # Dashboard Tracking Contract v1
 
 ## Access boundary

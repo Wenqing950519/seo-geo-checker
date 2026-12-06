@@ -1,7 +1,7 @@
 ---
 type: current-state
 project: GeoCheck
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 tags:
   - geocheck
   - current-state
@@ -11,6 +11,14 @@ tags:
 > 內容未經改動。此檔為營運現況的共同事實來源；狀態變更時必須更新此處，不得只寫在對話或記憶中。
 
 # GeoCheck 當前運作狀態
+
+## 2026-12-06 移除暫停的 Dashboard 程式
+
+依 [D-054](DECISION_LOG.md)，Product A Dashboard 的前端、後端、Worker 設定與專屬測試已自本 repo 移除，共 72 個檔案；`services/api/server.js` 不再掛載 `/app-api`、Google 登入與 `/app` 靜態檔。2026-10-21 段落所列「本分支保留」的 `google-oauth-http.js` 與 `payments/newebpay-periodic.js` 也一併移除，其餘保留項不變。下方各段關於 Dashboard 的敘述均為當時的歷史紀錄，不再代表本 repo 的程式現況。
+
+移除後 `npm.cmd test`（55 段、60 個測試檔）、`npm.cmd run typecheck`（基準由 75 降為 64）、`npm.cmd run test:coverage`、`npm.cmd run test:pages` 與 `npm.cmd run build` 全數通過。`npm run build` 現在只產生 Pages 成品，不再產生 `dist/dashboard`。
+
+線上部署本次沒有變更，也沒有查核。`geocheck-dashboard` Worker、Pages 專案 `ls-labs-app`、Dashboard 的 D1 資料庫與 secrets 是否下線，以及 `app.lslabs.tw`、`/app` 轉址、Google OAuth 回呼登錄與隱私權頁文字的處置，都待使用者決定。最後包含 Dashboard 程式的提交是 `63b29dd`。
 
 ## 2026-12-05 信義區白皮書研究：四波收數完成與整包校驗
 

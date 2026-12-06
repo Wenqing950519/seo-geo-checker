@@ -1,5 +1,5 @@
 > [!important] 部分取代 — 讀前先確認哪些還有效
-> 本檔的**商業模式、定價、訂閱與產品路線**假設已由 `DECISION_LOG.md` **D-051**（2026-09-14 定位重設）取代：不再走 SaaS 營利路線，Dashboard 暫停推進，Platform 續行且改 usage-based 計費。
+> 本檔的**商業模式、定價、訂閱與產品路線**假設已由 `DECISION_LOG.md` **D-051**（2026-09-14 定位重設）取代：不再走 SaaS 營利路線，Dashboard 暫停推進（程式已於 2026-12-06 依 D-054 移除），Platform 續行且改 usage-based 計費。
 > 本檔的 **A／B 產品隔離邊界（D-042）仍然有效**，不受 D-051 影響。
 > 現行方向見 `../DIRECTION.md`。
 

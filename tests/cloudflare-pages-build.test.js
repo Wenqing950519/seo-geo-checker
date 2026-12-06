@@ -5,7 +5,6 @@ const { execFileSync } = require("node:child_process");
 
 const root = path.resolve(__dirname, "..");
 execFileSync(process.execPath, ["scripts/cloudflare/build-pages-static.cjs"], { cwd: root, stdio: "inherit" });
-execFileSync(process.execPath, ["scripts/cloudflare/build-dashboard-static.cjs"], { cwd: root, stdio: "inherit" });
 
 const output = (...parts) => path.join(root, "dist", "pages", ...parts);
 assert.ok(!fs.existsSync(path.join(root, "services/cloudflare/legacy-developers/_redirects")),
@@ -18,11 +17,7 @@ for (const file of [
   "home.html",
   "index.html",
   "privacy.html",
-  "terms.html",
-  "app/index.html",
-  "app/app.js",
-  "app/shared/api.js",
-  "app/overview/overview-view.js"
+  "terms.html"
 ]) {
   assert.ok(fs.existsSync(output(file)), `Pages artifact must include ${file}`);
 }
@@ -32,14 +27,8 @@ assert.equal(
   "The Pages root must be a concrete home document, not a shared redirect rule"
 );
 
-const dashboardOutput = (...parts) => path.join(root, "dist", "dashboard", ...parts);
-for (const file of ["index.html", "app.js", "app.css", "shared/api.js", "overview/overview-view.js"]) {
-  assert.ok(fs.existsSync(dashboardOutput(file)), `Dashboard Pages artifact must include ${file}`);
-}
-const dashboardIndex = fs.readFileSync(dashboardOutput("index.html"), "utf8");
-assert.match(dashboardIndex, /href="\/app\.css"/, "Dashboard deployment must serve assets from its root");
-assert.match(dashboardIndex, /src="\/app\.js"/, "Dashboard deployment must serve its module from its root");
-assert.match(dashboardIndex, /https:\/\/app\.lslabs\.tw\//, "Dashboard must declare its new canonical origin");
+assert.ok(!fs.existsSync(output("app")), "The retired Dashboard client is no longer part of the Pages artifact");
+assert.ok(!fs.existsSync(path.join(root, "scripts/cloudflare/build-dashboard-static.cjs")), "The Dashboard Pages build was removed with the Dashboard");
 
 const redirects = fs.readFileSync(output("_redirects"), "utf8");
 assert.match(redirects, /^\/home\s+\/\s+301$/m, "GeoCheck /home must permanently redirect to /");
