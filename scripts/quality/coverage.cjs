@@ -15,10 +15,12 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 
-// Percentages measured on 2026-12-06 were lines 74.3, branches 73.5,
-// functions 84.6 (Node 24, Windows). The floor sits about two points below
-// them to absorb differences between Node versions and platforms.
-const FLOOR = { lines: 72, branches: 71, functions: 82 };
+// Measured on 2026-12-06 (lines / branches / functions):
+//   CI, Node 22 on Linux:     78.0 / 72.0 / 83.9
+//   local, Node 24 on Windows: 74.3 / 73.5 / 84.6
+// The two runtimes count differently, so the floor sits about two points
+// below the lower figure of each pair and holds in both.
+const FLOOR = { lines: 72, branches: 70, functions: 82 };
 
 const EXCLUDE = [
   "tests/**",
