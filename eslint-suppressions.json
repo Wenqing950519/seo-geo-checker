@@ -12,11 +12,6 @@
       "count": 1
     }
   },
-  "packages/ai-providers/agnes.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "packages/crawler/browser-fetch-v2.js": {
     "complexity": {
       "count": 1
