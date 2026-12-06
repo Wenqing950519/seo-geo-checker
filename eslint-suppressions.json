@@ -128,11 +128,6 @@
       "count": 1
     }
   },
-  "services/cloudflare/audit/src/egress.mjs": {
-    "complexity": {
-      "count": 2
-    }
-  },
   "services/cloudflare/audit/src/worker.js": {
     "complexity": {
       "count": 2

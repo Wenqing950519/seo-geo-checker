@@ -53,6 +53,26 @@ async function resolvePublicDns(hostname, signal, fetchImpl) {
   if (!addresses.length || addresses.some(isPrivateIp)) throw new Error("egress_dns_not_public");
 }
 
+// Only content-negotiation headers leave the gateway; cookies, credentials and forwarding
+// headers supplied by the caller are dropped.
+function forwardablePageHeaders(source) {
+  const sourceHeaders = new Headers(source);
+  const headers = new Headers({ "accept-encoding": "identity" });
+  for (const key of ["accept", "accept-language", "user-agent"]) if (sourceHeaders.has(key)) headers.set(key, sourceHeaders.get(key));
+  return headers;
+}
+
+// Hands the bounded page bytes back without the upstream's encoding, length or cookie headers.
+function sanitizedPageResponse(response, bytes, method) {
+  const responseHeaders = new Headers(response.headers);
+  // Fetch exposes decoded bytes when the upstream ignores Accept-Encoding: identity.
+  responseHeaders.delete("content-encoding");
+  responseHeaders.delete("content-length");
+  responseHeaders.delete("set-cookie");
+  const noBody = method === "HEAD" || [204, 205, 304].includes(response.status);
+  return new Response(noBody ? null : bytes, { status: response.status, headers: responseHeaders });
+}
+
 // All URL-dependent Worker traffic uses this policy. DNS checks reject private/mixed answers;
 // Workers' outbound network proxy enforces the final public-network boundary at connection
 // time. This is deliberately NOT described as Node-style DNS pinning. No VPC binding exists.
@@ -66,9 +86,7 @@ export async function fetchPublicPage(input, init = {}, dependencies = {}) {
   const signal = AbortSignal.any([AbortSignal.timeout(20_000), ...(init.signal ? [init.signal] : [])]);
   const fetchImpl = dependencies.fetch || globalThis.fetch;
   await (dependencies.resolve || resolvePublicDns)(target.hostname, signal, fetchImpl);
-  const sourceHeaders = new Headers(init.headers);
-  const headers = new Headers({ "accept-encoding": "identity" });
-  for (const key of ["accept", "accept-language", "user-agent"]) if (sourceHeaders.has(key)) headers.set(key, sourceHeaders.get(key));
+  const headers = forwardablePageHeaders(init.headers);
   const response = await fetchImpl(target.href, { method, headers, redirect: "manual", signal });
   if (response.status >= 300 && response.status < 400 && response.headers.has("location")) {
     try { assertPublicHttpUrl(new URL(response.headers.get("location"), target)); }
@@ -80,13 +98,7 @@ export async function fetchPublicPage(input, init = {}, dependencies = {}) {
     return new Response(null, { status: response.status, headers: response.headers });
   }
   const bytes = await readBoundedBytes(response, Math.min(maxBytes, PAGE_BYTES));
-  const responseHeaders = new Headers(response.headers);
-  // Fetch exposes decoded bytes when the upstream ignores Accept-Encoding: identity.
-  responseHeaders.delete("content-encoding");
-  responseHeaders.delete("content-length");
-  responseHeaders.delete("set-cookie");
-  const noBody = method === "HEAD" || [204, 205, 304].includes(response.status);
-  return new Response(noBody ? null : bytes, { status: response.status, headers: responseHeaders });
+  return sanitizedPageResponse(response, bytes, method);
 }
 
 function rejected(status = 403) {
@@ -109,13 +121,19 @@ export async function crawlerGateway(request, _env, _ctx, dependencies = {}) {
   } catch { return rejected(502); }
 }
 
+// True unless the request is a JSON POST to one of the provider's fixed https endpoints, with
+// no port, userinfo or query string.
+function isDeniedProviderRequest(url, route, request) {
+  return !route || url.protocol !== "https:" || url.port || url.username || url.password || url.search || !route.paths.includes(url.pathname)
+    || request.method !== "POST" || !/^application\/json(?:;|$)/i.test(request.headers.get("content-type") || "");
+}
+
 // Only fixed POST endpoints receive credentials. Container-provided cookies, auth, query
 // strings and forwarding headers never reach providers; redirects never receive a credential.
 export async function providerGateway(request, env, _ctx, dependencies = {}) {
   const url = new URL(request.url);
   const route = PROVIDER_ROUTES[url.hostname];
-  if (!route || url.protocol !== "https:" || url.port || url.username || url.password || url.search || !route.paths.includes(url.pathname)
-    || request.method !== "POST" || !/^application\/json(?:;|$)/i.test(request.headers.get("content-type") || "")) return rejected();
+  if (isDeniedProviderRequest(url, route, request)) return rejected();
   const credential = env[route.secret];
   if (!credential) return rejected(503);
   try {
