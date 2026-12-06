@@ -46,11 +46,6 @@
       "count": 1
     }
   },
-  "packages/ai-providers/structured-router.js": {
-    "max-params": {
-      "count": 1
-    }
-  },
   "packages/crawler/browser-fetch-v2.js": {
     "complexity": {
       "count": 1

@@ -31,7 +31,12 @@ async function deepseek(prompt, options) {
     thinking: { type: String(process.env.DEEPSEEK_THINKING || "disabled").toLowerCase() === "enabled" ? "enabled" : "disabled" },
     temperature: 0
   }, options);
-  return parsed("deepseek", data, data.body?.choices?.[0]?.message?.content, data.body?.usage, data.body?.model || process.env.DEEPSEEK_MODEL || "deepseek-v4-flash", process.env.DEEPSEEK_MODEL_RELEASE || "unrecorded");
+  return parsed("deepseek", data, {
+    text: data.body?.choices?.[0]?.message?.content,
+    usage: data.body?.usage,
+    model: data.body?.model || process.env.DEEPSEEK_MODEL || "deepseek-v4-flash",
+    modelRelease: process.env.DEEPSEEK_MODEL_RELEASE || "unrecorded"
+  });
 }
 
 async function openai(prompt, options) {
@@ -43,7 +48,12 @@ async function openai(prompt, options) {
     text: { format: { type: "json_object" } }, reasoning: { effort: "none" }, max_output_tokens: options.maxTokens || 4096, store: false
   }, options);
   const text = data.body?.output?.flatMap((item) => item?.content || []).find((item) => item?.type === "output_text")?.text;
-  return parsed("openai", data, text, { input_tokens: data.body?.usage?.input_tokens, output_tokens: data.body?.usage?.output_tokens, total_tokens: data.body?.usage?.total_tokens }, data.body?.model || process.env.OPENAI_MODEL || "gpt-6-luna", null);
+  return parsed("openai", data, {
+    text,
+    usage: { input_tokens: data.body?.usage?.input_tokens, output_tokens: data.body?.usage?.output_tokens, total_tokens: data.body?.usage?.total_tokens },
+    model: data.body?.model || process.env.OPENAI_MODEL || "gpt-6-luna",
+    modelRelease: null
+  });
 }
 
 async function gemini(prompt, options) {
@@ -55,7 +65,12 @@ async function gemini(prompt, options) {
   }, options);
   const text = (data.body?.candidates?.[0]?.content?.parts || []).map((part) => part.text || "").join("");
   const usage = data.body?.usageMetadata || {};
-  return parsed("gemini", data, text, { input_tokens: usage.promptTokenCount, output_tokens: usage.candidatesTokenCount, total_tokens: usage.totalTokenCount }, process.env.GEMINI_MODEL || "gemini-3.1-flash-lite", null);
+  return parsed("gemini", data, {
+    text,
+    usage: { input_tokens: usage.promptTokenCount, output_tokens: usage.candidatesTokenCount, total_tokens: usage.totalTokenCount },
+    model: process.env.GEMINI_MODEL || "gemini-3.1-flash-lite",
+    modelRelease: null
+  });
 }
 
 async function request(provider, url, headers, body, options) {
@@ -71,7 +86,14 @@ async function request(provider, url, headers, body, options) {
   } finally { clearTimeout(timer); }
 }
 
-function parsed(provider, response, text, usage = {}, model, modelRelease) {
+/**
+ * Turns what a provider caller read out of its reply (the JSON text, the raw usage counters and
+ * the model identity) into the common result, and records the usage of a reply that parsed.
+ * @param {string} provider
+ * @param {{ latencyMs: number }} response
+ * @param {{ text: unknown, usage?: Record<string, any>, model: string, modelRelease: string | null }} reply
+ */
+function parsed(provider, response, { text, usage = {}, model, modelRelease }) {
   let json; try { json = JSON.parse(String(text || "").trim().replace(/^```json\s*/i, "").replace(/```$/i, "")); } catch { throw new AppError(`${provider} did not return valid JSON`, { statusCode: 502, stage: `${provider}_json`, retryable: true }); }
   const normalizedUsage = { inputTokens: Number(usage.prompt_tokens || usage.input_tokens) || 0, outputTokens: Number(usage.completion_tokens || usage.output_tokens) || 0, totalTokens: Number(usage.total_tokens) || 0 };
   recordAiUsage({ provider, model, operation: "structured_analysis", status: "success", ...normalizedUsage, latencyMs: response.latencyMs });
