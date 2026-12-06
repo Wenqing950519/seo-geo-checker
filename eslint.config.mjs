@@ -13,7 +13,8 @@ const mechanical = {
   'no-useless-catch': 'error',
   'no-empty': ['error', { allowEmptyCatch: false }],
   'no-warning-comments': ['error', { terms: ['todo', 'fixme', 'hack', 'xxx'], location: 'anywhere' }],
-  'no-alert': 'error',
+  // alert() 幾乎都是除錯遺留；confirm() 與 prompt() 是刻意的互動（例如刪除前的確認），不擋。
+  'no-restricted-globals': ['error', { name: 'alert', message: '不要留下 alert()；需要提示就用頁面上的元件。' }],
   'no-var': 'error',
   'prefer-const': 'error',
   eqeqeq: ['error', 'always', { null: 'ignore' }],
