@@ -164,12 +164,26 @@ function citation(valid, platformRoot) {
   return { flag: officialProbes * 2 >= n ? "yes" : officialProbes > 0 ? "part" : "no", ...base };
 }
 
-function accuracy(probe, truth = {}) {
-  const truthSummary = {
+// The site facts the answer is checked against, reported beside the verdict.
+function summarizeTruth(truth) {
+  return {
     phone: truth?.phone || null,
     address: truth?.address || null,
     hours: truth?.hours || null
   };
+}
+
+// One verdict for the judged fields: any mismatch wins, then any match, then whether the site
+// itself had nothing to check against.
+function accuracyFlag(judged) {
+  return judged.includes("mismatch") ? "mismatch"
+    : judged.includes("correct") ? "correct"
+      : judged.every((value) => value === "unverifiable") ? "unverifiable"
+        : "not_provided";
+}
+
+function accuracy(probe, truth = {}) {
+  const truthSummary = summarizeTruth(truth);
   if (!probe) return { flag: "unknown", reason: "no_fact_question", fields: unknownFields(), truth: truthSummary, claimed: null };
   if (probe.answerStatus !== "answered") return { flag: "unknown", reason: `fact_${probe.answerStatus}`, fields: unknownFields(), truth: truthSummary, claimed: null };
   const claimed = parseFactAnswer(probe.answer);
@@ -178,11 +192,7 @@ function accuracy(probe, truth = {}) {
     address: judgeFact("address", truth?.address?.values || truth?.address?.value, claimed.address),
     hours: "not_judged"
   };
-  const judged = [fields.phone, fields.address];
-  const flag = judged.includes("mismatch") ? "mismatch"
-    : judged.includes("correct") ? "correct"
-      : judged.every((value) => value === "unverifiable") ? "unverifiable"
-        : "not_provided";
+  const flag = accuracyFlag([fields.phone, fields.address]);
   return { flag, fields, truth: truthSummary, claimed: { phone: claimed.phone, address: claimed.address } };
 }
 
@@ -202,12 +212,9 @@ function unknownFields() {
   return { phone: "unknown", address: "unknown", hours: "not_judged" };
 }
 
-// Exposure-funnel composite score (0-100) over the four MCAC dimensions:
-// Mention (35) -> Citation (25) -> Accuracy (20) -> Conversion (20).
-// A missing dimension withholds the overview. Within Mention and Citation the
-// denominator is the number of valid answers for that dimension.
-function computeMcacScore(mcac = {}) {
-  const m = mcac?.mention || {};
+// Mention (35): the share of valid discovery answers that name the brand, plus a bonus for the
+// best rank it reached.
+function scoreMention(m) {
   let mentionScore;
   if (m.flag === "unknown" || !m.n || m.hits === null || m.hits === undefined) {
     mentionScore = { status: "unknown", points: null, max: 35 };
@@ -227,8 +234,11 @@ function computeMcacScore(mcac = {}) {
     }
     mentionScore = { status: "measured", points: Math.min(35, Math.round((base + rankBonus) * 10) / 10), max: 35 };
   }
+  return mentionScore;
+}
 
-  const c = mcac?.citation || {};
+// Citation (25): stepped by the share of valid answers that list the official site.
+function scoreCitation(c) {
   let citationScore;
   if (c.flag === "unknown" || !c.n || c.official_probes === null || c.official_probes === undefined) {
     citationScore = { status: "unknown", points: null, max: 25 };
@@ -238,8 +248,11 @@ function computeMcacScore(mcac = {}) {
     const points = official === 0 ? 0 : (official / n >= 0.75 ? 25 : (official * 2 >= n ? 22 : 14));
     citationScore = { status: "measured", points, max: 25 };
   }
+  return citationScore;
+}
 
-  const a = mcac?.accuracy || {};
+// Accuracy (20): phone and address are worth ten each; when only one could be judged, it counts double.
+function scoreAccuracy(a) {
   let accuracyScore;
   if (a.flag === "unknown") {
     accuracyScore = { status: "unknown", points: null, max: 20 };
@@ -258,8 +271,11 @@ function computeMcacScore(mcac = {}) {
       accuracyScore = { status: "measured", points: pScore + aScore, max: 20 };
     }
   }
+  return accuracyScore;
+}
 
-  const v = mcac?.conversion || {};
+// Conversion (20): a usable entry, more for an official one and for two or more kinds.
+function scoreConversion(v) {
   let conversionScore;
   if (v.flag === "unknown") {
     conversionScore = { status: "unknown", points: null, max: 20 };
@@ -271,12 +287,19 @@ function computeMcacScore(mcac = {}) {
     if (Array.isArray(v.entries) && v.entries.length >= 2) pts += 3;
     conversionScore = { status: "measured", points: Math.min(20, pts), max: 20 };
   }
+  return conversionScore;
+}
 
+// Exposure-funnel composite score (0-100) over the four MCAC dimensions:
+// Mention (35) -> Citation (25) -> Accuracy (20) -> Conversion (20).
+// A missing dimension withholds the overview. Within Mention and Citation the
+// denominator is the number of valid answers for that dimension.
+function computeMcacScore(mcac = {}) {
   const breakdown = {
-    mention: mentionScore,
-    citation: citationScore,
-    accuracy: accuracyScore,
-    conversion: conversionScore
+    mention: scoreMention(mcac?.mention || {}),
+    citation: scoreCitation(mcac?.citation || {}),
+    accuracy: scoreAccuracy(mcac?.accuracy || {}),
+    conversion: scoreConversion(mcac?.conversion || {})
   };
   const valid = Object.values(breakdown).filter((item) => item.status !== "unknown");
   const validMax = valid.reduce((sum, item) => sum + item.max, 0);
