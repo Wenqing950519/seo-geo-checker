@@ -51,11 +51,6 @@
       "count": 2
     }
   },
-  "packages/geo-core/scoring/scoring-v2-core.js": {
-    "complexity": {
-      "count": 2
-    }
-  },
   "services/api/application/mcac-measurement.js": {
     "complexity": {
       "count": 1
