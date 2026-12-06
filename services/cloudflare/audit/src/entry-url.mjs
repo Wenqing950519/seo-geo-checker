@@ -58,53 +58,68 @@ export function entryCandidates(siteUrl) {
   return [...new Set(candidates)];
 }
 
-// Finds the entry that answers 2xx, following each candidate's redirects hop by hop with the
-// SSRF guard applied to every target. When nothing answers, the normalized input stays the
-// target, so the container's own fallback chain runs as before.
+// Names a failed probe fetch for the attempts log: a timeout, or the error's code or name.
+function probeFailureLabel(error) {
+  return String(error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : error?.code || error?.name || "error");
+}
+
+// Follows one candidate's redirects hop by hop with the SSRF guard applied to every target.
+// Resolves to the 2xx target, or null when the candidate is blocked, loops, fails to answer,
+// ends on another status or runs out of hops. Every hop is appended to attempts.
+async function followCandidate(candidate, attempts, probe) {
+  // fetchImpl is called as a plain function, never as a method: the platform fetch rejects a foreign receiver.
+  const { fetchImpl, timeoutMs, maxHops } = probe;
+  let current = candidate;
+  const seen = new Set();
+  for (let hop = 0; hop < maxHops; hop += 1) {
+    let target;
+    try { target = assertPublicHttpUrl(current); } catch {
+      attempts.push(`${current} blocked`);
+      return null;
+    }
+    if (seen.has(target.href)) { attempts.push(`${current} loop`); return null; }
+    seen.add(target.href);
+    let response;
+    try {
+      response = await fetchImpl(target.href, {
+        method: "GET",
+        headers: PROBE_HEADERS,
+        redirect: "manual",
+        signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(timeoutMs) : undefined
+      });
+    } catch (error) {
+      attempts.push(`${current} ${probeFailureLabel(error)}`);
+      return null;
+    }
+    try { await response.body?.cancel(); } catch { /* the body is not needed */ }
+    const status = Number(response.status);
+    if (status >= 200 && status < 300) {
+      target.hash = "";
+      attempts.push(`${current} ${status}`);
+      return target.toString();
+    }
+    const location = response.headers?.get?.("location");
+    if (status >= 300 && status < 400 && location) {
+      attempts.push(`${current} ${status}`);
+      try { current = new URL(location, target).toString(); } catch { attempts.push(`${location} invalid`); return null; }
+      continue;
+    }
+    attempts.push(`${current} ${status}`);
+    return null;
+  }
+  return null;
+}
+
+// Finds the entry that answers 2xx, trying each candidate in order. When nothing answers, the
+// normalized input stays the target, so the container's own fallback chain runs as before.
 export async function resolveEntryUrl(siteUrl, options = {}) {
   const fetchImpl = options.fetch || globalThis.fetch;
   const timeoutMs = Number(options.timeoutMs || 6000);
   const maxHops = Number(options.maxHops || 5);
   const attempts = [];
   for (const candidate of entryCandidates(siteUrl)) {
-    let current = candidate;
-    const seen = new Set();
-    for (let hop = 0; hop < maxHops; hop += 1) {
-      let target;
-      try { target = assertPublicHttpUrl(current); } catch {
-        attempts.push(`${current} blocked`);
-        break;
-      }
-      if (seen.has(target.href)) { attempts.push(`${current} loop`); break; }
-      seen.add(target.href);
-      let response;
-      try {
-        response = await fetchImpl(target.href, {
-          method: "GET",
-          headers: PROBE_HEADERS,
-          redirect: "manual",
-          signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(timeoutMs) : undefined
-        });
-      } catch (error) {
-        attempts.push(`${current} ${String(error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : error?.code || error?.name || "error")}`);
-        break;
-      }
-      try { await response.body?.cancel(); } catch { /* the body is not needed */ }
-      const status = Number(response.status);
-      if (status >= 200 && status < 300) {
-        target.hash = "";
-        attempts.push(`${current} ${status}`);
-        return { url: target.toString(), reachable: true, attempts };
-      }
-      const location = response.headers?.get?.("location");
-      if (status >= 300 && status < 400 && location) {
-        attempts.push(`${current} ${status}`);
-        try { current = new URL(location, target).toString(); } catch { attempts.push(`${location} invalid`); break; }
-        continue;
-      }
-      attempts.push(`${current} ${status}`);
-      break;
-    }
+    const url = await followCandidate(candidate, attempts, { fetchImpl, timeoutMs, maxHops });
+    if (url !== null) return { url, reachable: true, attempts };
   }
   return { url: siteUrl, reachable: false, attempts };
 }
