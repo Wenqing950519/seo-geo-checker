@@ -76,4 +76,4 @@ function round(value) {
   return Math.round((value + Number.EPSILON) * 100_000_000) / 100_000_000;
 }
 
-module.exports = { LIST_PRICES_USD, PRICING_VERSION, estimateProviderCost };
+module.exports = { estimateProviderCost };

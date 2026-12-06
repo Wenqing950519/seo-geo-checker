@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
 import { assertPublicHttpUrl, isPrivateIp } from "../../../../packages/shared/public-url.js";
 
-export const GATEWAY_HOST = "geocheck-egress.internal";
+const GATEWAY_HOST = "geocheck-egress.internal";
 export const EGRESS_MODE = "cloudflare-gateway-v1";
 export const PROVIDER_PLACEHOLDER = "managed-by-egress";
 const PAGE_BYTES = 2 * 1024 * 1024;
@@ -11,7 +11,7 @@ const PROVIDER_ROUTES = {
   "generativelanguage.googleapis.com": { paths: ["/v1beta/interactions"], secret: "GEMINI_API_KEY" }
 };
 
-export async function readBoundedBytes(message, maxBytes) {
+async function readBoundedBytes(message, maxBytes) {
   if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0) throw new Error("egress_invalid_byte_limit");
   if (Number(message.headers.get("content-length")) > maxBytes) {
     await message.body?.cancel();
