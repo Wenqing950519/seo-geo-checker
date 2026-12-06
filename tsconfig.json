@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "maxNodeModuleJsDepth": 0
+  },
+  "include": [
+    "packages/**/*.js",
+    "packages/**/*.mjs",
+    "packages/**/*.cjs",
+    "services/api/**/*.js",
+    "services/cloudflare/audit/src/**/*.js",
+    "services/cloudflare/audit/src/**/*.mjs",
+    "services/cloudflare/audit/src/**/*.cjs",
+    "services/cloudflare/pages/**/*.mjs",
+    "apps/web/report/**/*.js",
+    "scripts/**/*.js",
+    "scripts/**/*.mjs",
+    "scripts/**/*.cjs"
+  ],
+  "exclude": ["node_modules", "dist", "research", "apps/web/app", "services/cloudflare/dashboard"]
+}

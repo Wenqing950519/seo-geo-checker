@@ -32,9 +32,11 @@
 
 ```bash
 npm.cmd test
+npm.cmd run typecheck
+npm.cmd run test:coverage
 ```
 
-- 執行相關測試、型別檢查與 lint
+- 執行相關測試、型別檢查與 lint。型別檢查只擋新增的錯誤，不得為了通過而放寬 `scripts/quality/typecheck-baseline.json` 或調低 `scripts/quality/coverage.cjs` 的下限
 - 說明**未能執行**的驗證（例如需要 API key 或實站的部分）
 - 提供變更摘要、風險、人工驗收步驟
 - **測試失敗時不得宣稱完成**
