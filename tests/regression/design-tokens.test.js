@@ -13,7 +13,6 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
 const publicDir = path.join(root, "apps", "web", "public");
-const appDir = path.join(root, "apps", "web", "app");
 const read = (p) => fs.readFileSync(p, "utf8");
 
 const tokens = read(path.join(publicDir, "assets", "tokens.css"));
@@ -101,42 +100,6 @@ for (const page of pages) {
   // The old teal literals that survived the last migration.
   assert.doesNotMatch(html, /rgba\(0,\s*184,\s*169|#10B29A|#00B8A9|#2CE0CF/i,
     `${page} still carries a raw teal literal`);
-}
-
-// The Track shell ships from its own build output and cannot link the shared
-// file, so its copy of the brand values is checked against it instead.
-const appCss = read(path.join(appDir, "app.css"));
-assert.doesNotMatch(appCss, /--gc-mint/, "app.css must use the role names, not --gc-mint");
-for (const [local, shared] of [
-  ["--gc-accent", "--ls-accent-surface"],
-  ["--gc-accent-on-light", "--ls-accent-on-light"],
-  ["--gc-accent-on-dark", "--ls-accent-on-dark"],
-  ["--gc-accent-tint", "--ls-accent-tint"],
-  ["--gc-navy", "--ls-navy"],
-  ["--gc-engine-openai", "--ls-engine-openai"],
-  ["--gc-engine-gemini", "--ls-engine-gemini"],
-  ["--gc-engine-anthropic", "--ls-engine-anthropic"],
-  ["--gc-engine-perplexity", "--ls-engine-perplexity"],
-  ["--gc-success", "--ls-success"],
-  ["--gc-warning", "--ls-warning"],
-  ["--gc-danger", "--ls-danger"],
-  ["--gc-unknown", "--ls-unknown"]
-]) {
-  assert.equal(
-    value(local, appCss, "app.css").toUpperCase(),
-    value(shared).toUpperCase(),
-    `app.css ${local} has drifted from ${shared} in assets/tokens.css`
-  );
-}
-
-// No module may reintroduce the hue names or the teal literals either.
-const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
-for (const file of walk(appDir).filter((f) => /\.(css|js)$/.test(f))) {
-  const text = read(file);
-  const rel = path.relative(root, file);
-  assert.doesNotMatch(text, /--gc-mint/, `${rel} must use the role names, not --gc-mint`);
-  assert.doesNotMatch(text, /rgba\(0,\s*184,\s*169/, `${rel} still carries a raw teal literal`);
 }
 
 console.log("design token ownership and contrast tests passed");

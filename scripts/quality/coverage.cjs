@@ -26,15 +26,7 @@ const EXCLUDE = [
   "tests/**",
   "node_modules/**",
   "research/**",
-  ".agents/**",
-  // Paused Dashboard (D-051): not maintained, so it neither helps nor hurts the floor.
-  "apps/web/app/**",
-  "**/*dashboard*",
-  "**/*dashboard*/**",
-  "services/api/google-oauth-http.js",
-  "services/api/google-search-console-client.js",
-  "services/api/payments/newebpay-periodic.js",
-  "services/api/application/internal-measurement-client.js"
+  ".agents/**"
 ];
 
 /**

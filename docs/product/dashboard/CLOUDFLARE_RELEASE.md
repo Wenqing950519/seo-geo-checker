@@ -6,6 +6,8 @@ last_updated: 2026-09-10
 status: deployed 2026-09-10 — admission still closed
 ---
 
+> **已退役（2026-12-06，[D-054](../../DECISION_LOG.md)）**：Dashboard 程式已自本 repo 移除，本文件僅供追溯，不是現行規格或可執行的操作手冊。最後包含相關程式的提交是 `63b29dd`。
+
 # Product A Dashboard：Cloudflare 部署待辦手冊
 
 > ✅ **第 1–6 節已於 2026-09-10 由使用者執行完成**（見 §8 實測紀錄）。
