@@ -257,6 +257,8 @@ const { KNOWN_REDIRECTORS } = require("../../packages/crawler/citation-resolve.j
   assert.deepEqual([website.target, website.official], ["https://www.example-noodle.tw/", true], "the action shows and credits where the redirect leads");
   assert.equal(groundedResult.evaluation.conversion.official_entry, true);
 
+  await measurementEdgeCases(deps, result);
+
   // ---------------------------------------------------------------------------
   // 3. Report: method mcac, no blended score, no AI Trust Index
   // ---------------------------------------------------------------------------
@@ -498,3 +500,117 @@ const { KNOWN_REDIRECTORS } = require("../../packages/crawler/citation-resolve.j
   console.error(error);
   process.exit(1);
 });
+
+// What each stage of the measurement does when its input is missing or fails. `deps` builds the
+// stubbed options used above; `baseline` is the first run's result.
+async function measurementEdgeCases(deps, baseline) {
+  const site = "https://example-noodle.tw/";
+  const answered = (id, type, query, attempts) => ({ id, type, query, status: "answered", attempts });
+
+  // The shape of a full result: its keys in order, and the parts that summarise the run.
+  assert.deepEqual(Object.keys(baseline), ["method", "methodVersion", "pipelineVersion", "limited", "siteUrl", "finalUrl", "engine", "planner", "entity", "truth", "probes",
+    "evaluation", "siteType", "homepage", "technical", "representativePages", "signals", "siteReadiness", "usage", "latencyMs"]);
+  assert.deepEqual([baseline.method, baseline.methodVersion, baseline.pipelineVersion, baseline.limited, baseline.siteUrl, baseline.finalUrl], ["mcac", "0.2.0", `${MCAC_PIPELINE_VERSION}-perplexity`, false, site, site]);
+  assert.deepEqual(baseline.engine, { id: "perplexity", profileId: "perplexity-sonar", model: "sonar" }, "no answer reported a model, so the client's own is shown");
+  assert.deepEqual({ ...baseline.planner, version: "" }, { provider: "deepseek", status: "ready", model: "deepseek-v4-flash", version: "", error: null });
+  assert.deepEqual([baseline.entity.name, baseline.entity.location, baseline.entity.terms.includes("範例牛肉麵")], ["範例牛肉麵", "台北", true]);
+  assert.deepEqual(baseline.probes, [
+    answered("d1", "discovery", "台北市有哪些值得專程吃的牛肉麵店？", 2),
+    answered("d2", "discovery", "台北有哪些牛肉麵老店推薦？", 1),
+    answered("f1", "fact", "台北「範例牛肉麵」地址與電話", 1),
+    answered("a1", "action", "台北「範例牛肉麵」可執行的下一步", 1)
+  ]);
+  assert.deepEqual(baseline.usage, { engine_calls: 5, estimated_usd: 0.024 });
+  assert.deepEqual(baseline.truth.pages, [site]);
+  assert.deepEqual([baseline.siteType, typeof baseline.siteReadiness.score, baseline.representativePages.length, typeof baseline.latencyMs], ["organization", "number", 1, "number"]);
+
+  // An error that is not an unreadable-site stage is the caller's, unchanged.
+  const crash = Object.assign(new Error("resolver exploded"), { stage: "dns_internal" });
+  await assert.rejects(() => measureMcacSite(site, deps({ fetchHomepage: async () => { throw crash; } }).options), (error) => error === crash);
+
+  // A homepage marked blocked is an unreadable site: the limited result, nothing asked.
+  const blockedFlag = deps({ fetchHomepage: async (url) => ({ url, fetchBlocked: true }) });
+  const limited = await measureMcacSite(site, blockedFlag.options);
+  assert.equal(blockedFlag.log.attempts, 0);
+  assert.deepEqual(Object.keys(limited), ["method", "methodVersion", "pipelineVersion", "limited", "limitedReason", "siteUrl", "finalUrl", "engine", "planner", "entity", "truth", "probes",
+    "evaluation", "siteType", "homepage", "technical", "representativePages", "signals", "siteReadiness", "usage", "latencyMs"]);
+  assert.deepEqual({ ...limited, evaluation: null, latencyMs: 0, planner: { ...limited.planner, version: "" } }, {
+    method: "mcac", methodVersion: "0.2.0", pipelineVersion: `${MCAC_PIPELINE_VERSION}-perplexity`, limited: true, limitedReason: "fetch_homepage", siteUrl: site, finalUrl: site,
+    engine: { id: "perplexity", profileId: "perplexity-sonar", model: null }, planner: { provider: "deepseek", status: "skipped", model: null, version: "", error: null },
+    entity: { name: null, location: null, terms: [] }, truth: { phone: null, address: null, hours: null }, probes: [], evaluation: null, siteType: null, homepage: null, technical: null,
+    representativePages: [], signals: null, siteReadiness: null, usage: { engine_calls: 0, estimated_usd: 0 }, latencyMs: 0
+  });
+  assert.deepEqual([limited.evaluation.score.status, limited.evaluation.total], ["unknown", null]);
+  const odd = await measureMcacSite(site, deps({ fetchHomepage: async () => { throw Object.assign(new Error("x"), { stage: "crawl_quality" }); } }).options);
+  assert.equal(odd.limitedReason, "crawl_quality");
+
+  // A homepage the caller already has is used as is; the fetcher is not called.
+  let fetches = 0;
+  const supplied = deps({ fetchHomepage: async () => { fetches += 1; throw new Error("must not fetch"); } });
+  const given = { url: site, finalUrl: "https://www.example-noodle.tw/zh-tw/", html: "<title>範例牛肉麵</title>", text: "範例牛肉麵", metadata: { title: "範例牛肉麵" } };
+  const suppliedResult = await measureMcacSite(site, { ...supplied.options, homepage: given });
+  assert.deepEqual([fetches, suppliedResult.finalUrl, suppliedResult.homepage === given, suppliedResult.truth.pages], [0, "https://www.example-noodle.tw/zh-tw/", true, ["https://www.example-noodle.tw/zh-tw/"]]);
+
+  // Site readiness and the technical read are best effort: their failures leave gaps, not errors.
+  const fragile = deps({ fetchTechnicalSignals: async () => { throw new Error("robots timeout"); }, fetchRepresentativePages: async () => null, resolveCitations: async () => { throw new Error("resolver down"); } });
+  const fragileResult = await measureMcacSite(site, fragile.options);
+  assert.deepEqual([fragileResult.technical, fragileResult.representativePages, fragileResult.limited, fragileResult.evaluation.mention.flag], [{}, [], false, "yes"]);
+  assert.equal(typeof fragileResult.siteReadiness.score, "number");
+
+  // The planner's verdict is reported as given; without a ready plan only the named questions run.
+  const undecided = await measureMcacSite(site, deps({ queryPlanner: async () => ({ status: "invalid", model: "deepseek-v4-flash", entity_name: "unknown", geography: ["台灣", "unknown"] }) }).options);
+  assert.deepEqual({ ...undecided.planner, version: "" }, { provider: "deepseek", status: "invalid", model: "deepseek-v4-flash", version: "", error: null });
+  assert.deepEqual([undecided.probes.map((probe) => probe.id), undecided.entity.name, undecided.entity.location], [["f1", "a1"], "範例牛肉麵", "大安區"], "the page's own name and locality stand in");
+  const silent = await measureMcacSite(site, deps({ queryPlanner: async () => null }).options);
+  assert.deepEqual({ ...silent.planner, version: "" }, { provider: "deepseek", status: "unknown", model: null, version: "", error: null });
+  const down = await measureMcacSite(site, deps({ queryPlanner: async () => { throw Object.assign(new Error("deepseek down"), { code: "bad code!" }); } }).options);
+  assert.deepEqual({ ...down.planner, version: "" }, { provider: "deepseek", status: "unavailable", model: null, version: "", error: "mcac_question_failed" });
+
+  // A brand name that is only the domain cannot be asked about by name: discovery still runs.
+  const domainOnly = deps({
+    fetchHomepage: async (url) => ({ url, finalUrl: url, html: "<html><head><title>noodle.tw 官方網站</title></head><body></body></html>", text: "", metadata: { title: "noodle.tw 官方網站" }, internalLinks: [], statusCode: 200 }),
+    queryPlanner: async () => ({ status: "ready", entity_name: "unknown", queryPlan: { queries: [{ text: "台北牛肉麵推薦？", intent: "recommendation" }] } })
+  });
+  const domainOnlyResult = await measureMcacSite("https://www.noodle.tw/", domainOnly.options);
+  assert.deepEqual([domainOnlyResult.probes.map((probe) => probe.type), domainOnlyResult.entity.name, domainOnlyResult.entity.location], [["discovery"], "noodle.tw 官方網站", "台灣"]);
+
+  // With nothing to ask, no engine client is needed and every finding is unknown.
+  const nothing = deps({
+    fetchHomepage: async (url) => ({ url, finalUrl: url, html: "<html></html>", text: "", metadata: {}, statusCode: 200 }),
+    queryPlanner: async () => ({ status: "invalid" }), engineClient: undefined, engineName: "gemini"
+  });
+  const nothingResult = await measureMcacSite(site, nothing.options);
+  assert.deepEqual([nothingResult.probes, nothingResult.engine, nothingResult.entity, nothingResult.usage, nothingResult.evaluation.score.status],
+    [[], { id: "gemini", profileId: "google-web", model: null }, { name: null, location: "台灣", terms: nothingResult.entity.terms }, { engine_calls: 0, estimated_usd: 0 }, "unknown"]);
+
+  // Failures: a final error is not retried, a retryable one is retried once, and each failed
+  // question keeps a safe error code. Costs add up from whichever figure the engine reports.
+  const prices = [{ provider_reported_usd: 0.0051234 }, { estimated_usd: 0.002 }, { estimated_max_usd: 0.0000004 }, { estimated_usd: "0.5" }];
+  let asked = 0;
+  const costly = deps({ engineClient: { id: "perplexity", profileId: "perplexity-sonar", model: null, ask: async (prompt) => {
+    asked += 1;
+    if (/ADDRESS:/.test(prompt)) throw Object.assign(new Error("refused"), { code: "provider_bad_request" });
+    if (/ACTION:/.test(prompt)) throw Object.assign(new Error("slow"), { stage: "provider timeout", retryable: true });
+    return { answer: "1. 範例牛肉麵", citations: ["https://example-noodle.tw/"], model: "sonar-reported", cost: prices[asked - 1] };
+  } } });
+  const costlyResult = await measureMcacSite(site, costly.options);
+  assert.equal(asked, 5, "two answers, one final failure, one failure retried once");
+  assert.deepEqual(costlyResult.probes.map((probe) => [probe.id, probe.status, probe.attempts]), [["d1", "answered", 1], ["d2", "answered", 1], ["f1", "failed", 1], ["a1", "failed", 2]]);
+  assert.deepEqual(costlyResult.evaluation.probes.map((probe) => [probe.answerStatus, probe.error]), [["answered", null], ["answered", null], ["failed", { code: "provider_bad_request" }], ["failed", { code: "mcac_question_failed" }]]);
+  assert.deepEqual([costlyResult.usage, costlyResult.engine.model], [{ engine_calls: 5, estimated_usd: 0.007123 }, "sonar-reported"]);
+
+  // Pacing: 800 ms between questions and 1.5 s before a retry unless the caller sets them.
+  const realSetTimeout = global.setTimeout;
+  const waits = [];
+  global.setTimeout = (callback, ms, ...args) => { waits.push(ms); return realSetTimeout(callback, 0, ...args); };
+  try {
+    const paced = deps({ pacingMs: undefined, retryDelayMs: undefined });
+    await measureMcacSite(site, paced.options);
+    assert.deepEqual(waits, [1500, 800, 800, 800], "the retried first question waits 1.5 s, then each later question waits 800 ms");
+    waits.length = 0;
+    await measureMcacSite(site, deps({ pacingMs: 120, retryDelayMs: 0 }).options);
+    assert.deepEqual(waits, [120, 120, 120]);
+  } finally {
+    global.setTimeout = realSetTimeout;
+  }
+}
