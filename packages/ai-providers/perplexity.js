@@ -59,7 +59,7 @@ async function searchPerplexity(query, options = {}) {
   recordAiUsage({ provider: "perplexity", model: config.model, operation: options.operation || "web_search", status: "error", latencyMs: Date.now() - started, errorStage: lastError?.stage });
   throw lastError;
 }
-async function getPerplexityGeoEvidence({ siteUrl, title, description, siteType, text, queryPlan = null }) {
+async function getPerplexityGeoEvidence({ siteUrl, title, queryPlan = null }) {
   if (!isPerplexityConfigured()) {
     return { enabled: false, provider: "perplexity", reason: "PERPLEXITY_API_KEY is not configured", authority: { enabled: false }, discovery: [] };
   }

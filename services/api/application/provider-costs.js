@@ -35,7 +35,6 @@ function estimateProviderCost(profileId, usage = {}) {
   const searchCost = searchRequests == null ? null : searchRequests * price.searchPerRequest;
   const listMinimum = tokenMinimum == null || searchCost == null ? null : tokenMinimum + (price.searchAllowanceUnknown ? 0 : searchCost);
   const listMaximum = tokenMaximum == null || searchCost == null ? null : tokenMaximum + searchCost;
-  const listTotal = listMinimum != null && listMaximum != null && listMinimum === listMaximum ? listMaximum : null;
 
   if (reported != null) {
     return {

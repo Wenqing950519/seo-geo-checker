@@ -94,7 +94,7 @@ function rejected(status = 403) {
 }
 
 // Known host handlers run first; every other intercepted destination is denied locally.
-export function denyOutbound(_request) {
+export function denyOutbound() {
   return rejected();
 }
 

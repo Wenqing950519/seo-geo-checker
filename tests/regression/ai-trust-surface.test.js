@@ -9,7 +9,7 @@ const server = fs.readFileSync(path.join(root, "services/api/server.js"), "utf8"
 const home = fs.readFileSync(path.join(root, "apps/web/public/home.html"), "utf8");
 function realLiteReportSection(source) {
   const start = source.indexOf("function realLiteReportHtml(report) {");
-  const end = source.indexOf("function reportTopNavHtml() {");
+  const end = source.indexOf("function reportTrackingHtml(reportId) {");
   return source.slice(start, end);
 }
 

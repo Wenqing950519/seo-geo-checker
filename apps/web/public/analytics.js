@@ -73,7 +73,7 @@
     });
 
     const storedRaw = storageGet(env.sessionStorage, ATTRIBUTION_KEY);
-    let stored = null;
+    let stored;
     try { stored = storedRaw ? JSON.parse(storedRaw) : null; } catch { stored = null; }
     if (!hasUtm && stored) return stored;
 
