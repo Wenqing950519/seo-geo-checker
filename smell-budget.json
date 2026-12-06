@@ -5,7 +5,7 @@
     "knip"
   ],
   "suppressions": {
-    "complexity": 9,
+    "complexity": 8,
     "max-lines-per-function": 3,
     "max-depth": 1
   },

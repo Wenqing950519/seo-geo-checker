@@ -29,6 +29,24 @@ function validUrl(value) {
   return assertPublicHttpUrl(String(value || "")).toString();
 }
 
+function auditOptions(body, homepage) {
+  return {
+    customQueries: Array.isArray(body.custom_queries) ? body.custom_queries : null,
+    reportId: typeof body.report_id === "string" ? body.report_id : undefined,
+    // What the user typed, when the Worker's entry probe sent a different URL to measure.
+    requestedUrl: typeof body.requested_url === "string" ? validUrl(body.requested_url) : undefined,
+    ...(homepage ? { homepage } : {})
+  };
+}
+
+// The bounded code, message and stage of whatever a request threw.
+function describeError(error) {
+  const code = String(error?.code || error?.stage || "audit_failed").slice(0, 120);
+  const message = String(error?.message || "").slice(0, 240);
+  const stage = error?.stage ? String(error.stage).slice(0, 120) : null;
+  return { code, message, stage };
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && req.url === "/healthz") return sendJson(res, 200, { ok: true });
@@ -39,13 +57,7 @@ const server = http.createServer(async (req, res) => {
       const homepage = body.browser_html
         ? createHomepageFromHtml(body.browser_html, url, { fetchMethod: "browser-run" })
         : null;
-      const report = await runRealLiteAudit(url, {
-        customQueries: Array.isArray(body.custom_queries) ? body.custom_queries : null,
-        reportId: typeof body.report_id === "string" ? body.report_id : undefined,
-        // What the user typed, when the Worker's entry probe sent a different URL to measure.
-        requestedUrl: typeof body.requested_url === "string" ? validUrl(body.requested_url) : undefined,
-        ...(homepage ? { homepage } : {})
-      });
+      const report = await runRealLiteAudit(url, auditOptions(body, homepage));
       return sendJson(res, 200, { report, crawl_path: homepage ? "browser_run" : "container_fallback" });
     }
     if (req.url === "/render") {
@@ -63,9 +75,7 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     // The Worker stores this body with the failed job (failure.mjs), so the message and stage
     // travel with the code instead of ending as a bare `audit_failed` in D1.
-    const code = String(error?.code || error?.stage || "audit_failed").slice(0, 120);
-    const message = String(error?.message || "").slice(0, 240);
-    const stage = error?.stage ? String(error.stage).slice(0, 120) : null;
+    const { code, message, stage } = describeError(error);
     console.error(JSON.stringify({ event: "audit_container_error", code, stage, message }));
     return sendJson(res, error?.code === "request_too_large" ? 413 : 502, { error: code, message, stage });
   }
