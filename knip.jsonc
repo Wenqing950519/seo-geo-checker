@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    // package.json 的 test 指令逐一列出測試檔，覆蓋率腳本則掃描同一個命名規則。
+    "tests/**/*.test.{js,mjs,cjs}",
+    // Worker、容器與 Pages 的入口寫在 services/ 底下的 wrangler.jsonc、Dockerfile 與建置腳本，knip 讀不到。
+    "services/cloudflare/audit/src/worker.js",
+    "services/cloudflare/audit/container-server.cjs",
+    "services/cloudflare/pages/worker.mjs",
+    // 人工執行的維護與離線重算工具（含 scripts/quality 的型別與覆蓋率門檻）。
+    "scripts/**/*.{js,mjs,cjs}",
+    // 首頁以 <script src="/analytics.js"> 載入。
+    "apps/web/public/analytics.js",
+    // mock-api/ 是 AGENTS.md 與 mock-api/README.md 明文保留的相容入口：舊的啟動指令與研究 CLI 仍從這裡匯入。
+    "mock-api/**/*.{js,mjs}",
+    // MCAC 離線核心另以 MIT 發行（release-files.txt），各模組的匯出是對外介面；index.js 用展開彙整，knip 追不到。
+    "packages/geo-core/mcac/*.js",
+    // 研究程式與白皮書批次工具是正式程式的使用者：列為進入點，它們用到的匯出才不會被當成沒人用。
+    "research/**/*.{js,mjs,cjs}",
+    ".agents/skills/geo-whitepaper-research/scripts/*.mjs"
+  ],
+  "project": ["**/*.{js,mjs,cjs}"],
+  // research/ 是研究原始資料與凍結的研究程式（含各波 provenance 的原始碼快照），保持位元組不變，不回報其中的問題。
+  "ignore": ["research/**"]
+}

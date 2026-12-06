@@ -1,0 +1,20 @@
+{
+  "tools": [
+    "eslint",
+    "jscpd",
+    "knip"
+  ],
+  "suppressions": {
+    "max-lines-per-function": 6,
+    "complexity": 37,
+    "max-lines": 1,
+    "max-params": 3,
+    "max-depth": 1
+  },
+  "exemptions": {
+    "eslint-ignores": 7,
+    "eslint-rules-off": 4,
+    "jscpd-ignores": 4,
+    "knip-ignores": 1
+  }
+}

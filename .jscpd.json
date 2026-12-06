@@ -1,0 +1,15 @@
+{
+  "threshold": 0,
+  "minTokens": 70,
+  "minLines": 8,
+  "format": ["javascript", "typescript", "css"],
+  "gitignore": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/.wrangler/**",
+    "research/**",
+    ".agents/skills/geo-whitepaper-research/scripts/**"
+  ],
+  "reporters": ["console"],
+  "exitCode": 1
+}
