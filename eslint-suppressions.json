@@ -1,9 +1,4 @@
 {
-  "apps/web/public/analytics.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "apps/web/report/mcac-report-html.js": {
     "complexity": {
       "count": 9
