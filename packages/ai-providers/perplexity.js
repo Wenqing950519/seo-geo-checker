@@ -19,6 +19,24 @@ function getPerplexityConfig() {
   };
 }
 
+// The parts of a Sonar reply the audit keeps: the answer text, the cited URLs and the search
+// results. A reply that omits one gets its empty form.
+function readSearchReply(response) {
+  return {
+    answer: response.choices?.[0]?.message?.content || "",
+    citations: response.citations || [],
+    searchResults: response.search_results || []
+  };
+}
+
+// How long to wait before the next attempt: the provider's Retry-After when it sent one,
+// otherwise the base delay doubling per attempt and capped at 12 seconds.
+function retryDelayMs(error, options, attempt) {
+  const retryAfterMs = Number(error.details?.retryAfterMs) || 0;
+  const baseDelayMs = Math.max(1, Number(options.retryBaseMs || 1500));
+  return retryAfterMs || Math.min(baseDelayMs * 2 ** (attempt - 1), 12_000);
+}
+
 async function searchPerplexity(query, options = {}) {
   let config;
   try { config = getPerplexityConfig(); } catch (error) { throw normalizePerplexityError(error); }
@@ -44,15 +62,12 @@ async function searchPerplexity(query, options = {}) {
       recordAiUsage({ provider: "perplexity", model: response.model || config.model, operation: options.operation || "web_search", status: "success", ...usage, latencyMs });
       return {
         enabled: true, provider: "perplexity", model: response.model || config.model, query,
-        answer: response.choices?.[0]?.message?.content || "", citations: response.citations || [],
-        searchResults: response.search_results || [], usage, latencyMs, attempts: attempt
+        ...readSearchReply(response), usage, latencyMs, attempts: attempt
       };
     } catch (error) {
       lastError = normalizePerplexityError(error);
       if (!lastError.retryable || attempt === attempts) break;
-      const retryAfterMs = Number(lastError.details?.retryAfterMs) || 0;
-      const baseDelayMs = Math.max(1, Number(options.retryBaseMs || 1500));
-      await sleep(retryAfterMs || Math.min(baseDelayMs * 2 ** (attempt - 1), 12_000));
+      await sleep(retryDelayMs(lastError, options, attempt));
     }
   }
 

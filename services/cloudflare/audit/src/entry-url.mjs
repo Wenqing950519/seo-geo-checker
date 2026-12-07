@@ -57,6 +57,35 @@ export function entryCandidates(siteUrl) {
   return [...new Set(candidates)];
 }
 
+// Names a failed probe fetch for the attempts log: a timeout, or the error's code or name.
+function probeFailureLabel(error) {
+  return String(error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : error?.code || error?.name || "error");
+}
+
+// The SSRF guard and the loop check for one hop. Returns the target to fetch, or null after
+// logging why this candidate stops here.
+function admitHop(current, seen, attempts) {
+  let target;
+  try { target = assertPublicHttpUrl(current); } catch {
+    attempts.push(`${current} blocked`);
+    return null;
+  }
+  if (seen.has(target.href)) { attempts.push(`${current} loop`); return null; }
+  seen.add(target.href);
+  return target;
+}
+
+// The request settings for one probe hop: a GET whose redirect is inspected, not followed,
+// under the probe timeout.
+function probeRequest(timeoutMs) {
+  return {
+    method: "GET",
+    headers: PROBE_HEADERS,
+    redirect: "manual",
+    signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(timeoutMs) : undefined
+  };
+}
+
 // Finds the entry that answers 2xx, following each candidate's redirects hop by hop with the
 // SSRF guard applied to every target. When nothing answers, the normalized input stays the
 // target, so the container's own fallback chain runs as before.
@@ -69,23 +98,13 @@ export async function resolveEntryUrl(siteUrl, options = {}) {
     let current = candidate;
     const seen = new Set();
     for (let hop = 0; hop < maxHops; hop += 1) {
-      let target;
-      try { target = assertPublicHttpUrl(current); } catch {
-        attempts.push(`${current} blocked`);
-        break;
-      }
-      if (seen.has(target.href)) { attempts.push(`${current} loop`); break; }
-      seen.add(target.href);
+      const target = admitHop(current, seen, attempts);
+      if (!target) break;
       let response;
       try {
-        response = await fetchImpl(target.href, {
-          method: "GET",
-          headers: PROBE_HEADERS,
-          redirect: "manual",
-          signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(timeoutMs) : undefined
-        });
+        response = await fetchImpl(target.href, probeRequest(timeoutMs));
       } catch (error) {
-        attempts.push(`${current} ${String(error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : error?.code || error?.name || "error")}`);
+        attempts.push(`${current} ${probeFailureLabel(error)}`);
         break;
       }
       try { await response.body?.cancel(); } catch { /* the body is not needed */ }

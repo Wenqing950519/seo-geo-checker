@@ -206,8 +206,14 @@ function normalizeGeoQueryPlan(value, input = {}) {
   };
 }
 
+// A frozen query set counts as approved only with a reviewer and a review date on record.
+// Truthy when all three are present; the caller coerces the result to a boolean.
+function reviewApproval(value) {
+  return String(value?.review_status || "").toLowerCase() === "approved" && String(value?.reviewed_by || "").trim() && String(value?.reviewed_at || "").trim();
+}
+
 function normalizeReviewedQueryPlan(value) {
-  const approved = String(value?.review_status || "").toLowerCase() === "approved" && String(value?.reviewed_by || "").trim() && String(value?.reviewed_at || "").trim();
+  const approved = reviewApproval(value);
   const queries = (Array.isArray(value?.queries) ? value.queries : [])
     .map((query, index) => {
       const text = cleanQuestion(query?.text ?? query);

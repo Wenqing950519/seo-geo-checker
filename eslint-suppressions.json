@@ -1,23 +1,4 @@
 {
-  "apps/web/public/analytics.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "apps/web/report/mcac-report-html.js": {
-    "complexity": {
-      "count": 9
-    },
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
   "apps/web/report/real-lite-audit-v2-core.js": {
     "complexity": {
       "count": 2
@@ -36,21 +17,6 @@
       "count": 1
     }
   },
-  "packages/ai-providers/deepseek.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/ai-providers/perplexity.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/ai-providers/structured-router.js": {
-    "max-params": {
-      "count": 1
-    }
-  },
   "packages/crawler/browser-fetch-v2.js": {
     "complexity": {
       "count": 1
@@ -66,42 +32,7 @@
       "count": 1
     }
   },
-  "packages/geo-core/evidence/authority-evidence.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/geo-core/evidence/perplexity-visibility.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/geo-core/mcac/evaluate.js": {
-    "complexity": {
-      "count": 2
-    }
-  },
-  "packages/geo-core/scoring/scoring-v2-core.js": {
-    "complexity": {
-      "count": 2
-    }
-  },
-  "packages/shared/public-url.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "scripts/mcac/replay.cjs": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "services/api/application/provider-costs.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "services/api/application/query-planner.js": {
     "complexity": {
       "count": 1
     }
@@ -118,16 +49,6 @@
     }
   },
   "services/cloudflare/audit/container-server.cjs": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "services/cloudflare/audit/src/egress.mjs": {
-    "complexity": {
-      "count": 2
-    }
-  },
-  "services/cloudflare/audit/src/entry-url.mjs": {
     "complexity": {
       "count": 1
     }
