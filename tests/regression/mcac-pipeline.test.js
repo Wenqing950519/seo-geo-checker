@@ -109,6 +109,22 @@ process.on("exit", () => require("node:fs").rmSync(usageLedger, { force: true })
   };
 
   const run = deps();
+  let active = 0;
+  let peak = 0;
+  const parallel = deps({ pacingMs: 1 });
+  const originalAsk = parallel.options.engineClient.ask;
+  parallel.options.engineClient.ask = async (...args) => {
+    active++;
+    peak = Math.max(peak, active);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 20));
+      return await originalAsk(...args);
+    } finally { active--; }
+  };
+  const concurrent = await measureMcacSite("https://example-noodle.tw/", parallel.options);
+  assert.ok(peak > 1 && peak <= 4, "independent questions overlap within the four-probe budget");
+  assert.deepEqual(concurrent.probes.map(p => p.type), ["discovery", "discovery", "fact", "action"]);
+  assert.equal(concurrent.usage.engine_calls, 5, "a retry belongs to its original question");
   const result = await measureMcacSite("https://example-noodle.tw/", run.options);
   assert.equal(run.log.plannerOptions.allowFallback, false, "planning never falls back to OpenAI or Gemini structured calls");
   assert.equal(run.log.attempts, 5, "four questions plus one retry after a retryable failure");
@@ -171,6 +187,16 @@ process.on("exit", () => require("node:fs").rmSync(usageLedger, { force: true })
   assert.deepEqual(fetchedTruth, ["https://example-noodle.tw/pages/store"]);
   assert.equal(chainResult.truth.phone.values.length, 2, "both store lines are official reference values");
   assert.equal(chainResult.evaluation.accuracy.fields.phone, "correct");
+  // A failed representative-page attempt contains no evidence. Keep the selected
+  // store page eligible for the normal truth-page fallback.
+  fetchedTruth.length = 0;
+  const failedRepresentative = await measureMcacSite("https://example-noodle.tw/", {
+    ...chain.options, fetchRepresentativePages: async () => [
+      { url: "https://example-noodle.tw/pages/store", fetchMethod: "failed", statusCode: 0, text: "" }
+    ]
+  });
+  assert.deepEqual(fetchedTruth, ["https://example-noodle.tw/pages/store"]);
+  assert.equal(failedRepresentative.truth.phone.values.length, 2);
 
   // Custom questions replace planned discovery questions (two at most).
   const custom = deps();
@@ -527,7 +553,7 @@ async function measurementEdgeCases(deps, baseline) {
     answered("a1", "action", "台北「範例牛肉麵」可執行的下一步", 1)
   ]);
   assert.deepEqual(baseline.usage, { engine_calls: 5, estimated_usd: 0.024 });
-  assert.deepEqual(baseline.truth.pages, [site]);
+  assert.deepEqual(baseline.truth.pages, [site, "https://example-noodle.tw/contact"], "a representative page whose text was read is a source of the reference values");
   assert.deepEqual([baseline.siteType, typeof baseline.siteReadiness.score, baseline.representativePages.length, typeof baseline.latencyMs], ["organization", "number", 1, "number"]);
 
   // An error that is not an unreadable-site stage is the caller's, unchanged.
@@ -555,7 +581,7 @@ async function measurementEdgeCases(deps, baseline) {
   const supplied = deps({ fetchHomepage: async () => { fetches += 1; throw new Error("must not fetch"); } });
   const given = { url: site, finalUrl: "https://www.example-noodle.tw/zh-tw/", html: "<title>範例牛肉麵</title>", text: "範例牛肉麵", metadata: { title: "範例牛肉麵" } };
   const suppliedResult = await measureMcacSite(site, { ...supplied.options, homepage: given });
-  assert.deepEqual([fetches, suppliedResult.finalUrl, suppliedResult.homepage === given, suppliedResult.truth.pages], [0, "https://www.example-noodle.tw/zh-tw/", true, ["https://www.example-noodle.tw/zh-tw/"]]);
+  assert.deepEqual([fetches, suppliedResult.finalUrl, suppliedResult.homepage === given, suppliedResult.truth.pages], [0, "https://www.example-noodle.tw/zh-tw/", true, ["https://www.example-noodle.tw/zh-tw/", "https://example-noodle.tw/contact"]]);
 
   // Site readiness and the technical read are best effort: their failures leave gaps, not errors.
   const fragile = deps({ fetchTechnicalSignals: async () => { throw new Error("robots timeout"); }, fetchRepresentativePages: async () => null, resolveCitations: async () => { throw new Error("resolver down"); } });
@@ -605,17 +631,20 @@ async function measurementEdgeCases(deps, baseline) {
   assert.deepEqual(costlyResult.evaluation.probes.map((probe) => [probe.answerStatus, probe.error]), [["answered", null], ["answered", null], ["failed", { code: "provider_bad_request" }], ["failed", { code: "mcac_question_failed" }]]);
   assert.deepEqual([costlyResult.usage, costlyResult.engine.model], [{ engine_calls: 5, estimated_usd: 0.007123 }, "sonar-reported"]);
 
-  // Pacing: 800 ms between questions and 1.5 s before a retry unless the caller sets them.
+  // Pacing: the questions run together, but their starts stay 800 ms apart, and a retry waits
+  // 1.5 s and then takes the next start. A start waits for what is left of its interval, so a
+  // wait is read as the interval less the few milliseconds already spent.
   const realSetTimeout = global.setTimeout;
   const waits = [];
   global.setTimeout = (callback, ms, ...args) => { waits.push(ms); return realSetTimeout(callback, 0, ...args); };
+  const kinds = (interval) => waits.map((ms) => (ms > interval ? "retry" : ms > interval - 50 ? "start" : "other")).sort();
   try {
     const paced = deps({ pacingMs: undefined, retryDelayMs: undefined });
     await measureMcacSite(site, paced.options);
-    assert.deepEqual(waits, [1500, 800, 800, 800], "the retried first question waits 1.5 s, then each later question waits 800 ms");
+    assert.deepEqual(kinds(800), ["retry", "start", "start", "start", "start"], "three later questions and the retried first one each wait for a start; the retry waits 1.5 s before that");
     waits.length = 0;
     await measureMcacSite(site, deps({ pacingMs: 120, retryDelayMs: 0 }).options);
-    assert.deepEqual(waits, [120, 120, 120]);
+    assert.deepEqual(kinds(120), ["start", "start", "start", "start"]);
   } finally {
     global.setTimeout = realSetTimeout;
   }

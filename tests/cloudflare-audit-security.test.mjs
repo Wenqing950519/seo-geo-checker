@@ -30,7 +30,7 @@ test("concurrent public requests cannot exceed the per-client or daily paid-job 
     const sql = new DatabaseSync(":memory:");
     sql.exec(admissionSchema);
     sql.exec(`CREATE TABLE audit_jobs (job_id TEXT PRIMARY KEY, report_id TEXT, cache_key TEXT, site_url TEXT, custom_queries_json TEXT, status TEXT, created_at TEXT, updated_at TEXT, completed_at TEXT, diagnostics_json TEXT);
-      CREATE TABLE audit_reports (report_id TEXT, cache_key TEXT, expires_at TEXT, created_at TEXT);`);
+      CREATE TABLE audit_reports (report_json TEXT, report_id TEXT, cache_key TEXT, expires_at TEXT, created_at TEXT);`);
     const d1 = { prepare(query) {
       return { bind(...args) {
         return {
@@ -90,9 +90,8 @@ const LIMITS = { daily: 20, per_ip: 5, per_ip_hours: 1 };
 const schemaFiles = ["0001_audit_reports.sql", "0002_audit_jobs_and_leads.sql", "0007_audit_request_admissions.sql"];
 const fullSchema = (await Promise.all(schemaFiles.map((name) => readFile(new URL(`../services/api/migrations/${name}`, import.meta.url), "utf8")))).join("\n");
 
-// One Worker environment per case. `stale` makes the early COUNT reads answer 0, the way separate
-// requests see an old count; the conditional INSERT still reads the real rows.
-function harness({ limits = LIMITS, vars = {}, stale = false } = {}) {
+// One Worker environment per case.
+function harness({ limits = LIMITS, vars = {} } = {}) {
   const sql = new DatabaseSync(":memory:");
   sql.exec(fullSchema);
   const real = { Date: globalThis.Date, fetch: globalThis.fetch, error: console.error, log: console.log };
@@ -112,7 +111,6 @@ function harness({ limits = LIMITS, vars = {}, stale = false } = {}) {
   console.log = () => {};
   const bound = (query, args) => ({
     first: async () => {
-      if (stale && query.startsWith("SELECT COUNT")) return { n: 0 };
       const row = sql.prepare(query).get(...args);
       return row ? { ...row } : null;
     },
@@ -161,6 +159,8 @@ const PAUSED = { error: "New audits are temporarily paused", code: "service_unav
 const RATE_LIMITED = { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" };
 const DAILY_LIMIT = { error: "今日免費檢測額度已滿，請明天再試。", code: "daily_limit_reached" };
 const REFUSED = { error: "Unable to process audit", code: "internal_error" };
+const BAD_BODY = { error: "Unable to process audit", code: "invalid_request_body" };
+const BAD_TARGET = { error: "Unable to process audit", code: "invalid_target_url" };
 // Seconds from the frozen clock (12:00 in Taipei) to the next Taipei midnight.
 const UNTIL_TAIPEI_MIDNIGHT = "43200";
 const hmacClient = (ip) => clientKey(ip, "test-pepper-never-production");
@@ -203,18 +203,20 @@ test("a new audit is refused before any work while paused, unconfigured, malform
   await withHarness({}, async (h) => {
     // The body, then the target, then the custom questions; each failure names nothing internal.
     const garbled = await h.send("POST", "/api/audit-real-lite", "{not json");
-    assert.deepEqual([garbled.status, garbled.headers, garbled.json], [500, JSON_RESPONSE_HEADERS, REFUSED]);
+    assert.deepEqual([garbled.status, garbled.headers, garbled.json], [400, JSON_RESPONSE_HEADERS, BAD_BODY]);
     assert.deepEqual([(await h.send("POST", "/api/audit-real-lite", "x".repeat(17_000))).status, (await h.send("POST", "/api/audit-real-lite", {})).status], [413, 400]);
     for (const url of ["http://127.0.0.1/", "https://user:secret@example.com/", "https://example.com:8443/", "ftp://example.com/"]) {
       const unsafe = await h.send("POST", "/api/audit-real-lite", { url });
-      assert.deepEqual([unsafe.status, unsafe.json], [400, REFUSED], url);
+      assert.deepEqual([unsafe.status, unsafe.json], [400, BAD_TARGET], url);
     }
     for (const customQueries of [["a", "b", "c", "d", "e"], ["台北牛肉麵", " 台北牛肉麵 "], ["Noodle", "noodle"]]) {
       const invalid = await h.send("POST", "/api/audit-real-lite", { url: SITE, customQueries });
       assert.deepEqual([invalid.status, invalid.json], [400, { error: "自訂觀測題最多 4 題，且每題都必須不同。", code: "invalid_custom_queries" }]);
     }
     assert.deepEqual([h.probes, h.queued, h.rows("audit_jobs"), h.rows("audit_request_admissions")], [[], [], [], []], "none of those probed the site, wrote a row or queued a job");
-    assert.deepEqual(h.logged, Array.from({ length: 7 }, () => ({ event: "audit_api_error", code: "internal_error" })));
+    // Each refusal is logged with the code the client was given: the garbled body, the oversized one, then the request with no target and the four unsafe targets.
+    assert.deepEqual(h.logged.map((entry) => [entry.event, entry.code]), [["audit_api_error", "invalid_request_body"], ["audit_api_error", "internal_error"],
+      ...Array.from({ length: 5 }, () => ["audit_api_error", "invalid_target_url"])]);
     // Twenty requests from one client inside five minutes; the twenty-first is turned away before the probe.
     const client = await hmacClient("203.0.113.9");
     for (let index = 0; index < 20; index += 1) h.sql.prepare("INSERT INTO audit_request_admissions VALUES (?, ?, ?)").run(`earlier-${index}`, client, Date.now() - 60_000);
@@ -231,7 +233,7 @@ test("an admitted audit stores what was typed, the entry that answered and the k
     assert.match(job.job_id, /^aud_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
     assert.match(job.report_id, /^real_lite_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
     assert.deepEqual([accepted.status, accepted.headers, accepted.text], [202, { ...JSON_RESPONSE_HEADERS, location: `/api/status/${job.job_id}` },
-      JSON.stringify({ job_id: job.job_id, report_id: job.report_id, status: "queued", poll_url: `/api/status/${job.job_id}` })]);
+      JSON.stringify({ job_id: job.job_id, report_id: job.report_id, status: "queued", poll_url: `/api/status/${job.job_id}`, diagnostics: { cache_hit: false } })]);
     assert.deepEqual(h.probes, ["https://example-noodle.tw/", "https://www.example-noodle.tw/"]);
     assert.deepEqual(job, {
       job_id: job.job_id, report_id: job.report_id,
@@ -250,7 +252,7 @@ test("an admitted audit stores what was typed, the entry that answered and the k
   });
 });
 
-test("an unexpired report for the same site, questions and pipeline is reused without a job, a client mark or a limit check", async () => {
+test("an unexpired report for the same page, questions and pipeline is reused without a job, a client mark or a limit check", async () => {
   await withHarness({ limits: { daily: 1, per_ip: 1, per_ip_hours: 1 } }, async (h) => {
     const key = await cacheKey(SITE, [], "pipeline-under-test");
     storedReport(h.sql, "report-expired", { cacheKey: key, expires: NOW, created: "2026-12-06T00:00:00.000Z" });
@@ -259,14 +261,15 @@ test("an unexpired report for the same site, questions and pipeline is reused wi
     storedReport(h.sql, "report-other-questions", { cacheKey: await cacheKey(SITE, ["台北牛肉麵"], "pipeline-under-test"), created: "2026-12-06T12:00:00.000Z" });
     // The one fresh job the limits allow is already used up.
     storedJob(h.sql, "aud_earlier", { diagnostics: JSON.stringify({ cache_hit: false, client: await hmacClient("203.0.113.9") }) });
-    for (const typed of ["example-noodle.tw", "https://example-noodle.tw/menu?x=1"]) {
+    for (const typed of ["example-noodle.tw", "https://example-noodle.tw/?utm_source=line"]) {
       const hit = await h.send("POST", "/api/audit-real-lite", { url: typed });
       const job = h.rows("audit_jobs").at(-1);
-      assert.deepEqual([hit.status, hit.json], [202, { job_id: job.job_id, report_id: "report-newest", status: "completed", poll_url: `/api/status/${job.job_id}` }]);
+      assert.deepEqual([hit.status, hit.json], [202, { job_id: job.job_id, report_id: "report-newest", status: "completed", poll_url: `/api/status/${job.job_id}`, diagnostics: { cache_hit: true } }]);
       assert.deepEqual([job.status, job.completed_at, job.report_id, job.diagnostics_json], ["completed", NOW, "report-newest", JSON.stringify({ cache_hit: true, entry_url: new URL(typed.startsWith("http") ? typed : SITE).href, entry_reachable: true })]);
     }
     assert.deepEqual([h.queued, h.rows("audit_jobs").length], [[], 3]);
-    // Different questions miss the cache and meet the limits.
+    // Another page of the same site, or different questions, miss the cache and meet the limits.
+    assert.deepEqual((await h.send("POST", "/api/audit-real-lite", { url: "https://example-noodle.tw/menu?x=1" })).json, RATE_LIMITED);
     assert.deepEqual((await h.send("POST", "/api/audit-real-lite", { url: SITE, customQueries: ["另一題"] })).json, RATE_LIMITED);
   });
 });
@@ -297,27 +300,18 @@ test("fresh audits stop at the per-client ceiling and at the daily ceiling; cach
   });
 });
 
-test("the conditional insert, not the early counts, decides admission", async () => {
-  // The early reads see nothing, as concurrent requests would; the insert sees the real rows.
-  for (const limits of [{ daily: 1, per_ip: 9, per_ip_hours: 1 }, { daily: 9, per_ip: 1, per_ip_hours: 1 }]) {
-    await withHarness({ limits, stale: true }, async (h) => {
+test("the conditional insert decides admission, and the refusal names the ceiling that was reached", async () => {
+  // Nothing is counted before the insert. A full day is reported with its Retry-After; the
+  // per-client window is not published, so that refusal carries none.
+  for (const [limits, body, retryAfter] of [
+    [{ daily: 1, per_ip: 9, per_ip_hours: 1 }, DAILY_LIMIT, UNTIL_TAIPEI_MIDNIGHT], [{ daily: 9, per_ip: 1, per_ip_hours: 1 }, RATE_LIMITED, undefined]
+  ]) {
+    await withHarness({ limits }, async (h) => {
       storedJob(h.sql, "aud_earlier", { diagnostics: JSON.stringify({ cache_hit: false, client: await hmacClient("203.0.113.9") }) });
       const late = await h.send("POST", "/api/audit-real-lite", { url: SITE });
-      assert.deepEqual([late.status, late.json, late.headers["retry-after"], h.queued, h.rows("audit_jobs").length], [429, RATE_LIMITED, undefined, [], 1], JSON.stringify(limits));
+      assert.deepEqual([late.status, late.json, late.headers["retry-after"], h.queued, h.rows("audit_jobs").length], [429, body, retryAfter, [], 1], JSON.stringify(limits));
     });
   }
-  // With a true count after the refusal, a full day is reported as such, with its Retry-After.
-  await withHarness({ limits: { daily: 1, per_ip: 9, per_ip_hours: 1 } }, async (h) => {
-    storedJob(h.sql, "aud_earlier");
-    const early = [0, 0];
-    const realPrepare = h.env.REPORTS_DB.prepare;
-    h.env.REPORTS_DB.prepare = (query) => {
-      const statement = realPrepare(query);
-      return !query.startsWith("SELECT COUNT") ? statement : { bind: (...args) => ({ first: async () => early.length ? { n: early.pop() } : statement.bind(...args).first() }) };
-    };
-    const late = await h.send("POST", "/api/audit-real-lite", { url: SITE });
-    assert.deepEqual([late.status, late.json, late.headers["retry-after"], h.queued], [429, DAILY_LIMIT, UNTIL_TAIPEI_MIDNIGHT, []]);
-  });
 });
 
 test("status, stored report, download and page routes read D1 and nothing else", async () => {
@@ -366,7 +360,7 @@ test("a lead is checked field by field, counted against the request ceiling and 
     const required = { error: "email 與個人資料同意為必填" };
     const tooLong = { error: "欄位長度超過限制" };
     for (const [change, status, body] of [
-      [{ site: "http://127.0.0.1/" }, 400, REFUSED], [{ site: undefined, email: "bad" }, 400, REFUSED],
+      [{ site: "http://127.0.0.1/" }, 400, BAD_TARGET], [{ site: undefined, email: "bad" }, 400, BAD_TARGET],
       [{ email: "not-an-email" }, 400, required], [{ email: "a b@example.com" }, 400, required], [{ consent: "true" }, 400, required], [{ consent: undefined }, 400, required],
       [{ email: `${"a".repeat(250)}@example.com` }, 400, tooLong], [{ need: "n".repeat(1001) }, 400, tooLong], [{ name: "n".repeat(101) }, 400, tooLong]
     ]) {
