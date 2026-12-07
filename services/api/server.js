@@ -301,11 +301,40 @@ function markdownFilename(report) {
   return `${host}-ai-visibility-report-${date}.md`.replace(/[^a-zA-Z0-9._-]+/g, "-");
 }
 
-async function handleRequest(req, res) {
+// What a group of routes returns when none of them answered the request.
+const NOT_ANSWERED = Symbol("not answered");
+
+// Answers one request. A route that finishes later hands back its own promise, so a failure in it
+// reaches the listener's catch at the moment it happens; every other route is settled on return.
+function handleRequest(req, res) {
+  try {
+    return Promise.resolve(answerRequest(req, res));
+  } catch (error) {
+    return Promise.reject(error);
+  }
+}
+
+function answerRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
   if (maybeRedirectLegacyHost(req, res, url)) return;
 
+  // The route groups, in the order they have always been tried.
+  if (answerSiteBasics(req, res, url) !== NOT_ANSWERED) return;
+  if (servePage(req, res, url) !== NOT_ANSWERED) return;
+  if (serveAsset(req, res, url) !== NOT_ANSWERED) return;
+  if (answerAdminRoute(req, res, url) !== NOT_ANSWERED) return;
+  const operation = runOperation(req, res, url);
+  if (operation !== NOT_ANSWERED) return operation;
+  if (answerStateRoute(req, res, url) !== NOT_ANSWERED) return;
+  const stored = storedReportRoute(req, url);
+  if (stored) return answerStoredReport(res, stored);
+  if (req.method === "POST" && url.pathname === "/api/leads") return saveLead(req, res);
+  return answerNotFound(req, res, url);
+}
+
+// Preflight, the health check and the site's text files.
+function answerSiteBasics(req, res, url) {
   if (req.method === "OPTIONS" && PRIVATE_OPERATION_PATHS.has(url.pathname)) {
     return sendPrivateJson(res, 204, null, { Allow: "GET, POST, OPTIONS" });
   }
@@ -338,6 +367,10 @@ async function handleRequest(req, res) {
     return sendText(res, 200, llmsTxt(), "text/plain; charset=utf-8");
   }
 
+  return NOT_ANSWERED;
+}
+
+function servePage(req, res, url) {
   if (req.method === "GET" && url.pathname === "/analytics.js") {
     const analyticsPath = path.resolve(__dirname, "../../apps/web/public/analytics.js");
     if (!fs.existsSync(analyticsPath)) return sendText(res, 404, "Not found");
@@ -376,6 +409,10 @@ async function handleRequest(req, res) {
     return sendHtml(res, 200, fs.readFileSync(whitepaperPath, "utf8"));
   }
 
+  return NOT_ANSWERED;
+}
+
+function serveAsset(req, res, url) {
   // 靜態資產:og-image 與 favicon(缺檔時回 404,不再讓 meta 指向不存在的資源)
   if (req.method === "GET" && (url.pathname === "/og-image.png" || url.pathname === "/favicon.png" || url.pathname === "/favicon.ico" || url.pathname === "/favicon.svg")) {
     let assetName = "favicon.png";
@@ -415,6 +452,11 @@ async function handleRequest(req, res) {
     return sendText(res, 404, "Not found");
   }
 
+  return NOT_ANSWERED;
+}
+
+// The secret admin page and its usage summary, with two fixed answers that sit between and after them.
+function answerAdminRoute(req, res, url) {
   const adminPathToken = getAdminPathToken();
   const privateAdminPath = adminPathToken ? `/${adminPathToken}` : "";
   if (privateAdminPath && req.method === "GET" && url.pathname === privateAdminPath) {
@@ -447,131 +489,145 @@ async function handleRequest(req, res) {
     });
   }
 
-  if (req.method === "POST" && url.pathname === "/api/test-provider") {
-    if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
-    try {
-      const result = await testDeepSeekProvider();
-      return sendPrivateJson(res, 200, {
-        ok: true,
-        provider: result.json.provider || result.provider,
-        message: result.json.message || "deepseek api works",
-        model: result.model,
-        latencyMs: result.latencyMs
+  return NOT_ANSWERED;
+}
+
+// The provider probes, the search context and the audit. Each answers inside its own try, so these are
+// asynchronous functions; a request for any other path is not delayed by them.
+function runOperation(req, res, url) {
+  if (req.method === "POST" && url.pathname === "/api/test-provider") return testProvider(req, res);
+  if (req.method === "POST" && url.pathname === "/api/test-search-provider") return testSearchProvider(req, res);
+  if (req.method === "POST" && url.pathname === "/api/search-context") return searchContext(req, res);
+  if (req.method === "POST" && url.pathname === "/api/audit-real-lite") return auditRealLite(req, res);
+  return NOT_ANSWERED;
+}
+
+async function testProvider(req, res) {
+  if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
+  try {
+    const result = await testDeepSeekProvider();
+    return sendPrivateJson(res, 200, {
+      ok: true,
+      provider: result.json.provider || result.provider,
+      message: result.json.message || "deepseek api works",
+      model: result.model,
+      latencyMs: result.latencyMs
+    });
+  } catch (error) {
+    console.error("test-provider failed", error);
+    return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
+  }
+}
+
+async function testSearchProvider(req, res) {
+  if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
+  try {
+    const result = await testPerplexityProvider();
+    return sendPrivateJson(res, 200, result);
+  } catch (error) {
+    console.error("test-search-provider failed", error);
+    return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
+  }
+}
+
+async function searchContext(req, res) {
+  if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
+  try {
+    const body = await readJson(req);
+    const query = String(body.query || "").trim();
+    if (!query) return sendPrivateJson(res, 400, { error: "query is required" });
+    const result = await searchPerplexity(query, { maxTokens: body.maxTokens || 700, operation: "search_context" });
+    return sendPrivateJson(res, 200, result);
+  } catch (error) {
+    console.error("search-context failed", error);
+    return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
+  }
+}
+
+async function auditRealLite(req, res) {
+  let limitTicket;
+  try {
+    const body = await readJson(req);
+    const siteUrl = normalizeUrl(body.url);
+    await assertSafePublicUrl(siteUrl);
+    const limit = checkAuditLimit({ req, url: siteUrl });
+    if (!limit.allowed) {
+      res.writeHead(limit.statusCode, {
+        ...SECURITY_HEADERS,
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Retry-After": String(limit.retryAfterSeconds)
       });
-    } catch (error) {
-      console.error("test-provider failed", error);
-      return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
+      return res.end(JSON.stringify({
+        ok: false,
+        error: limit.message,
+        code: limit.code,
+        retryAfterSeconds: limit.retryAfterSeconds
+      }, null, 2));
     }
-  }
-
-  if (req.method === "POST" && url.pathname === "/api/test-search-provider") {
-    if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
-    try {
-      const result = await testPerplexityProvider();
-      return sendPrivateJson(res, 200, result);
-    } catch (error) {
-      console.error("test-search-provider failed", error);
-      return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
+    limitTicket = limit;
+    recordAuditStart(limitTicket);
+    const host = new URL(siteUrl).hostname.replace(/^www\./, "");
+    const source = String(body.source || "direct").slice(0, 80);
+    funnel.record("audit_started", { host, source });
+    const customQueries = Array.isArray(body.customQueries)
+      ? body.customQueries.map((q) => String(q || "").trim()).filter(Boolean)
+      : null;
+    if (customQueries?.length && (customQueries.length > 4 || new Set(customQueries.map((query) => query.replace(/\s+/g, " ").toLowerCase())).size !== customQueries.length)) {
+      return sendJson(res, 400, { error: "自訂觀測題最多 4 題，且每題都必須不同；未填的題目會由系統依網站內容補足。", code: "invalid_custom_queries" });
     }
-  }
-
-  if (req.method === "POST" && url.pathname === "/api/search-context") {
-    if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
-    try {
-      const body = await readJson(req);
-      const query = String(body.query || "").trim();
-      if (!query) return sendPrivateJson(res, 400, { error: "query is required" });
-      const result = await searchPerplexity(query, { maxTokens: body.maxTokens || 700, operation: "search_context" });
-      return sendPrivateJson(res, 200, result);
-    } catch (error) {
-      console.error("search-context failed", error);
-      return sendPrivateJson(res, error.statusCode || 500, toClientError(error));
-    }
-  }
-
-  if (req.method === "POST" && url.pathname === "/api/audit-real-lite") {
-    let limitTicket;
-    try {
-      const body = await readJson(req);
-      const siteUrl = normalizeUrl(body.url);
-      await assertSafePublicUrl(siteUrl);
-      const limit = checkAuditLimit({ req, url: siteUrl });
-      if (!limit.allowed) {
-        res.writeHead(limit.statusCode, {
-          ...SECURITY_HEADERS,
-          "Content-Type": "application/json; charset=utf-8",
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-          "Retry-After": String(limit.retryAfterSeconds)
-        });
-        return res.end(JSON.stringify({
-          ok: false,
-          error: limit.message,
-          code: limit.code,
-          retryAfterSeconds: limit.retryAfterSeconds
-        }, null, 2));
-      }
-      limitTicket = limit;
-      recordAuditStart(limitTicket);
-      const host = new URL(siteUrl).hostname.replace(/^www\./, "");
-      const source = String(body.source || "direct").slice(0, 80);
-      funnel.record("audit_started", { host, source });
-      const customQueries = Array.isArray(body.customQueries)
-        ? body.customQueries.map((q) => String(q || "").trim()).filter(Boolean)
-        : null;
-      if (customQueries?.length && (customQueries.length > 4 || new Set(customQueries.map((query) => query.replace(/\s+/g, " ").toLowerCase())).size !== customQueries.length)) {
-        return sendJson(res, 400, { error: "自訂觀測題最多 4 題，且每題都必須不同；未填的題目會由系統依網站內容補足。", code: "invalid_custom_queries" });
-      }
-      const cacheKey = buildAuditCacheKey({ siteUrl, customQueries, pipelineVersion: currentPipelineVersion() });
-      const memoryCacheKey = `audit:${cacheKey}`;
-      let cached = auditCache.get(memoryCacheKey);
-      if (!cached) {
-        try {
-          cached = await d1ReportStore.getByCacheKey(cacheKey);
-          if (cached) auditCache.set(memoryCacheKey, cached.report);
-        } catch (error) {
-          console.error("D1 report cache lookup failed", error.message);
-        }
-      }
-      if (cached) {
-        const report = normalizeReportForClient({ ...cached.report, cache: cached.cache });
-        reports.set(report.id, report);
-        funnel.record("audit_cache_hit", {
-          host,
-          reportId: report.id,
-          algorithmVersion: report.algorithmVersion,
-          ageSeconds: cached.cache.ageSeconds,
-          source
-        });
-        return sendJson(res, 200, report);
-      }
-      const freshReport = normalizeReportForClient(await runRealLiteAudit(siteUrl, { customQueries }));
-      const report = auditCache.set(memoryCacheKey, freshReport);
-      reports.set(report.id, report);
+    const cacheKey = buildAuditCacheKey({ siteUrl, customQueries, pipelineVersion: currentPipelineVersion() });
+    const memoryCacheKey = `audit:${cacheKey}`;
+    let cached = auditCache.get(memoryCacheKey);
+    if (!cached) {
       try {
-        await d1ReportStore.set(cacheKey, freshReport);
+        cached = await d1ReportStore.getByCacheKey(cacheKey);
+        if (cached) auditCache.set(memoryCacheKey, cached.report);
       } catch (error) {
-        console.error("D1 report cache write failed", error.message);
+        console.error("D1 report cache lookup failed", error.message);
       }
-      funnel.record("audit_completed", {
+    }
+    if (cached) {
+      const report = normalizeReportForClient({ ...cached.report, cache: cached.cache });
+      reports.set(report.id, report);
+      funnel.record("audit_cache_hit", {
         host,
         reportId: report.id,
         algorithmVersion: report.algorithmVersion,
-        provider: report.provider,
-        latencyMs: report.latencyMs,
-        cacheHit: false,
+        ageSeconds: cached.cache.ageSeconds,
         source
       });
       return sendJson(res, 200, report);
-    } catch (error) {
-      console.error("audit-real-lite failed", error);
-      return sendJson(res, error.statusCode || 500, toClientError(error));
-    } finally {
-      if (limitTicket) recordAuditEnd();
     }
+    const freshReport = normalizeReportForClient(await runRealLiteAudit(siteUrl, { customQueries }));
+    const report = auditCache.set(memoryCacheKey, freshReport);
+    reports.set(report.id, report);
+    try {
+      await d1ReportStore.set(cacheKey, freshReport);
+    } catch (error) {
+      console.error("D1 report cache write failed", error.message);
+    }
+    funnel.record("audit_completed", {
+      host,
+      reportId: report.id,
+      algorithmVersion: report.algorithmVersion,
+      provider: report.provider,
+      latencyMs: report.latencyMs,
+      cacheHit: false,
+      source
+    });
+    return sendJson(res, 200, report);
+  } catch (error) {
+    console.error("audit-real-lite failed", error);
+    return sendJson(res, error.statusCode || 500, toClientError(error));
+  } finally {
+    if (limitTicket) recordAuditEnd();
   }
+}
 
+function answerStateRoute(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/rate-limit-state") {
     if (!isValidAdminToken(req)) return sendPrivateJson(res, 401, { error: "Unauthorized" });
     return sendPrivateJson(res, 200, { ...getRateLimitState(), auditCache: auditCache.state(), reportStore: d1ReportStore.state() });
@@ -591,83 +647,104 @@ async function handleRequest(req, res) {
     });
   }
 
+  return NOT_ANSWERED;
+}
+
+// The three routes that read a stored report: which id to look up and how to answer once it is read.
+function storedReportRoute(req, url) {
   const reportApiMatch = url.pathname.match(/^\/api\/report\/([^/]+)$/);
-  if (req.method === "GET" && reportApiMatch) {
-    const report = await getStoredReport(reportApiMatch[1]);
-    if (!report) return sendJson(res, 404, { error: "Report not found" });
-    return sendJson(res, 200, normalizeReportForClient(report));
-  }
-
+  if (req.method === "GET" && reportApiMatch) return { id: reportApiMatch[1], send: sendReportJson };
   const reportMarkdownMatch = url.pathname.match(/^\/report\/([^/]+)\/markdown$/);
-  if (req.method === "GET" && reportMarkdownMatch) {
-    const report = await getStoredReport(decodeURIComponent(reportMarkdownMatch[1]));
-    if (!report) return sendHtml(res, 404, "<h1>Report not found</h1>");
-    return sendMarkdown(res, markdownFilename(report), reportMarkdown(report));
-  }
-
+  if (req.method === "GET" && reportMarkdownMatch) return { id: decodeURIComponent(reportMarkdownMatch[1]), send: sendReportMarkdown };
   const reportPageMatch = url.pathname.match(/^\/report\/([^/]+)$/);
-  if (req.method === "GET" && reportPageMatch) {
-    const report = await getStoredReport(decodeURIComponent(reportPageMatch[1]));
-    if (!report) return sendHtml(res, 404, "<h1>Report not found</h1>");
-    return sendHtml(res, 200, reportHtml(report));
+  if (req.method === "GET" && reportPageMatch) return { id: decodeURIComponent(reportPageMatch[1]), send: sendReportPage };
+  return null;
+}
+
+async function answerStoredReport(res, stored) {
+  return stored.send(res, await getStoredReport(stored.id));
+}
+
+function sendReportJson(res, report) {
+  if (!report) return sendJson(res, 404, { error: "Report not found" });
+  return sendJson(res, 200, normalizeReportForClient(report));
+}
+
+function sendReportMarkdown(res, report) {
+  if (!report) return sendHtml(res, 404, "<h1>Report not found</h1>");
+  return sendMarkdown(res, markdownFilename(report), reportMarkdown(report));
+}
+
+function sendReportPage(res, report) {
+  if (!report) return sendHtml(res, 404, "<h1>Report not found</h1>");
+  return sendHtml(res, 200, reportHtml(report));
+}
+
+async function saveLead(req, res) {
+  try {
+    const body = await readJson(req);
+    if (refuseLead(res, body) !== NOT_ANSWERED) return;
+    const lead = newLead(body);
+    // Persist to filesystem so leads survive server restarts
+    const leadsFile = path.resolve(__dirname, "../../mock-api/leads.jsonl");
+    fs.appendFileSync(leadsFile, JSON.stringify(lead) + "\n", "utf8");
+    funnel.record("lead_submitted", {
+      leadId: lead.id,
+      interest: lead.interest,
+      source: lead.source,
+      reportId: lead.reportId
+    });
+    console.log("New lead:", { ...lead, email: "[redacted]", name: lead.name ? "[redacted]" : "" });
+    return sendJson(res, 200, {
+      ok: true,
+      leadId: lead.id,
+      nextAction: "已收到資料；如需進一步了解，我們會透過 Email 聯絡"
+    });
+  } catch (error) {
+    if (error?.code === "request_too_large") return sendJson(res, 413, { error: "Request body is too large" });
+    if (error?.code === "invalid_json" || error instanceof SyntaxError) return sendJson(res, 400, { error: "Invalid JSON" });
+    console.error("lead submission failed", { code: error?.code || "internal_error" });
+    return sendJson(res, 500, { error: "Unable to save lead" });
   }
+}
 
-  if (req.method === "POST" && url.pathname === "/api/leads") {
-    try {
-      const body = await readJson(req);
-      // Field validation
-      if (!body.email || typeof body.email !== "string") return sendJson(res, 400, { error: "email is required" });
-      if (!body.site || typeof body.site !== "string") return sendJson(res, 400, { error: "site is required" });
-      if (body.consent !== true) return sendJson(res, 400, { error: "請先同意本次聯絡所需的個人資料蒐集告知" });
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) return sendJson(res, 400, { error: "email format is invalid" });
-      if (body.email.length > 254) return sendJson(res, 400, { error: "email too long" });
-      if (body.site.length > 500) return sendJson(res, 400, { error: "site URL too long" });
-      if (body.name && body.name.length > 100) return sendJson(res, 400, { error: "name too long" });
-      if (body.need && body.need.length > 1000) return sendJson(res, 400, { error: "need description too long (max 1000 chars)" });
-      // Validate site URL format and prevent dangerous schemes from entering the lead store.
-      try {
-        const leadSite = new URL(body.site.trim());
-        if (!["http:", "https:"].includes(leadSite.protocol)) throw new Error("unsupported protocol");
-      } catch {
-        return sendJson(res, 400, { error: "site must be a valid http(s) URL" });
-      }
-
-      const lead = {
-        id: randomUUID(),
-        name: (body.name || "").trim(),
-        email: body.email.trim(),
-        site: body.site.trim(),
-        need: (body.need || "").trim(),
-        interest: String(body.interest || "diagnostic").slice(0, 80),
-        source: String(body.source || "website").slice(0, 80),
-        reportId: String(body.reportId || "").slice(0, 120),
-        createdAt: new Date().toISOString(),
-        consentVersion: "2026-07-13",
-        consentedAt: new Date().toISOString()
-      };
-      // Persist to filesystem so leads survive server restarts
-      const leadsFile = path.resolve(__dirname, "../../mock-api/leads.jsonl");
-      fs.appendFileSync(leadsFile, JSON.stringify(lead) + "\n", "utf8");
-      funnel.record("lead_submitted", {
-        leadId: lead.id,
-        interest: lead.interest,
-        source: lead.source,
-        reportId: lead.reportId
-      });
-      console.log("New lead:", { ...lead, email: "[redacted]", name: lead.name ? "[redacted]" : "" });
-      return sendJson(res, 200, {
-        ok: true,
-        leadId: lead.id,
-        nextAction: "已收到資料；如需進一步了解，我們會透過 Email 聯絡"
-      });
-    } catch (error) {
-      if (error?.code === "request_too_large") return sendJson(res, 413, { error: "Request body is too large" });
-      if (error?.code === "invalid_json" || error instanceof SyntaxError) return sendJson(res, 400, { error: "Invalid JSON" });
-      console.error("lead submission failed", { code: error?.code || "internal_error" });
-      return sendJson(res, 500, { error: "Unable to save lead" });
-    }
+// Answers 400 for the first field that is missing, malformed or too long.
+function refuseLead(res, body) {
+  if (!body.email || typeof body.email !== "string") return sendJson(res, 400, { error: "email is required" });
+  if (!body.site || typeof body.site !== "string") return sendJson(res, 400, { error: "site is required" });
+  if (body.consent !== true) return sendJson(res, 400, { error: "請先同意本次聯絡所需的個人資料蒐集告知" });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) return sendJson(res, 400, { error: "email format is invalid" });
+  if (body.email.length > 254) return sendJson(res, 400, { error: "email too long" });
+  if (body.site.length > 500) return sendJson(res, 400, { error: "site URL too long" });
+  if (body.name && body.name.length > 100) return sendJson(res, 400, { error: "name too long" });
+  if (body.need && body.need.length > 1000) return sendJson(res, 400, { error: "need description too long (max 1000 chars)" });
+  // Validate site URL format and prevent dangerous schemes from entering the lead store.
+  try {
+    const leadSite = new URL(body.site.trim());
+    if (!["http:", "https:"].includes(leadSite.protocol)) throw new Error("unsupported protocol");
+  } catch {
+    return sendJson(res, 400, { error: "site must be a valid http(s) URL" });
   }
+  return NOT_ANSWERED;
+}
 
+function newLead(body) {
+  return {
+    id: randomUUID(),
+    name: (body.name || "").trim(),
+    email: body.email.trim(),
+    site: body.site.trim(),
+    need: (body.need || "").trim(),
+    interest: String(body.interest || "diagnostic").slice(0, 80),
+    source: String(body.source || "website").slice(0, 80),
+    reportId: String(body.reportId || "").slice(0, 120),
+    createdAt: new Date().toISOString(),
+    consentVersion: "2026-07-13",
+    consentedAt: new Date().toISOString()
+  };
+}
+
+function answerNotFound(req, res, url) {
   // API 路徑維持 JSON 404;一般頁面回傳 HTML 404(附回首頁連結)
   if (req.method === "GET" && !url.pathname.startsWith("/api/")) {
     return sendHtml(res, 404, `<!doctype html>

@@ -82,196 +82,87 @@ function realLiteReportHtml(report) {
   const score = audit.score || {};
   const observation = audit.perplexity_observation || {};
   const authority = audit.authority_evidence || {};
-  const measured = score.evidence_status === "measured";
-  const scoreValue = Number.isFinite(score.value) ? score.value : "—";
-  const readinessValue = Number.isFinite(score.site_readiness_value) ? score.site_readiness_value : "—";
-  const scoreContext = measured
-    ? "現在愈來愈多人直接問 AI「有沒有推薦的店」。AI 信任值就是在回答這類問題時，AI 有沒有講到你、有沒有把你的官網當成答案來源。分數越高，代表你在 AI 給的答案裡越常出現。"
-    : "這次沒有拿到足夠可判讀的 AI 回答，所以先不給分數。沒有分數不代表 0 分，只代表這次的資料還不足以下判斷。";
-  const crawlQuality = report.homepage?.crawlQuality || {};
-  const crawlText = friendlyLabel(CRAWL_STATUS_LABELS, crawlQuality.status || "unknown", "這次沒有取得讀取結果");
   const representativeSuccess = (report.representativePages || []).filter((page) => page.crawlQuality?.scorable).length;
   const matchedDomains = authority.matchedExternalDomains || [];
   const obsList = observation.observations || [];
 
-  const adoptionVal = score.breakdown?.answer_adoption ? (Number.isFinite(score.breakdown.answer_adoption.value) ? score.breakdown.answer_adoption.value + "%" : "資料不足") : "—";
-  const sourceVal = score.breakdown?.source_evidence ? (Number.isFinite(score.breakdown.source_evidence.value) ? score.breakdown.source_evidence.value + "%" : "資料不足") : "—";
+  const queryCardsHtml = queryCards(obsList, report);
+  const checks = matrixChecks(issues, gaps);
+  const matrixCol1 = crawlMatrixColumn(checks);
+  const matrixCol2 = seoMatrixColumn(checks);
+  const matrixCol3 = citeabilityMatrixColumn(checks);
+  const authorityCardsHtml = authorityCards(matchedDomains, obsList, report);
+  const actionCardsHtml = actionCards(actions, issues);
 
-  // Build Query Observation Cards
-  const queryCardsHtml = obsList.length ? obsList.map((item, idx) => {
-    const isMentioned = Boolean(item.brandMentioned);
-    const isCited = Boolean(item.firstPartyCited);
-    const mentionPill = isMentioned
-      ? `<span class="status-pill success">提到品牌 (內文採用 ✓)</span>`
-      : `<span class="status-pill muted">✕ 未明確採用品牌名</span>`;
-    const citePill = isCited
-      ? `<span class="status-pill success">引用官網 (官方 URL ✓)</span>`
-      : `<span class="status-pill muted">✕ 未引用官網</span>`;
-    const answerText = item.answer
-      ? escapeHtml(item.answer)
-      : (isMentioned ? "AI 於檢索答案中直接提及受測品牌相關服務與特色。" : "AI 於本次檢索中未將受測店家列為主要推薦，多提及同業品牌。");
-    const sourceList = (item.sourceDomains || []).map((d) => escapeHtml(d)).join("、") || "無外部引用記錄";
-    return `
-    <div class="query-obs-card">
-      <div class="query-card-top">
-        <div>
-          <span style="font-size:0.75rem;background:var(--teal-subtle);color:var(--teal-d);padding:2px 8px;border-radius:4px;font-weight:700;margin-bottom:4px;display:inline-block;">情境問題 ${idx + 1}</span>
-          <strong style="color:var(--navy);font-size:1rem;display:block;">「${escapeHtml(item.query || "")}」</strong>
-          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">測試引擎：AI 搜尋引擎 (連網檢索) · 檢驗標的：${escapeHtml(report.url)}</div>
-        </div>
-        <div>${mentionPill}</div>
-        <div>${citePill}</div>
-      </div>
-      <button type="button" class="transcript-toggle-btn" onclick="toggleTranscript('t${idx}', this)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-        <span>查看 AI 生成回答全文與引述比對</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-      <div class="transcript-body" id="t${idx}">
-        <p><b>【AI 生成回答原文摘錄】：</b><br>${answerText}</p>
-        <div class="transcript-tag-box">
-          <span class="t-tag self" style="${isMentioned ? '' : 'background:#FEE2E2;color:#991B1B;'}">受測店家：${isMentioned ? '主動採用 ✓' : '未在正文被點名 ✕'}</span>
-          <span class="t-tag source">引述來源：${sourceList}</span>
-        </div>
-      </div>
-    </div>`;
-  }).join("") : `
-    <div class="query-obs-card"><p style="color:var(--muted);">本次檢測尚未產出足夠的有效觀測題目。</p></div>`;
+  return `${CLASSIC_REPORT_HEAD}
+<body>
+<main class="report-view-container">
+  <div class="wrap">
+${reportNavBar(report)}
 
-  // Build 12-Point Matrix
-  const hasRobotsIssue = issues.some((i) => i.check === "Googlebot access" || i.check === "OAI-SearchBot" || i.check === "Claude-SearchBot");
-  const hasSitemapIssue = issues.some((i) => i.check === "Sitemap");
-  const hasFetchIssue = issues.some((i) => i.check === "Homepage fetchability");
-  const hasTitleIssue = issues.some((i) => i.check === "HTML title");
-  const hasMetaIssue = issues.some((i) => i.check === "Meta description");
-  const hasSchemaIssue = issues.some((i) => i.check === "Structured data");
-  const hasCanonicalIssue = issues.some((i) => i.check === "Canonical");
-  const hasFaqGap = gaps.some((g) => g.includes("問答") || g.includes("FAQ"));
-  const hasPriceGap = gaps.some((g) => g.includes("價格") || g.includes("費用") || g.includes("菜單"));
-  const hasLocationGap = gaps.some((g) => g.includes("地址") || g.includes("地點") || g.includes("交通"));
-  const hasProofGap = gaps.some((g) => g.includes("評價") || g.includes("背書") || g.includes("案例"));
+    <!-- Dual Metric Cards -->
+    <div class="dual-score-grid">
+${trustScoreCard(score)}
 
-  const matrixCol1 = `
-    <div class="matrix-col">
-      <div class="matrix-col-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        1. AI 爬蟲可讀性 (Crawl)
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasRobotsIssue ? 'chk-fail' : 'chk-pass'}">${hasRobotsIssue ? '缺失' : '通過'}</span>
-        <div><b>robots.txt 存取權限</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasRobotsIssue ? '部分 AI 搜尋爬蟲存取受阻' : '未封鎖主串流 AI 搜尋爬蟲'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasSitemapIssue ? 'chk-warn' : 'chk-pass'}">${hasSitemapIssue ? '待修' : '通過'}</span>
-        <div><b>sitemap.xml 索引清單</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasSitemapIssue ? '網站地圖未設定或格式不全' : '成功讀取重要頁面索引'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasFetchIssue ? 'chk-fail' : 'chk-pass'}">${hasFetchIssue ? '異常' : '通過'}</span>
-        <div><b>HTTP 伺服器響應速度</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasFetchIssue ? '伺服器讀取異常或連線逾時' : '首頁正常回應 (HTTP 200)'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge chk-warn">建議</span>
-        <div><b>llms.txt AI 專用摘要</b><br><span style="color:var(--muted);font-size:0.8rem;">建議部署 /llms.txt 加深語意識別</span></div>
-      </div>
-    </div>`;
-
-  const matrixCol2 = `
-    <div class="matrix-col">
-      <div class="matrix-col-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        2. 標籤與結構語意 (SEO)
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasTitleIssue ? 'chk-warn' : 'chk-pass'}">${hasTitleIssue ? '待修' : '通過'}</span>
-        <div><b>首頁 Title 服務屬性</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasTitleIssue ? '標題缺少核心服務關鍵字' : '標題清楚標示品牌與服務'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasMetaIssue ? 'chk-warn' : 'chk-pass'}">${hasMetaIssue ? '待修' : '通過'}</span>
-        <div><b>Meta Description 說明</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasMetaIssue ? '摘要過短或缺少主要業務敘述' : '具備清晰之門市或服務簡介'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasCanonicalIssue ? 'chk-warn' : 'chk-pass'}">${hasCanonicalIssue ? '待修' : '通過'}</span>
-        <div><b>規範網址與 OpenGraph</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasCanonicalIssue ? 'canonical 或社交標籤需補齊' : '標準網址與社交標籤健全'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasSchemaIssue ? 'chk-fail' : 'chk-pass'}">${hasSchemaIssue ? '缺失' : '通過'}</span>
-        <div><b>LocalBusiness 結構化資料</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasSchemaIssue ? '缺少 Schema JSON-LD 實體標記' : '已部署結構化實體資料'}</span></div>
-      </div>
-    </div>`;
-
-  const matrixCol3 = `
-    <div class="matrix-col">
-      <div class="matrix-col-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 12 12 16 14"></polygon></svg>
-        3. 內容可引用性 (Citeability)
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasFaqGap ? 'chk-fail' : 'chk-pass'}">${hasFaqGap ? '缺失' : '通過'}</span>
-        <div><b>常見問答 (FAQ) 模組</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasFaqGap ? '缺少針對顧客疑慮的一問一答' : '站內具備清楚問答段落'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasPriceGap ? 'chk-warn' : 'chk-pass'}">${hasPriceGap ? '待修' : '通過'}</span>
-        <div><b>文字化服務與價格表</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasPriceGap ? '以圖片呈現或缺少明確文字價目' : '服務項目與價格資訊皆以文字呈現'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasLocationGap ? 'chk-warn' : 'chk-pass'}">${hasLocationGap ? '待補' : '通過'}</span>
-        <div><b>地理位置與聯絡資訊</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasLocationGap ? '地址、電話或交通資訊不夠顯眼' : '門市地址與營業時間標示明確'}</span></div>
-      </div>
-      <div class="check-item">
-        <span class="chk-badge ${hasProofGap ? 'chk-warn' : 'chk-pass'}">${hasProofGap ? '待補' : '通過'}</span>
-        <div><b>顧客好評與客觀背書</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasProofGap ? '缺少第三方評測或案例佐證' : '包含豐富真實評價與背書'}</span></div>
-      </div>
-    </div>`;
-
-  // Build External Authority Cards
-  const allExternal = [...new Set([...matchedDomains, ...obsList.flatMap((o) => o.sourceDomains || [])])].slice(0, 4);
-  const authorityCardsHtml = allExternal.length ? allExternal.map((domain) => `
-    <div class="auth-card">
-      <strong>${escapeHtml(domain)}</strong>
-      <span>AI 搜尋引擎於此平台檢索並交叉比對店家與行業相關事實。</span>
+${readinessCard(report, score, representativeSuccess)}
     </div>
-  `).join("") : `
-    <div class="auth-card">
-      <strong>店家官網 (${escapeHtml(new URL(report.url).hostname.replace(/^www\./, ""))})</strong>
-      <span>目前主要依據第一方官方網站進行基礎解析。</span>
-    </div>`;
 
-  // Build Diagnostic Action Cards (4 Key Areas)
-  const actionCardsHtml = actions.slice(0, 4).map((action, idx) => {
-    const pClass = `p${(idx % 4) + 1}`;
-    const matchedIssue = issues.find((i) => i.check === action.type || i.target_zh === action.target_zh) || issues[idx] || {};
-    const flawText = matchedIssue.detail_zh || "相關屬性或結構化內容尚待補齊。";
-    const impactText = matchedIssue.impact_zh || "AI 在進行實體比對與解答生成時缺少權威佐證，容易優先推薦已標明屬性的競品。";
-    const fixText = action.recommendation_zh || "依循規範補齊相關內容與標籤。";
-    return `
-    <div class="action-card ${pClass}">
-      <div>
-        <span class="action-tag">第 ${idx + 1} 項 · 最優先 (P${idx + 1})</span>
-        <h3 style="font-size:1.1rem;color:var(--navy);margin-bottom:6px;">${escapeHtml(action.target_zh || "核心診斷項目")}</h3>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">改善類別：${escapeHtml(friendlyLabel(ACTION_TYPE_LABELS, action.type, "網站內容"))}</div>
-        <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">${escapeHtml(action.recommendation_zh || "")}</p>
-      </div>
-      <button type="button" class="diagnostic-toggle-btn" onclick="toggleDiagnostic('diag-${idx}', this)">
-        點擊查看當前缺失與建議 ▾
-      </button>
-      <div class="diagnostic-drawer" id="diag-${idx}">
-        <div class="diag-block flaw">
-          <strong>❌ 當前具體缺失：</strong>
-          <p>${escapeHtml(flawText)}</p>
-        </div>
-        <div class="diag-block impact">
-          <strong>⚠️ 對 AI 推薦的負面影響：</strong>
-          <p>${escapeHtml(impactText)}</p>
-        </div>
-        <div class="diag-block fix">
-          <strong>💡 具體改善方向：</strong>
-          <p>${escapeHtml(fixText)}</p>
-        </div>
-      </div>
-    </div>`;
-  }).join("");
+    <!-- 1. AI Real Transcript & Benchmark -->
+    <div class="report-sec-head">
+      <h2>顧客真實提問與 AI 搜尋回答實錄</h2>
+      <span>模擬顧客尋找服務時的回答全文比對</span>
+    </div>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">下面這些問題皆刻意未包含您的品牌名稱，模擬顧客只描述情境與需求時，AI 搜尋引擎的實際推薦與引述行為。</p>
+    ${queryCardsHtml}
 
-  return `<!doctype html>
+    <!-- 2. 12-Point Technical Matrix -->
+    <div class="report-sec-head">
+      <h2>網站技術與內容結構 12 項詳細體檢清單</h2>
+      <span>客觀檢驗機器人能否順暢讀取並摘錄你的網站</span>
+    </div>
+    <div class="matrix-grid">
+      ${matrixCol1}
+      ${matrixCol2}
+      ${matrixCol3}
+    </div>
+
+    <!-- 3. External Authority Sources -->
+    <div class="report-sec-head">
+      <h2>AI 搜尋參考的外部網站來源</h2>
+      <span>AI 引擎認識你或競品時，所依據的外部平台數據</span>
+    </div>
+    <div class="authority-box">
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">
+        AI 不只閱讀您的官網，更會在網路上交叉比對第三方評測。以下為本次檢驗中 AI 搜尋引擎所參考的重要外部來源：
+      </p>
+      <div class="auth-grid">
+        ${authorityCardsHtml}
+      </div>
+    </div>
+
+    <!-- 4. Core Diagnostic Actions -->
+    <div class="report-sec-head">
+      <h2>網站核心診斷與優化建議</h2>
+      <span>點擊卡片展開當前具體缺失、AI 判讀障礙與修復方向</span>
+    </div>
+    <div class="action-cards-grid">
+      ${actionCardsHtml || '<div class="action-card p1"><p style="color:var(--muted);">目前暫無重大缺失需立即處理。</p></div>'}
+    </div>
+
+${limitationsCard(audit)}
+
+    <!-- Bottom Actions -->
+    <div class="report-bottom-cta">
+      <a class="btn btn-outline" href="/report/${encodeURIComponent(report.id)}/markdown" data-track-action="download_report">下載這份報告</a>
+      <a class="btn" href="${TALLY_FORM_URL}" target="_blank" rel="noopener" data-track-action="book_report_interpretation">找人幫你解讀報告</a>
+    </div>
+  </div>
+</main>
+${CLASSIC_REPORT_SCRIPT}
+${reportTrackingHtml(report.id)}</body></html>`;
+}
+
+const CLASSIC_REPORT_HEAD = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>${GA_TAG_HTML}
 <title>GeoCheck — AI 信任值報告</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=lslabs-20261023"/>
@@ -372,11 +263,24 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--bg-alt);lin
   .report-bottom-cta .btn{width:100%;justify-content:center}
 }
 </style>
-</head>
-<body>
-<main class="report-view-container">
-  <div class="wrap">
-    <div class="report-nav-bar">
+</head>`;
+
+const CLASSIC_REPORT_SCRIPT = `<script>
+function toggleTranscript(id, btn) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+function toggleDiagnostic(id, btn) {
+  const el = document.getElementById(id);
+  if (el) {
+    const isOpen = el.classList.toggle('open');
+    btn.textContent = isOpen ? '收起詳細診斷 ▲' : '點擊查看當前缺失與建議 ▾';
+  }
+}
+</script>`;
+
+function reportNavBar(report) {
+  return `    <div class="report-nav-bar">
       <div>
         <h1>GeoCheck — AI 信任值健檢報告 <small style="font-size:0.55em;color:var(--muted);font-weight:700;margin-left:6px">By LS-Labs</small></h1>
         <div class="report-meta-url">受測網址：${escapeHtml(report.url)} · 檢測時間：${escapeHtml(formatReportTime(report.createdAt))}</div>
@@ -384,11 +288,18 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--bg-alt);lin
       <div>
         <a class="btn btn-outline" href="/#top" data-track-action="run_another_analysis">← 回到主頁重新檢測</a>
       </div>
-    </div>
+    </div>`;
+}
 
-    <!-- Dual Metric Cards -->
-    <div class="dual-score-grid">
-      <!-- AI Trust Index (Primary) -->
+function trustScoreCard(score) {
+  const measured = score.evidence_status === "measured";
+  const scoreValue = Number.isFinite(score.value) ? score.value : "—";
+  const scoreContext = measured
+    ? "現在愈來愈多人直接問 AI「有沒有推薦的店」。AI 信任值就是在回答這類問題時，AI 有沒有講到你、有沒有把你的官網當成答案來源。分數越高，代表你在 AI 給的答案裡越常出現。"
+    : "這次沒有拿到足夠可判讀的 AI 回答，所以先不給分數。沒有分數不代表 0 分，只代表這次的資料還不足以下判斷。";
+  const adoptionVal = score.breakdown?.answer_adoption ? (Number.isFinite(score.breakdown.answer_adoption.value) ? score.breakdown.answer_adoption.value + "%" : "資料不足") : "—";
+  const sourceVal = score.breakdown?.source_evidence ? (Number.isFinite(score.breakdown.source_evidence.value) ? score.breakdown.source_evidence.value + "%" : "資料不足") : "—";
+  return `      <!-- AI Trust Index (Primary) -->
       <div class="score-hero-card primary">
         <span class="badge" style="background:#FFFBEB;color:#F59E0B;margin-bottom:8px;">主分數 · 觀測 AI 外部回答</span>
         <h2 style="font-size:1.3rem;color:var(--navy);text-align:left;">AI 信任值 (AI Trust Index)</h2>
@@ -404,9 +315,14 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--bg-alt);lin
           <li>• AI 回答裡有引用你的官網 (占 35%)：<strong>${sourceVal}</strong></li>
           <li>• 註記：這次一共問了 ${escapeHtml(score.denominator?.total_runs ?? 0)} 題，其中 ${escapeHtml(score.denominator?.valid_runs ?? 0)} 題拿到可以判讀的回答。沒拿到回答的題目不會被當成 0 分。少於兩題有效查詢時封頂 69 分。</li>
         </ul>
-      </div>
+      </div>`;
+}
 
-      <!-- Site Readiness (Secondary) -->
+function readinessCard(report, score, representativeSuccess) {
+  const readinessValue = Number.isFinite(score.site_readiness_value) ? score.site_readiness_value : "—";
+  const crawlQuality = report.homepage?.crawlQuality || {};
+  const crawlText = friendlyLabel(CRAWL_STATUS_LABELS, crawlQuality.status || "unknown", "這次沒有取得讀取結果");
+  return `      <!-- Site Readiness (Secondary) -->
       <div class="score-hero-card secondary">
         <span class="badge" style="background:#EFF6FF;color:var(--navy);margin-bottom:8px;">站內準備度 · 基礎體質不補分</span>
         <h2 style="font-size:1.3rem;color:var(--navy);text-align:left;">網站基礎體質 (Site Readiness)</h2>
@@ -421,52 +337,197 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--bg-alt);lin
           <li>• 機器人存取 (robots.txt)：<strong>${crawlQuality.robotsReadable ? "正常開放 (Pass)" : "受限或未知"}</strong></li>
           <li>• 說明：此分數看網站本身好不好讀，不計入 AI 信任值主分數，體質好不保證被 AI 推薦。</li>
         </ul>
+      </div>`;
+}
+
+function queryCards(obsList, report) {
+  return obsList.length ? obsList.map((item, idx) => {
+    const isMentioned = Boolean(item.brandMentioned);
+    const isCited = Boolean(item.firstPartyCited);
+    const mentionPill = isMentioned
+      ? `<span class="status-pill success">提到品牌 (內文採用 ✓)</span>`
+      : `<span class="status-pill muted">✕ 未明確採用品牌名</span>`;
+    const citePill = isCited
+      ? `<span class="status-pill success">引用官網 (官方 URL ✓)</span>`
+      : `<span class="status-pill muted">✕ 未引用官網</span>`;
+    const answerText = item.answer
+      ? escapeHtml(item.answer)
+      : (isMentioned ? "AI 於檢索答案中直接提及受測品牌相關服務與特色。" : "AI 於本次檢索中未將受測店家列為主要推薦，多提及同業品牌。");
+    const sourceList = (item.sourceDomains || []).map((d) => escapeHtml(d)).join("、") || "無外部引用記錄";
+    return `
+    <div class="query-obs-card">
+      <div class="query-card-top">
+        <div>
+          <span style="font-size:0.75rem;background:var(--teal-subtle);color:var(--teal-d);padding:2px 8px;border-radius:4px;font-weight:700;margin-bottom:4px;display:inline-block;">情境問題 ${idx + 1}</span>
+          <strong style="color:var(--navy);font-size:1rem;display:block;">「${escapeHtml(item.query || "")}」</strong>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">測試引擎：AI 搜尋引擎 (連網檢索) · 檢驗標的：${escapeHtml(report.url)}</div>
+        </div>
+        <div>${mentionPill}</div>
+        <div>${citePill}</div>
       </div>
-    </div>
-
-    <!-- 1. AI Real Transcript & Benchmark -->
-    <div class="report-sec-head">
-      <h2>顧客真實提問與 AI 搜尋回答實錄</h2>
-      <span>模擬顧客尋找服務時的回答全文比對</span>
-    </div>
-    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">下面這些問題皆刻意未包含您的品牌名稱，模擬顧客只描述情境與需求時，AI 搜尋引擎的實際推薦與引述行為。</p>
-    ${queryCardsHtml}
-
-    <!-- 2. 12-Point Technical Matrix -->
-    <div class="report-sec-head">
-      <h2>網站技術與內容結構 12 項詳細體檢清單</h2>
-      <span>客觀檢驗機器人能否順暢讀取並摘錄你的網站</span>
-    </div>
-    <div class="matrix-grid">
-      ${matrixCol1}
-      ${matrixCol2}
-      ${matrixCol3}
-    </div>
-
-    <!-- 3. External Authority Sources -->
-    <div class="report-sec-head">
-      <h2>AI 搜尋參考的外部網站來源</h2>
-      <span>AI 引擎認識你或競品時，所依據的外部平台數據</span>
-    </div>
-    <div class="authority-box">
-      <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">
-        AI 不只閱讀您的官網，更會在網路上交叉比對第三方評測。以下為本次檢驗中 AI 搜尋引擎所參考的重要外部來源：
-      </p>
-      <div class="auth-grid">
-        ${authorityCardsHtml}
+      <button type="button" class="transcript-toggle-btn" onclick="toggleTranscript('t${idx}', this)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>查看 AI 生成回答全文與引述比對</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="transcript-body" id="t${idx}">
+        <p><b>【AI 生成回答原文摘錄】：</b><br>${answerText}</p>
+        <div class="transcript-tag-box">
+          <span class="t-tag self" style="${isMentioned ? '' : 'background:#FEE2E2;color:#991B1B;'}">受測店家：${isMentioned ? '主動採用 ✓' : '未在正文被點名 ✕'}</span>
+          <span class="t-tag source">引述來源：${sourceList}</span>
+        </div>
       </div>
-    </div>
+    </div>`;
+  }).join("") : `
+    <div class="query-obs-card"><p style="color:var(--muted);">本次檢測尚未產出足夠的有效觀測題目。</p></div>`;
+}
 
-    <!-- 4. Core Diagnostic Actions -->
-    <div class="report-sec-head">
-      <h2>網站核心診斷與優化建議</h2>
-      <span>點擊卡片展開當前具體缺失、AI 判讀障礙與修復方向</span>
-    </div>
-    <div class="action-cards-grid">
-      ${actionCardsHtml || '<div class="action-card p1"><p style="color:var(--muted);">目前暫無重大缺失需立即處理。</p></div>'}
-    </div>
+// The twelve checks of the matrix, read off the issue list and the content gaps.
+function matrixChecks(issues, gaps) {
+  const hasRobotsIssue = issues.some((i) => i.check === "Googlebot access" || i.check === "OAI-SearchBot" || i.check === "Claude-SearchBot");
+  const hasSitemapIssue = issues.some((i) => i.check === "Sitemap");
+  const hasFetchIssue = issues.some((i) => i.check === "Homepage fetchability");
+  const hasTitleIssue = issues.some((i) => i.check === "HTML title");
+  const hasMetaIssue = issues.some((i) => i.check === "Meta description");
+  const hasSchemaIssue = issues.some((i) => i.check === "Structured data");
+  const hasCanonicalIssue = issues.some((i) => i.check === "Canonical");
+  const hasFaqGap = gaps.some((g) => g.includes("問答") || g.includes("FAQ"));
+  const hasPriceGap = gaps.some((g) => g.includes("價格") || g.includes("費用") || g.includes("菜單"));
+  const hasLocationGap = gaps.some((g) => g.includes("地址") || g.includes("地點") || g.includes("交通"));
+  const hasProofGap = gaps.some((g) => g.includes("評價") || g.includes("背書") || g.includes("案例"));
+  return { hasRobotsIssue, hasSitemapIssue, hasFetchIssue, hasTitleIssue, hasMetaIssue, hasSchemaIssue, hasCanonicalIssue, hasFaqGap, hasPriceGap, hasLocationGap, hasProofGap };
+}
 
-    <!-- Limitations -->
+function crawlMatrixColumn({ hasRobotsIssue, hasSitemapIssue, hasFetchIssue }) {
+  return `
+    <div class="matrix-col">
+      <div class="matrix-col-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        1. AI 爬蟲可讀性 (Crawl)
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasRobotsIssue ? 'chk-fail' : 'chk-pass'}">${hasRobotsIssue ? '缺失' : '通過'}</span>
+        <div><b>robots.txt 存取權限</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasRobotsIssue ? '部分 AI 搜尋爬蟲存取受阻' : '未封鎖主串流 AI 搜尋爬蟲'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasSitemapIssue ? 'chk-warn' : 'chk-pass'}">${hasSitemapIssue ? '待修' : '通過'}</span>
+        <div><b>sitemap.xml 索引清單</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasSitemapIssue ? '網站地圖未設定或格式不全' : '成功讀取重要頁面索引'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasFetchIssue ? 'chk-fail' : 'chk-pass'}">${hasFetchIssue ? '異常' : '通過'}</span>
+        <div><b>HTTP 伺服器響應速度</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasFetchIssue ? '伺服器讀取異常或連線逾時' : '首頁正常回應 (HTTP 200)'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge chk-warn">建議</span>
+        <div><b>llms.txt AI 專用摘要</b><br><span style="color:var(--muted);font-size:0.8rem;">建議部署 /llms.txt 加深語意識別</span></div>
+      </div>
+    </div>`;
+}
+
+function seoMatrixColumn({ hasTitleIssue, hasMetaIssue, hasCanonicalIssue, hasSchemaIssue }) {
+  return `
+    <div class="matrix-col">
+      <div class="matrix-col-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        2. 標籤與結構語意 (SEO)
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasTitleIssue ? 'chk-warn' : 'chk-pass'}">${hasTitleIssue ? '待修' : '通過'}</span>
+        <div><b>首頁 Title 服務屬性</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasTitleIssue ? '標題缺少核心服務關鍵字' : '標題清楚標示品牌與服務'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasMetaIssue ? 'chk-warn' : 'chk-pass'}">${hasMetaIssue ? '待修' : '通過'}</span>
+        <div><b>Meta Description 說明</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasMetaIssue ? '摘要過短或缺少主要業務敘述' : '具備清晰之門市或服務簡介'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasCanonicalIssue ? 'chk-warn' : 'chk-pass'}">${hasCanonicalIssue ? '待修' : '通過'}</span>
+        <div><b>規範網址與 OpenGraph</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasCanonicalIssue ? 'canonical 或社交標籤需補齊' : '標準網址與社交標籤健全'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasSchemaIssue ? 'chk-fail' : 'chk-pass'}">${hasSchemaIssue ? '缺失' : '通過'}</span>
+        <div><b>LocalBusiness 結構化資料</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasSchemaIssue ? '缺少 Schema JSON-LD 實體標記' : '已部署結構化實體資料'}</span></div>
+      </div>
+    </div>`;
+}
+
+function citeabilityMatrixColumn({ hasFaqGap, hasPriceGap, hasLocationGap, hasProofGap }) {
+  return `
+    <div class="matrix-col">
+      <div class="matrix-col-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 12 12 16 14"></polygon></svg>
+        3. 內容可引用性 (Citeability)
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasFaqGap ? 'chk-fail' : 'chk-pass'}">${hasFaqGap ? '缺失' : '通過'}</span>
+        <div><b>常見問答 (FAQ) 模組</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasFaqGap ? '缺少針對顧客疑慮的一問一答' : '站內具備清楚問答段落'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasPriceGap ? 'chk-warn' : 'chk-pass'}">${hasPriceGap ? '待修' : '通過'}</span>
+        <div><b>文字化服務與價格表</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasPriceGap ? '以圖片呈現或缺少明確文字價目' : '服務項目與價格資訊皆以文字呈現'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasLocationGap ? 'chk-warn' : 'chk-pass'}">${hasLocationGap ? '待補' : '通過'}</span>
+        <div><b>地理位置與聯絡資訊</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasLocationGap ? '地址、電話或交通資訊不夠顯眼' : '門市地址與營業時間標示明確'}</span></div>
+      </div>
+      <div class="check-item">
+        <span class="chk-badge ${hasProofGap ? 'chk-warn' : 'chk-pass'}">${hasProofGap ? '待補' : '通過'}</span>
+        <div><b>顧客好評與客觀背書</b><br><span style="color:var(--muted);font-size:0.8rem;">${hasProofGap ? '缺少第三方評測或案例佐證' : '包含豐富真實評價與背書'}</span></div>
+      </div>
+    </div>`;
+}
+
+function authorityCards(matchedDomains, obsList, report) {
+  const allExternal = [...new Set([...matchedDomains, ...obsList.flatMap((o) => o.sourceDomains || [])])].slice(0, 4);
+  return allExternal.length ? allExternal.map((domain) => `
+    <div class="auth-card">
+      <strong>${escapeHtml(domain)}</strong>
+      <span>AI 搜尋引擎於此平台檢索並交叉比對店家與行業相關事實。</span>
+    </div>
+  `).join("") : `
+    <div class="auth-card">
+      <strong>店家官網 (${escapeHtml(new URL(report.url).hostname.replace(/^www\./, ""))})</strong>
+      <span>目前主要依據第一方官方網站進行基礎解析。</span>
+    </div>`;
+}
+
+function actionCards(actions, issues) {
+  return actions.slice(0, 4).map((action, idx) => {
+    const pClass = `p${(idx % 4) + 1}`;
+    const matchedIssue = issues.find((i) => i.check === action.type || i.target_zh === action.target_zh) || issues[idx] || {};
+    const flawText = matchedIssue.detail_zh || "相關屬性或結構化內容尚待補齊。";
+    const impactText = matchedIssue.impact_zh || "AI 在進行實體比對與解答生成時缺少權威佐證，容易優先推薦已標明屬性的競品。";
+    const fixText = action.recommendation_zh || "依循規範補齊相關內容與標籤。";
+    return `
+    <div class="action-card ${pClass}">
+      <div>
+        <span class="action-tag">第 ${idx + 1} 項 · 最優先 (P${idx + 1})</span>
+        <h3 style="font-size:1.1rem;color:var(--navy);margin-bottom:6px;">${escapeHtml(action.target_zh || "核心診斷項目")}</h3>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">改善類別：${escapeHtml(friendlyLabel(ACTION_TYPE_LABELS, action.type, "網站內容"))}</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">${escapeHtml(action.recommendation_zh || "")}</p>
+      </div>
+      <button type="button" class="diagnostic-toggle-btn" onclick="toggleDiagnostic('diag-${idx}', this)">
+        點擊查看當前缺失與建議 ▾
+      </button>
+      <div class="diagnostic-drawer" id="diag-${idx}">
+        <div class="diag-block flaw">
+          <strong>❌ 當前具體缺失：</strong>
+          <p>${escapeHtml(flawText)}</p>
+        </div>
+        <div class="diag-block impact">
+          <strong>⚠️ 對 AI 推薦的負面影響：</strong>
+          <p>${escapeHtml(impactText)}</p>
+        </div>
+        <div class="diag-block fix">
+          <strong>💡 具體改善方向：</strong>
+          <p>${escapeHtml(fixText)}</p>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function limitationsCard(audit) {
+  return `    <!-- Limitations -->
     <div class="limits-card">
       <h3>看分數之前，先知道它不能代表什麼</h3>
       <ul>
@@ -476,29 +537,7 @@ body{font-family:var(--font-sans);color:var(--text);background:var(--bg-alt);lin
         <li>報告給的是可以追查的線索，不保證任何搜尋排名或 AI 之後的引用結果。</li>
         ${(audit.limitations_zh || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
       </ul>
-    </div>
-
-    <!-- Bottom Actions -->
-    <div class="report-bottom-cta">
-      <a class="btn btn-outline" href="/report/${encodeURIComponent(report.id)}/markdown" data-track-action="download_report">下載這份報告</a>
-      <a class="btn" href="${TALLY_FORM_URL}" target="_blank" rel="noopener" data-track-action="book_report_interpretation">找人幫你解讀報告</a>
-    </div>
-  </div>
-</main>
-<script>
-function toggleTranscript(id, btn) {
-  const el = document.getElementById(id);
-  if (el) el.classList.toggle('open');
-}
-function toggleDiagnostic(id, btn) {
-  const el = document.getElementById(id);
-  if (el) {
-    const isOpen = el.classList.toggle('open');
-    btn.textContent = isOpen ? '收起詳細診斷 ▲' : '點擊查看當前缺失與建議 ▾';
-  }
-}
-</script>
-${reportTrackingHtml(report.id)}</body></html>`;
+    </div>`;
 }
 
 function reportTrackingHtml(reportId) {
@@ -565,36 +604,9 @@ function realLiteReportMarkdown(report) {
   const score = audit.score || {};
   const observation = audit.perplexity_observation || {};
   const authority = audit.authority_evidence || {};
-  const answerRate = score.breakdown?.answer_adoption?.value;
-  const sourceRate = score.breakdown?.source_evidence?.value;
-  return `# 你的網站在 AI 搜尋裡的表現
+  return `${markdownScoreSection(report, score)}
 
-- 網址：${report.url}
-- 檢測時間：${formatReportTime(report.createdAt)}
-- 報告編號：${report.id}
-- 版本：${score.algorithm_version || report.algorithmVersion || ""}
-
-## AI 信任值
-
-- AI 信任值：${score.value ?? "這次資料不足，暫不評分"}
-- AI 回答裡有提到你的品牌：${Number.isFinite(answerRate) ? `${answerRate}%` : "資料不足"}（占分數 65%）
-- AI 回答裡有引用你的官網：${Number.isFinite(sourceRate) ? `${sourceRate}%` : "資料不足"}（占分數 35%）
-- 拿到可判讀回答的題數：${score.denominator?.valid_runs ?? 0} / ${score.denominator?.total_runs ?? 0}（沒拿到回答的題目不算 0 分）
-- 網站基礎體質：${score.site_readiness_value ?? "資料不足"} / 100（不計入 AI 信任值）
-
-${score.summary_zh || ""}
-
-## 顧客這樣問的時候，AI 怎麼回答
-
-下面這些問題都沒有寫出你的店名或品牌名，模擬顧客還不認識你時會怎麼問。
-
-- 拿到回答的題數：${observation.measuredQueryCount ?? 0} / ${observation.queryCount ?? 0}
-- 有提到你的比例：${observation.mentionRate ?? "資料不足"}%
-- 有連到你官網的比例：${observation.citationRate ?? "資料不足"}%
-- 網路上有沒有其他網站在談你：${authority.entityGrounded ? "有找到" : "這次沒有找到足夠的資料"}
-- 找到的相關網站：${(authority.matchedExternalDomains || []).join("、") || "無"}
-
-${(observation.observations || []).map((item) => `- ${item.query}：${item.brandMentioned ? "有提到你" : "沒提到你"}；${item.firstPartyCited ? "有連到官網" : "沒有連到官網"}`).join("\n")}
+${markdownObservationSection(observation, authority)}
 
 ## 網站上建議修正的地方
 
@@ -612,6 +624,41 @@ ${(audit.priority_actions || []).map((action, index) => `- 第 ${index + 1} 件�
 
 ${(audit.limitations_zh || []).map((item) => `- ${item}`).join("\n")}
 `;
+}
+
+function markdownScoreSection(report, score) {
+  const answerRate = score.breakdown?.answer_adoption?.value;
+  const sourceRate = score.breakdown?.source_evidence?.value;
+  return `# 你的網站在 AI 搜尋裡的表現
+
+- 網址：${report.url}
+- 檢測時間：${formatReportTime(report.createdAt)}
+- 報告編號：${report.id}
+- 版本：${score.algorithm_version || report.algorithmVersion || ""}
+
+## AI 信任值
+
+- AI 信任值：${score.value ?? "這次資料不足，暫不評分"}
+- AI 回答裡有提到你的品牌：${Number.isFinite(answerRate) ? `${answerRate}%` : "資料不足"}（占分數 65%）
+- AI 回答裡有引用你的官網：${Number.isFinite(sourceRate) ? `${sourceRate}%` : "資料不足"}（占分數 35%）
+- 拿到可判讀回答的題數：${score.denominator?.valid_runs ?? 0} / ${score.denominator?.total_runs ?? 0}（沒拿到回答的題目不算 0 分）
+- 網站基礎體質：${score.site_readiness_value ?? "資料不足"} / 100（不計入 AI 信任值）
+
+${score.summary_zh || ""}`;
+}
+
+function markdownObservationSection(observation, authority) {
+  return `## 顧客這樣問的時候，AI 怎麼回答
+
+下面這些問題都沒有寫出你的店名或品牌名，模擬顧客還不認識你時會怎麼問。
+
+- 拿到回答的題數：${observation.measuredQueryCount ?? 0} / ${observation.queryCount ?? 0}
+- 有提到你的比例：${observation.mentionRate ?? "資料不足"}%
+- 有連到你官網的比例：${observation.citationRate ?? "資料不足"}%
+- 網路上有沒有其他網站在談你：${authority.entityGrounded ? "有找到" : "這次沒有找到足夠的資料"}
+- 找到的相關網站：${(authority.matchedExternalDomains || []).join("、") || "無"}
+
+${(observation.observations || []).map((item) => `- ${item.query}：${item.brandMentioned ? "有提到你" : "沒提到你"}；${item.firstPartyCited ? "有連到官網" : "沒有連到官網"}`).join("\n")}`;
 }
 
 module.exports = { normalizeReportForClient, reportHtml, reportMarkdown };

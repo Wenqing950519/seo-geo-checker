@@ -171,47 +171,66 @@ async function fetchHomepage(url) {
     }
   }
 
-  if (!chosen) throw translateError || scraplingStealthError || scraplingDynamicError || browserError || httpError || new AppError("Unable to fetch homepage", { stage: "fetch_homepage", retryable: true });
+  const results = { http: httpResult, browser: browserResult, scraplingDynamic: scraplingDynamicResult, scraplingStealth: scraplingStealthResult, translate: translateResult };
+  const errors = { http: httpError, browser: browserError, scraplingDynamic: scraplingDynamicError, scraplingStealth: scraplingStealthError, translate: translateError };
+  if (!chosen) throw latestError(errors);
 
   const crawlQuality = assessCrawlQuality(chosen);
-  if (!crawlQuality.scorable) {
-    throw new AppError("首頁資料不足，無法產生可信分數", {
-      statusCode: 422,
-      stage: "crawl_quality",
-      retryable: false,
-      details: {
-        crawlQuality,
-        httpError: httpError?.message,
-        browserError: browserError?.message,
-        browserErrorStage: browserError?.stage,
-        browserErrorDetails: browserError?.details,
-        scraplingDynamicError: scraplingDynamicError?.message,
-        scraplingStealthError: scraplingStealthError?.message,
-        translateError: translateError?.message,
-        translateErrorStage: translateError?.stage,
-        translateErrorDetails: translateError?.details,
-        fetchMethod: chosen.fetchMethod
-      }
-    });
-  }
+  if (!crawlQuality.scorable) throw unscorableError(crawlQuality, errors, chosen);
 
   return {
     ...chosen,
     crawlQuality,
-    initialHtml: httpResult?.html || "",
-    initialText: httpResult?.text || "",
-    initialTextLength: httpResult?.text?.length || 0,
-    renderAttempted: renderNeeded,
-    renderGain: browserResult && httpResult ? Math.max(0, browserResult.text.length - httpResult.text.length) : 0,
-    renderError: browserError?.message || "",
-    crawlDiagnostics: {
-      http: httpResult ? assessCrawlQuality(httpResult) : { status: "failed", error: httpError?.message || "unknown" },
-      browser: browserResult ? assessCrawlQuality(browserResult) : renderNeeded ? { status: "failed", error: browserError?.message || "unavailable" } : { status: "not_needed" },
-      scraplingDynamic: scraplingDynamicResult ? assessCrawlQuality(scraplingDynamicResult) : { status: "not_used", error: scraplingDynamicError?.message || "" },
-      scraplingStealth: scraplingStealthResult ? assessCrawlQuality(scraplingStealthResult) : { status: "not_used", error: scraplingStealthError?.message || "" },
-      googleTranslate: translateResult ? assessCrawlQuality(translateResult) : { status: "not_used", error: translateError?.message || "" },
-      selectedMethod: chosen.fetchMethod
+    ...renderSummary(results, errors, renderNeeded),
+    crawlDiagnostics: crawlDiagnostics({ results, errors, renderNeeded, chosen })
+  };
+}
+
+// The error of the last stage that ran, when no stage produced a page.
+function latestError(errors) {
+  return errors.translate || errors.scraplingStealth || errors.scraplingDynamic || errors.browser || errors.http || new AppError("Unable to fetch homepage", { stage: "fetch_homepage", retryable: true });
+}
+
+function unscorableError(crawlQuality, errors, chosen) {
+  return new AppError("首頁資料不足，無法產生可信分數", {
+    statusCode: 422,
+    stage: "crawl_quality",
+    retryable: false,
+    details: {
+      crawlQuality,
+      httpError: errors.http?.message,
+      browserError: errors.browser?.message,
+      browserErrorStage: errors.browser?.stage,
+      browserErrorDetails: errors.browser?.details,
+      scraplingDynamicError: errors.scraplingDynamic?.message,
+      scraplingStealthError: errors.scraplingStealth?.message,
+      translateError: errors.translate?.message,
+      translateErrorStage: errors.translate?.stage,
+      translateErrorDetails: errors.translate?.details,
+      fetchMethod: chosen.fetchMethod
     }
+  });
+}
+
+function renderSummary(results, errors, renderNeeded) {
+  return {
+    initialHtml: results.http?.html || "",
+    initialText: results.http?.text || "",
+    initialTextLength: results.http?.text?.length || 0,
+    renderAttempted: renderNeeded,
+    renderGain: results.browser && results.http ? Math.max(0, results.browser.text.length - results.http.text.length) : 0,
+    renderError: errors.browser?.message || ""
+  };
+}
+
+function crawlDiagnostics({ results, errors, renderNeeded, chosen }) {
+  return {
+    http: results.http ? assessCrawlQuality(results.http) : { status: "failed", error: errors.http?.message || "unknown" },
+    browser: results.browser ? assessCrawlQuality(results.browser) : renderNeeded ? { status: "failed", error: errors.browser?.message || "unavailable" } : { status: "not_needed" },
+    scraplingDynamic: results.scraplingDynamic ? assessCrawlQuality(results.scraplingDynamic) : { status: "not_used", error: errors.scraplingDynamic?.message || "" },
+    scraplingStealth: results.scraplingStealth ? assessCrawlQuality(results.scraplingStealth) : { status: "not_used", error: errors.scraplingStealth?.message || "" },
+    googleTranslate: results.translate ? assessCrawlQuality(results.translate) : { status: "not_used", error: errors.translate?.message || "" },
+    selectedMethod: chosen.fetchMethod
   };
 }
 

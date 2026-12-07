@@ -43,14 +43,8 @@ async function fetchHomepageWithBrowser(url, previousError) {
 
     const settledPage = await waitForBotChallengeToClear(page);
     const { html, title, bodyTextLength, challengeWaitMs } = settledPage;
-    if (looksLikeBotChallenge(html, title, bodyTextLength)) {
-      throw new AppError("網站回傳了防機器人驗證頁，無法取得實際內容", {
-        statusCode: 403,
-        stage: "browser_challenge",
-        retryable: false,
-        details: { title, bodyTextLength, challengeWaitMs, previousError: previousError?.message }
-      });
-    }
+    const snapshot = { title, bodyTextLength, challengeWaitMs };
+    if (looksLikeBotChallenge(html, title, bodyTextLength)) throw challengeError(snapshot, previousError);
     if (!html || html.length < 100) throw browserError("瀏覽器渲染後仍沒有取得有效 HTML", previousError, true);
 
     return {
@@ -62,7 +56,7 @@ async function fetchHomepageWithBrowser(url, previousError) {
         contentType: (await response?.allHeaders().catch(() => ({})))?.["content-type"] || "text/html",
         xRobotsTag: (await response?.allHeaders().catch(() => ({})))?.["x-robots-tag"] || ""
       },
-      browserDiagnostics: { title, bodyTextLength, challengeWaitMs, previousError: previousError?.message || "", navigationError: navigationError?.message || "" }
+      browserDiagnostics: browserDiagnostics(snapshot, previousError, navigationError)
     };
   } catch (error) {
     if (error instanceof AppError) throw error;
@@ -70,6 +64,19 @@ async function fetchHomepageWithBrowser(url, previousError) {
   } finally {
     if (browser) await browser.close().catch(() => {});
   }
+}
+
+function challengeError({ title, bodyTextLength, challengeWaitMs }, previousError) {
+  return new AppError("網站回傳了防機器人驗證頁，無法取得實際內容", {
+    statusCode: 403,
+    stage: "browser_challenge",
+    retryable: false,
+    details: { title, bodyTextLength, challengeWaitMs, previousError: previousError?.message }
+  });
+}
+
+function browserDiagnostics({ title, bodyTextLength, challengeWaitMs }, previousError, navigationError) {
+  return { title, bodyTextLength, challengeWaitMs, previousError: previousError?.message || "", navigationError: navigationError?.message || "" };
 }
 
 function loadPlaywright() {

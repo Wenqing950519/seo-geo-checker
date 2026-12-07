@@ -1,54 +1,5 @@
 {
-  "apps/web/report/real-lite-audit-v2-core.js": {
-    "complexity": {
-      "count": 2
-    }
-  },
-  "apps/web/report/report-render.js": {
-    "complexity": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "packages/ai-providers/agnes.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/crawler/browser-fetch-v2.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/crawler/html-v2.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "packages/crawler/scrapling-fetch.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "services/api/application/provider-costs.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "services/api/server.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "services/cloudflare/audit/container-server.cjs": {
     "complexity": {
       "count": 1
     }

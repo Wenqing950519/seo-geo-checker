@@ -34,24 +34,7 @@ async function callAgnesJson(prompt, options = {}) {
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const payload = {
-        model,
-        messages: [
-          {
-            role: "system",
-            content: "You return only valid JSON. Do not include markdown fences or commentary."
-          },
-          {
-            role: "user",
-            content: prompt
-          }
-        ],
-        temperature: options.temperature ?? 0.2
-      };
-
-      if (useResponseFormat) {
-        payload.response_format = { type: "json_object" };
-      }
+      const payload = buildPayload(model, prompt, options, useResponseFormat);
 
       const response = await fetchWithTimeout(url, {
         method: "POST",
@@ -70,16 +53,7 @@ async function callAgnesJson(prompt, options = {}) {
           lastError = normalizeAgnesError(new Error(message));
           continue;
         }
-        throw new AppError(`Agnes API error: HTTP ${response.status} ${message}`, {
-          statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
-          stage: "agnes_api",
-          retryable: isRetryableStatus(response.status),
-          details: {
-            httpStatus: response.status,
-            attempt,
-            retryAfter: response.headers.get("retry-after") || undefined
-          }
-        });
+        throw httpError(response, message, attempt);
       }
 
       const data = safeParseJson(raw, "Agnes HTTP response was not valid JSON");
@@ -93,33 +67,7 @@ async function callAgnesJson(prompt, options = {}) {
         });
       }
 
-      try {
-        return {
-          json: JSON.parse(text),
-          latencyMs: Date.now() - started,
-          model,
-          provider: "agnes",
-          attempts: attempt
-        };
-      } catch {
-        const repaired = extractJsonObject(text);
-        if (repaired) {
-          return {
-            json: repaired,
-            latencyMs: Date.now() - started,
-            model,
-            provider: "agnes",
-            attempts: attempt,
-            repairedJson: true
-          };
-        }
-        throw new AppError("Agnes response was not valid JSON", {
-          statusCode: 502,
-          stage: "agnes_json",
-          retryable: true,
-          details: { attempt, rawPreview: text.slice(0, 500) }
-        });
-      }
+      return parseAnswer(text, { started, model, attempt });
     } catch (error) {
       lastError = normalizeAgnesError(error);
       if (!lastError.retryable || attempt === attempts) break;
@@ -138,6 +86,72 @@ async function testAgnesProvider() {
 }
 
 module.exports = { callAgnesJson, getAgnesConfig, testAgnesProvider };
+
+function buildPayload(model, prompt, options, useResponseFormat) {
+  const payload = {
+    model,
+    messages: [
+      {
+        role: "system",
+        content: "You return only valid JSON. Do not include markdown fences or commentary."
+      },
+      {
+        role: "user",
+        content: prompt
+      }
+    ],
+    temperature: options.temperature ?? 0.2
+  };
+
+  if (useResponseFormat) {
+    payload.response_format = { type: "json_object" };
+  }
+  return payload;
+}
+
+function httpError(response, message, attempt) {
+  return new AppError(`Agnes API error: HTTP ${response.status} ${message}`, {
+    statusCode: response.status >= 500 || response.status === 429 ? 503 : response.status,
+    stage: "agnes_api",
+    retryable: isRetryableStatus(response.status),
+    details: {
+      httpStatus: response.status,
+      attempt,
+      retryAfter: response.headers.get("retry-after") || undefined
+    }
+  });
+}
+
+// The answer as JSON, or the JSON object found inside it when the model wrapped it in other text.
+function parseAnswer(text, { started, model, attempt }) {
+  try {
+    return {
+      json: JSON.parse(text),
+      latencyMs: Date.now() - started,
+      model,
+      provider: "agnes",
+      attempts: attempt
+    };
+  } catch {
+    const repaired = extractJsonObject(text);
+    if (repaired) {
+      return {
+        json: repaired,
+        latencyMs: Date.now() - started,
+        model,
+        provider: "agnes",
+        attempts: attempt,
+        repairedJson: true
+      };
+    }
+    throw new AppError("Agnes response was not valid JSON", {
+      statusCode: 502,
+      stage: "agnes_json",
+      retryable: true,
+      details: { attempt, rawPreview: text.slice(0, 500) }
+    });
+  }
+}
 
 function normalizeBaseUrl(value) {
   return String(value || "").trim().replace(/\/+$/, "");
