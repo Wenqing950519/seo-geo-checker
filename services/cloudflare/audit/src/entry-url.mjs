@@ -28,9 +28,14 @@ export async function sha256(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// Campaign and click identifiers do not change the page, so links that differ only in them share
+// a report. Every other query parameter can select a different page and stays in the key.
+const TRACKING_PARAMETER = /^(?:utm_[^=]*|fbclid|gclid)$/i;
+
 export async function cacheKey(siteUrl, customQueries, pipelineVersion) {
   const parsed = new URL(siteUrl);
   parsed.hash = "";
+  parsed.search = parsed.search.slice(1).split("&").filter((pair) => !TRACKING_PARAMETER.test(pair.split("=")[0])).join("&");
   return sha256(JSON.stringify({
     entry_url: parsed.href,
     custom_queries: customQueries || [],

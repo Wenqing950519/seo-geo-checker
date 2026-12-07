@@ -29,7 +29,11 @@ const { recordAiUsage } = require("../../../packages/ai-providers/usage-meter.js
 const { QUERY_PLANNER_VERSION, buildGeoQueryPlanResolved, querySimilarity } = require("./query-planner.js");
 const { createMcacEngineClient, resolveMcacEngine } = require("./mcac-engines.js");
 
-const MCAC_PIPELINE_VERSION = `mcac-${MCAC_VERSION}-${MCAC_PROBE_SET_VERSION}-${MCAC_FLAG_RULES_VERSION}-planner${QUERY_PLANNER_VERSION}-p${PARSER_VERSION}`;
+// Raised when this file changes which pages the official reference values are read from, so a
+// report cached under the earlier rule is not reused. 2: a representative page that failed to
+// load stays eligible as a truth page, and readable representative pages are listed as sources.
+const TRUTH_SOURCE_RULES_VERSION = 2;
+const MCAC_PIPELINE_VERSION = `mcac-${MCAC_VERSION}-${MCAC_PROBE_SET_VERSION}-${MCAC_FLAG_RULES_VERSION}-planner${QUERY_PLANNER_VERSION}-p${PARSER_VERSION}-truth${TRUTH_SOURCE_RULES_VERSION}`;
 const MAX_ATTEMPTS_PER_QUESTION = 2;
 // Ten options with reasons and sources ran past 1,024 output tokens in 10 of 16 discovery
 // answers in the 2026-10-20 smoke; fact and action answers stay at the engine default.

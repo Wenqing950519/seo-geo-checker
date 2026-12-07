@@ -9,6 +9,10 @@ test("only exact resolved paths, query strings, ordered questions and pipeline v
   assert.equal(await key("/a#section"), await key("/a"));
   for (const other of ["/b", "/a/", "/a?branch=B"]) assert.notEqual(await key("/a"), await key(other));
   assert.notEqual(await key("/a?x=A"), await key("/a?x=a"));
+  // Campaign and click identifiers do not select a page; every other parameter can.
+  for (const tracked of ["/a?utm_source=line", "/a?fbclid=1&gclid=2", "/a?UTM_Campaign=x&utm_medium=social"]) assert.equal(await key(tracked), await key("/a"));
+  assert.equal(await key("/a?branch=B&utm_source=line"), await key("/a?branch=B"));
+  for (const kept of ["/a?utm=1", "/a?ref=fbclid", "/a?gclid_copy=1"]) assert.notEqual(await key(kept), await key("/a"));
   assert.notEqual(await key("/a", ["a","b"]), await key("/a", ["b","a"]));
   assert.notEqual(await key("/a"), await key("/a", [], "v2"));
 });
@@ -25,6 +29,28 @@ test("an Agent retry recovers one job, including under concurrent submission", a
   const other = await (await app.submit({ key, ip: "203.0.113.9" })).json();
   assert.notEqual(other.job_id, receipts[0].job_id);
   assert.equal(app.sql.prepare("SELECT COUNT(*) AS n FROM audit_request_admissions").get().n, 6);
+});
+
+test("a retry sends a job that has stayed queued to the queue again, once", async t => {
+  const app = auditWorkload();
+  t.after(() => app.close());
+  const key = randomUUID();
+  const sent = [];
+  // The process stopped after the job was written and before its message was sent.
+  app.env.AUDIT_JOBS.send = () => {};
+  const first = await (await app.submit({ key })).json();
+  app.env.AUDIT_JOBS.send = body => { sent.push(body); };
+  assert.equal((await (await app.submit({ key })).json()).status, "queued");
+  assert.deepEqual(sent, [], "a job that was queued a moment ago may still be waiting its turn");
+  app.sql.prepare("UPDATE audit_jobs SET updated_at = ? WHERE job_id = ?").run(new Date(Date.now() - 3 * 60_000).toISOString(), first.job_id);
+  const retries = await Promise.all(Array.from({ length: 3 }, () => app.submit({ key })));
+  for (const retry of retries) assert.equal((await retry.json()).job_id, first.job_id);
+  assert.deepEqual(sent, [{ job_id: first.job_id }], "of several retries arriving together, one sends");
+
+  app.sql.prepare("UPDATE audit_jobs SET updated_at = ? WHERE job_id = ?").run(new Date(Date.now() - 3 * 60_000).toISOString(), first.job_id);
+  app.env.AUDIT_JOBS.send = () => { throw new Error("queue unavailable"); };
+  assert.equal((await (await app.submit({ key })).json()).code, "queue_send_failed");
+  assert.equal((await (await app.request(first.poll_url)).json()).status, "failed", "a job that cannot be sent ends instead of staying queued");
 });
 
 test("cached limited reports retain their terminal state on submission and polling", async t => {

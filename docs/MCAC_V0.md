@@ -58,7 +58,7 @@ The score is the sum, with labels ≥ 80 能見度優異, 60–79 具備基礎�
 
 ## Operations
 
-- Report reuse requires the same resolved HTTP URL including path and query string, the same ordered custom questions, an unexpired report and the same pipeline version. URL fragments are omitted. Origin-only cache rows remain readable by report ID and age out normally. `AUDIT_PIPELINE_VERSION` must equal `${MCAC_PIPELINE_VERSION}-${engine}`; the test fails on drift.
+- Report reuse requires the same resolved HTTP URL including path and query string, the same ordered custom questions, an unexpired report and the same pipeline version. URL fragments and the tracking parameters `utm_*`, `fbclid` and `gclid` are omitted; every other query parameter stays. Origin-only cache rows remain readable by report ID and age out normally. `AUDIT_PIPELINE_VERSION` must equal `${MCAC_PIPELINE_VERSION}-${engine}`; the test fails on drift.
 - Queue retries: 1. A job whose last retry fails is marked `failed` (the dead-letter queue has no consumer).
 - Admission limits are not published. A daily ceiling (per Asia/Taipei day) and a per-client ceiling within a window apply to fresh audits only (cached results are never refused); the numbers live in the `AUDIT_LIMITS` secret (`{"daily":n,"per_ip":n,"per_ip_hours":n}`), and clients are counted by an HMAC of the IP (IPv6 by /64) keyed with the `AUDIT_IP_PEPPER` secret, never by the raw address. Without both secrets the Worker accepts no new audits (`/healthz` reports `limits_configured`). Over the per-client ceiling the answer is 429 `rate_limited` with no Retry-After; over the daily one, 429 `daily_limit_reached`.
 - The stored report's `id` is the id the Worker stores it under, and `/report/<id>/markdown` serves the Markdown download.
@@ -88,7 +88,7 @@ WHERE created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-7 days')
   AND status IN ('completed', 'completed_with_limitations');
 ```
 
-Queue publication and D1 admission use separate services. Reconcile old queued rows, expired running leases, and failed dispatches against Queue and provider records before starting another paid measurement.
+Queue publication and D1 admission use separate services. A retry with the same `Idempotency-Key` sends a job that has stayed queued for two minutes to the Queue again; the consumer claims a job only while it is queued, so a duplicate message does nothing. A job nobody retries still needs reconciliation. Reconcile old queued rows, expired running leases, and failed dispatches against Queue and provider records before starting another paid measurement.
 
 ## Limits
 

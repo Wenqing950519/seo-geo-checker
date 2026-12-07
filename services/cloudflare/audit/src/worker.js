@@ -235,12 +235,37 @@ function receipt(jobId, reportId, status, cacheHit) {
   return json(202, { job_id: jobId, report_id: reportId, status, poll_url: poll, diagnostics: { cache_hit: cacheHit } }, { Location: poll });
 }
 
-async function previousReceipt(db, jobId, siteUrl, queries) {
-  const job = await getJob(db, jobId);
+// A job is written before its queue message is sent. When the process stops in between, the job
+// stays queued with nothing to run it, so a retry of the same operation sends the message again.
+// The consumer claims a job only while it is queued, so a second message for it does nothing.
+const REDISPATCH_AFTER_MS = 2 * 60_000;
+
+async function dispatch(env, jobId) {
+  try {
+    await env.AUDIT_JOBS.send({ job_id: jobId });
+  } catch (error) {
+    await env.REPORTS_DB.prepare(`UPDATE audit_jobs SET status = 'failed', error_code = 'queue_send_failed',
+      updated_at = ?, completed_at = ? WHERE job_id = ? AND status = 'queued'`)
+      .bind(new Date().toISOString(), new Date().toISOString(), jobId).run();
+    throw Object.assign(new Error("queue_send_failed", { cause: error }), { status: 503, code: "queue_send_failed" });
+  }
+}
+
+// Moving updated_at forward is the claim: of several retries arriving together, one sends.
+async function redispatchStale(env, jobId) {
+  const now = Date.now();
+  const claim = await env.REPORTS_DB.prepare("UPDATE audit_jobs SET updated_at = ? WHERE job_id = ? AND status = 'queued' AND updated_at < ?")
+    .bind(new Date(now).toISOString(), jobId, new Date(now - REDISPATCH_AFTER_MS).toISOString()).run();
+  if (Number(claim.meta?.changes || 0) === 1) await dispatch(env, jobId);
+}
+
+async function previousReceipt(env, jobId, siteUrl, queries) {
+  const job = await getJob(env.REPORTS_DB, jobId);
   if (!job) return null;
   if (job.site_url !== siteUrl || job.custom_queries_json !== JSON.stringify(queries)) {
     return json(409, { error: "Use a new Idempotency-Key for a different request", code: "idempotency_conflict" });
   }
+  if (job.status === "queued") await redispatchStale(env, jobId);
   return receipt(jobId, job.report_id, job.status, JSON.parse(job.diagnostics_json).cache_hit === true);
 }
 
@@ -287,7 +312,7 @@ async function submitAudit(request, env) {
   }
   const jobId = token ? `aud_${await sha256(JSON.stringify([requestClient, token.toLowerCase()]))}` : `aud_${crypto.randomUUID()}`;
   if (token) {
-    const existing = await previousReceipt(env.REPORTS_DB, jobId, siteUrl, customQueries);
+    const existing = await previousReceipt(env, jobId, siteUrl, customQueries);
     if (existing) return existing;
   }
   return await queueSubmission(env, { jobId, siteUrl, customQueries, requestClient, token }, limits);
@@ -307,21 +332,12 @@ async function queueSubmission(env, input, limits) {
   const admission = await insertAuditJob(env, { ...input, key, reportId, status }, entry, limits, cached);
   if (Number(admission.meta?.changes || 0) !== 1) {
     if (token) {
-      const existing = await previousReceipt(env.REPORTS_DB, jobId, siteUrl, customQueries);
+      const existing = await previousReceipt(env, jobId, siteUrl, customQueries);
       if (existing) return existing;
     }
     return quotaRefusal(env, input.requestClient, limits);
   }
-  if (!cached) {
-    try {
-      await env.AUDIT_JOBS.send({ job_id: jobId });
-    } catch (error) {
-      await env.REPORTS_DB.prepare(`UPDATE audit_jobs SET status = 'failed', error_code = 'queue_send_failed',
-        updated_at = ?, completed_at = ? WHERE job_id = ? AND status = 'queued'`)
-        .bind(new Date().toISOString(), new Date().toISOString(), jobId).run();
-      throw Object.assign(new Error("queue_send_failed", { cause: error }), { status: 503, code: "queue_send_failed" });
-    }
-  }
+  if (!cached) await dispatch(env, jobId);
   return receipt(jobId, reportId, status, Boolean(cached));
 }
 
