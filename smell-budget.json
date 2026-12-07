@@ -5,9 +5,7 @@
     "knip"
   ],
   "suppressions": {
-    "complexity": 2,
-    "max-depth": 1,
-    "max-lines-per-function": 1
+    "complexity": 1
   },
   "exemptions": {
     "eslint-ignores": 7,

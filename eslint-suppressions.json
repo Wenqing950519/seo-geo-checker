@@ -3,16 +3,5 @@
     "complexity": {
       "count": 1
     }
-  },
-  "services/api/server.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
   }
 }
