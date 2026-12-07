@@ -27,7 +27,7 @@ test("concurrent public requests cannot exceed the per-client or daily paid-job 
     const sql = new DatabaseSync(":memory:");
     sql.exec(admissionSchema);
     sql.exec(`CREATE TABLE audit_jobs (job_id TEXT PRIMARY KEY, report_id TEXT, cache_key TEXT, site_url TEXT, custom_queries_json TEXT, status TEXT, created_at TEXT, updated_at TEXT, completed_at TEXT, diagnostics_json TEXT);
-      CREATE TABLE audit_reports (report_id TEXT, cache_key TEXT, expires_at TEXT, created_at TEXT);`);
+      CREATE TABLE audit_reports (report_json TEXT, report_id TEXT, cache_key TEXT, expires_at TEXT, created_at TEXT);`);
     const d1 = { prepare(query) {
       return { bind(...args) {
         return {

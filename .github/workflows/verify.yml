@@ -27,6 +27,8 @@ jobs:
         run: node scripts/smell-gate.mjs --base origin/main
       - run: npm run typecheck
       - run: npm test
+      - name: Replay GeoCheck workloads and verify call budgets and report contents
+        run: npm run benchmark:mcac -- 20 --verify
       - run: npm run test:coverage
       - run: npm run test:pages
       - run: npm run build

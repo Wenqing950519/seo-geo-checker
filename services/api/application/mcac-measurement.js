@@ -29,7 +29,11 @@ const { recordAiUsage } = require("../../../packages/ai-providers/usage-meter.js
 const { QUERY_PLANNER_VERSION, buildGeoQueryPlanResolved, querySimilarity } = require("./query-planner.js");
 const { createMcacEngineClient, resolveMcacEngine } = require("./mcac-engines.js");
 
-const MCAC_PIPELINE_VERSION = `mcac-${MCAC_VERSION}-${MCAC_PROBE_SET_VERSION}-${MCAC_FLAG_RULES_VERSION}-planner${QUERY_PLANNER_VERSION}-p${PARSER_VERSION}`;
+// Raised when this file changes which pages the official reference values are read from, so a
+// report cached under the earlier rule is not reused. 2: a representative page that failed to
+// load stays eligible as a truth page, and readable representative pages are listed as sources.
+const TRUTH_SOURCE_RULES_VERSION = 2;
+const MCAC_PIPELINE_VERSION = `mcac-${MCAC_VERSION}-${MCAC_PROBE_SET_VERSION}-${MCAC_FLAG_RULES_VERSION}-planner${QUERY_PLANNER_VERSION}-p${PARSER_VERSION}-truth${TRUTH_SOURCE_RULES_VERSION}`;
 const MAX_ATTEMPTS_PER_QUESTION = 2;
 // Ten options with reasons and sources ran past 1,024 output tokens in 10 of 16 discovery
 // answers in the 2026-10-20 smoke; fact and action answers stay at the engine default.
@@ -42,9 +46,76 @@ const FETCH_LIMITED_STAGES = new Set([
 ]);
 const RETRYABLE_CODES = new Set(["provider_rate_limited", "provider_unavailable", "provider_timeout"]);
 
-// The collaborators a measurement uses. Each can be replaced through options, which is how the
-// tests and the audit container supply their own.
-function resolveDependencies(options) {
+async function measureMcacSite(siteUrl, options = {}) {
+  const started = Date.now();
+  const deps = measurementDependencies(options);
+  const engine = selectedEngine(options);
+  const pipelineVersion = `${MCAC_PIPELINE_VERSION}-${engine.id}`;
+
+  let homepage;
+  try {
+    homepage = options.homepage || await deps.fetchHomepage(siteUrl);
+  } catch (error) {
+    if (FETCH_LIMITED_STAGES.has(error?.stage)) return limitedResult(siteUrl, engine, pipelineVersion, error, started);
+    throw error;
+  }
+  if (homepage?.fetchBlocked) return limitedResult(siteUrl, engine, pipelineVersion, { stage: "fetch_homepage", message: "fetch blocked" }, started);
+
+  const finalUrl = homepage.finalUrl || homepage.url || siteUrl;
+  const host = new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, "");
+  const siteType = safely(() => classifySite({ url: finalUrl, metadata: homepage.metadata, text: homepage.text }), "organization");
+  const technical = await safelyAsync(() => deps.fetchTechnicalSignals(siteUrl, homepage), {});
+  const representativePages = await safelyAsync(() => deps.fetchRepresentativePages(technical.representativeUrls || [], 3), []);
+  const signals = safely(() => collectScoringSignals({ homepage, technical, representativePages }), null);
+  const siteReadiness = signals ? safely(() => computeScoreV2(signals), null) : null;
+
+  // DeepSeek only: the planner's OpenAI/Gemini structured fallback stays off.
+  const [{ plan, plannerError, custom }, truth] = await Promise.all([
+    planQuestions(deps, { siteUrl: finalUrl, homepage, representativePages, siteType }, options),
+    readTruth(homepage, finalUrl, representativePages, deps.fetchTruthPage)
+  ]);
+  const discoveryQuestions = selectDiscovery(plan, custom);
+  const { brandName, location, brandTerms } = siteIdentity(homepage, host, plan);
+  const probes = questionsForSite(brandName, location, host, discoveryQuestions);
+  const client = probes.length ? (options.engineClient || createMcacEngineClient({ engine: engine.id })) : null;
+  const nextStart = pacedStarts(options.pacingMs ?? 800);
+  const outcomes = await Promise.all(probes.map(probe => askQuestion(probe, client, engine, options, nextStart)));
+  const results = outcomes.map(outcome => outcome.result);
+  const estimatedUsd = outcomes.reduce((sum, outcome) => sum + outcome.cost, 0);
+  const engineCalls = results.reduce((sum, result) => sum + result.attempts, 0);
+  const evaluation = await evaluateAnswers(results, { brandTerms, host }, truth, deps.resolveCitations);
+
+  return {
+    method: "mcac",
+    methodVersion: MCAC_VERSION,
+    pipelineVersion,
+    limited: false,
+    siteUrl,
+    finalUrl,
+    engine: { id: engine.id, profileId: engine.profileId, model: results.find((result) => result.model)?.model || client?.model || null },
+    planner: plannerSummary(plan, plannerError),
+    entity: { name: brandName || null, location, terms: brandTerms.map((term) => term.value) },
+    truth,
+    probes: results.map(({ id, type, query, status, attempts }) => ({ id, type, query, status, attempts })),
+    evaluation,
+    siteType,
+    homepage,
+    technical,
+    representativePages,
+    signals,
+    siteReadiness,
+    usage: { engine_calls: engineCalls, estimated_usd: Math.round(estimatedUsd * 1e6) / 1e6 },
+    latencyMs: Date.now() - started
+  };
+}
+
+function selectedEngine(options) {
+  return options.engineClient
+    ? { id: options.engineClient.id, profileId: options.engineClient.profileId }
+    : resolveMcacEngine(options.engineName ?? process.env.GEOCHECK_MCAC_ENGINE);
+}
+
+function measurementDependencies(options) {
   return {
     fetchHomepage: options.fetchHomepage || fetchHomepage,
     fetchTechnicalSignals: options.fetchTechnicalSignals || fetchTechnicalSignals,
@@ -55,35 +126,38 @@ function resolveDependencies(options) {
   };
 }
 
-// The answer engine: the supplied client's identity, or the allowlisted engine named by the
-// option or the environment.
-function resolveEngine(options) {
-  return options.engineClient
-    ? { id: options.engineClient.id, profileId: options.engineClient.profileId }
-    : resolveMcacEngine(options.engineName ?? process.env.GEOCHECK_MCAC_ENGINE);
+async function planQuestions(deps, input, options) {
+  const custom = cleanQuestions(options.customQueries);
+  let plan = null;
+  let plannerError = null;
+  try {
+    plan = await deps.queryPlanner(input, {
+      ...(options.queryPlannerOptions || {}),
+      allowFallback: false,
+      preferredQueries: custom
+    });
+  } catch (error) {
+    plannerError = error;
+  }
+  return { plan, plannerError, custom };
 }
 
-// True when the fetch failed in a way that means the site cannot be read at all.
-function isUnreadableSite(error) {
-  return FETCH_LIMITED_STAGES.has(error?.stage);
+function plannerSummary(plan, plannerError) {
+  return {
+    provider: "deepseek",
+    status: plan?.status || (plannerError ? "unavailable" : "unknown"),
+    model: plan?.model || null,
+    version: QUERY_PLANNER_VERSION,
+    error: plannerError ? safeCode(plannerError.code || plannerError.stage) : null
+  };
 }
 
-// Site readiness is a side reading: when it cannot be computed the measurement goes on without it.
-function readSiteReadiness(homepage, technical, representativePages) {
-  const signals = safely(() => collectScoringSignals({ homepage, technical, representativePages }), null);
-  const siteReadiness = signals ? safely(() => computeScoreV2(signals), null) : null;
-  return { signals, siteReadiness };
-}
-
-// The discovery questions to ask: the caller's own first, then the planner's when its plan is ready.
-function discoveryQuestionsFor(plan, custom) {
+function selectDiscovery(plan, custom) {
   const planned = plan?.status === "ready" ? discoveryFromPlan(plan) : [];
-  return [...custom, ...planned.filter((question) => !custom.includes(question))].slice(0, MAX_DISCOVERY_PROBES);
+  return [...custom, ...planned.filter(question => !custom.includes(question))].slice(0, MAX_DISCOVERY_PROBES);
 }
 
-// Who the site is and where: the planner's entity name when it gave one, else the page's own;
-// the first specific place the planner or the page names; and the terms that count as a mention.
-function resolveEntity(plan, homepage, host) {
+function siteIdentity(homepage, host, plan) {
   const identity = extractSiteIdentity(homepage.html);
   const plannedName = plan?.entity_name && !/^unknown$/i.test(plan.entity_name) ? plan.entity_name : null;
   const brandName = plannedName || identity.name || titleName(homepage.metadata);
@@ -100,175 +174,87 @@ function resolveEntity(plan, homepage, host) {
   return { brandName, location, brandTerms };
 }
 
-// The questions to ask. A brand name that is just the domain would hint the official site, so
-// the named questions are skipped for it.
-function buildProbes(brandName, location, host, discoveryQuestions) {
+async function readTruth(homepage, finalUrl, representativePages, fetchTruthPage) {
+  const readable = representativePages.filter(page => page?.text && page.fetchMethod !== "failed");
+  const truthUrls = pickTruthPages(homepage.internalLinks || [], finalUrl, readable.map(page => page.url));
+  const truthPages = (await Promise.all(truthUrls.map((url) => safelyAsync(() => fetchTruthPage(url), null)))).filter(Boolean);
+  const truth = extractSiteFacts({
+    html: homepage.html,
+    extraHtml: truthPages.map((page) => page.html).filter(Boolean),
+    texts: representativePages.map((page) => page?.text).filter(Boolean)
+  });
+  const sources = [...readable, ...truthPages].map(page => page.finalUrl || page.url).filter(Boolean);
+  truth.pages = [...new Set([finalUrl, ...sources])];
+  return truth;
+}
+
+function questionsForSite(brandName, location, host, discoveryQuestions) {
   try {
     return buildMcacProbes({ brandName, location, siteHost: host, discoveryQuestions });
   } catch {
+    // A brand name that is just the domain would hint the official site; skip the named questions.
     return buildMcacProbes({ brandName: "", location, siteHost: host, discoveryQuestions });
   }
 }
 
-// With nothing to ask, no engine client is created and no provider key is needed.
-function engineClientFor(probes, options, engine) {
-  return probes.length ? (options.engineClient || createMcacEngineClient({ engine: engine.id })) : null;
+// The four questions are independent. Serialize start slots (including retries) so slow
+// answers can overlap without launching the next provider request ahead of its pacing slot.
+function pacedStarts(interval) {
+  let next = 0;
+  let slot = Promise.resolve();
+  return () => {
+    slot = slot.then(async () => {
+      await sleep(next - Date.now());
+      next = Date.now() + interval;
+    });
+    return slot;
+  };
 }
 
-// Asks one question, trying again once when the failure is retryable. Resolves to the engine's
-// response (null when every attempt failed), the last error and the number of attempts made.
-async function askWithRetry(client, probe, engine, options) {
+async function askQuestion(probe, client, engine, options, nextStart) {
   let response = null;
   let lastError = null;
   let attempts = 0;
   while (attempts < MAX_ATTEMPTS_PER_QUESTION) {
     attempts += 1;
+    await nextStart();
     const callStarted = Date.now();
     try {
       response = await client.ask(probe.prompt, {
         timeoutMs: options.timeoutMs || 45_000,
         maxOutputTokens: probe.type === "discovery" ? DISCOVERY_MAX_OUTPUT_TOKENS : undefined
       });
-      recordUsage(engine, probe, { status: "success", response, latencyMs: Date.now() - callStarted });
+      recordUsage(engine, response, probe, Date.now() - callStarted);
       break;
     } catch (error) {
       lastError = error;
-      recordUsage(engine, probe, { status: "error", response: null, latencyMs: Date.now() - callStarted, error });
+      recordUsage(engine, null, probe, Date.now() - callStarted, error);
       if (!isRetryable(error) || attempts >= MAX_ATTEMPTS_PER_QUESTION) break;
       await sleep(options.retryDelayMs ?? 1_500);
     }
   }
-  return { response, lastError, attempts };
-}
 
-// One row of the question log: the answer with its citations, or the failure with a safe code.
-function probeResult(probe, response, lastError, attempts) {
-  return response
+  const result = response
     ? { id: probe.id, type: probe.type, query: probe.query, status: "answered", answer: response.answer, citations: response.citations, model: response.model, attempts }
     : { id: probe.id, type: probe.type, query: probe.query, status: "failed", answer: "", citations: [], attempts, error: { code: safeCode(lastError?.code || lastError?.stage) } };
+  return { result, cost: costOf(response?.cost) };
 }
 
-// Every URL the answers cited or wrote out, once each.
-function answerUrls(results) {
+async function evaluateAnswers(results, identity, truth, resolveCitations) {
   const citedUrls = results.flatMap((result) => result.citations.map((citation) => (typeof citation === "string" ? citation : citation?.url))).filter(Boolean);
   // Gemini sometimes writes a grounding redirect into the answer itself (an ACTION line).
   const writtenUrls = results.flatMap((result) => String(result.answer || "").match(ANSWER_URL_PATTERN) || []);
-  return [...new Set([...citedUrls, ...writtenUrls])];
-}
-
-// The model that answered: the first one an answer reported, else the client's configured one.
-function answeringModel(results, client) {
-  return results.find((result) => result.model)?.model || client?.model || null;
-}
-
-// How planning went: the planner's own verdict, or why there is none.
-function plannerSummary(plan, plannerError) {
-  return {
-    provider: "deepseek",
-    status: plan?.status || (plannerError ? "unavailable" : "unknown"),
-    model: plan?.model || null,
-    version: QUERY_PLANNER_VERSION,
-    error: plannerError ? safeCode(plannerError.code || plannerError.stage) : null
-  };
-}
-
-async function measureMcacSite(siteUrl, options = {}) {
-  const started = Date.now();
-  const deps = resolveDependencies(options);
-  const engine = resolveEngine(options);
-  const pipelineVersion = `${MCAC_PIPELINE_VERSION}-${engine.id}`;
-
-  let homepage;
-  try {
-    homepage = options.homepage || await deps.fetchHomepage(siteUrl);
-  } catch (error) {
-    if (isUnreadableSite(error)) return limitedResult(siteUrl, engine, pipelineVersion, error, started);
-    throw error;
-  }
-  if (homepage?.fetchBlocked) return limitedResult(siteUrl, engine, pipelineVersion, { stage: "fetch_homepage", message: "fetch blocked" }, started);
-
-  const finalUrl = homepage.finalUrl || homepage.url || siteUrl;
-  const host = new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, "");
-  const siteType = safely(() => classifySite({ url: finalUrl, metadata: homepage.metadata, text: homepage.text }), "organization");
-  const technical = await safelyAsync(() => deps.fetchTechnicalSignals(siteUrl, homepage), {});
-  const representativePages = await safelyAsync(() => deps.fetchRepresentativePages(technical.representativeUrls || [], 3), []);
-  const { signals, siteReadiness } = readSiteReadiness(homepage, technical, representativePages);
-
-  // DeepSeek only: the planner's OpenAI/Gemini structured fallback stays off.
-  const custom = cleanQuestions(options.customQueries);
-  let plan = null;
-  let plannerError = null;
-  try {
-    plan = await deps.queryPlanner({ siteUrl: finalUrl, homepage, representativePages, siteType }, {
-      ...(options.queryPlannerOptions || {}),
-      allowFallback: false,
-      preferredQueries: custom
-    });
-  } catch (error) {
-    plannerError = error;
-  }
-  const discoveryQuestions = discoveryQuestionsFor(plan, custom);
-
-  const { brandName, location, brandTerms } = resolveEntity(plan, homepage, host);
-  // Store, location and contact pages carry the numbers a chain's homepage leaves out.
-  const truthUrls = pickTruthPages(homepage.internalLinks || [], finalUrl, representativePages.map((page) => page?.url));
-  const truthPages = (await Promise.all(truthUrls.map((url) => safelyAsync(() => deps.fetchTruthPage(url), null)))).filter(Boolean);
-  const truth = extractSiteFacts({
-    html: homepage.html,
-    extraHtml: truthPages.map((page) => page.html).filter(Boolean),
-    texts: representativePages.map((page) => page?.text).filter(Boolean)
-  });
-  truth.pages = [finalUrl, ...truthPages.map((page) => page.finalUrl || page.url).filter(Boolean)];
-
-  const probes = buildProbes(brandName, location, host, discoveryQuestions);
-
-  const client = engineClientFor(probes, options, engine);
-  const results = [];
-  let engineCalls = 0;
-  let estimatedUsd = 0;
-  for (const probe of probes) {
-    if (results.length && options.pacingMs !== 0) await sleep(options.pacingMs ?? 800);
-    const { response, lastError, attempts } = await askWithRetry(client, probe, engine, options);
-    // Every attempt is one engine call.
-    engineCalls += attempts;
-    estimatedUsd += costOf(response?.cost);
-    results.push(probeResult(probe, response, lastError, attempts));
-  }
-
-  const urls = answerUrls(results);
-  const redirects = urls.length ? await safelyAsync(() => deps.resolveCitations(urls, { limit: 40 }), {}) : {};
+  const urls = [...new Set([...citedUrls, ...writtenUrls])];
+  const redirects = urls.length ? await safelyAsync(() => resolveCitations(urls, { limit: 40 }), {}) : {};
   const titleDomains = groundingTitleDomains(results);
-  const evaluation = evaluateMcac({
+  return evaluateMcac({
     probes: results,
-    brandTerms,
-    siteHost: host,
+    brandTerms: identity.brandTerms,
+    siteHost: identity.host,
     officialDomains: [],
     truth,
     resolveUrl: (url) => redirects?.[url] || titleDomains[url] || url
   });
-
-  return {
-    method: "mcac",
-    methodVersion: MCAC_VERSION,
-    pipelineVersion,
-    limited: false,
-    siteUrl,
-    finalUrl,
-    engine: { id: engine.id, profileId: engine.profileId, model: answeringModel(results, client) },
-    planner: plannerSummary(plan, plannerError),
-    entity: { name: brandName || null, location, terms: brandTerms.map((term) => term.value) },
-    truth,
-    probes: results.map(({ id, type, query, status, attempts }) => ({ id, type, query, status, attempts })),
-    evaluation,
-    siteType,
-    homepage,
-    technical,
-    representativePages,
-    signals,
-    siteReadiness,
-    usage: { engine_calls: engineCalls, estimated_usd: Math.round(estimatedUsd * 1e6) / 1e6 },
-    latencyMs: Date.now() - started
-  };
 }
 
 function limitedResult(siteUrl, engine, pipelineVersion, error, started) {
@@ -360,17 +346,14 @@ function groundingTitleDomains(results) {
   return domains;
 }
 
-// Writes the usage event for one engine call. `call` says how it went: its status, the response
-// when there was one, how long it took and the error when it failed.
-function recordUsage(engine, probe, call) {
+function recordUsage(engine, response, probe, latencyMs, error) {
   try {
-    const { status, response, latencyMs, error } = call;
     const usage = response?.usage || {};
     recordAiUsage({
       provider: engine.id,
       model: response?.model || engine.profileId,
       operation: `mcac_${probe.type}`,
-      status,
+      status: error ? "error" : "success",
       inputTokens: usage.input_tokens,
       outputTokens: usage.output_tokens,
       totalTokens: usage.total_tokens,

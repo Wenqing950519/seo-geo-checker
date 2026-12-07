@@ -14,14 +14,12 @@ const PROBE_HEADERS = {
 };
 
 export function normalizeUrl(input) {
-  const raw = String(input || "").trim();
+  const raw = typeof input === "string" ? input.trim() : "";
   const value = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
   try {
     return assertPublicHttpUrl(value).toString();
-  } catch {
-    const error = new Error("invalid_target_url");
-    error.status = 400;
-    throw error;
+  } catch (cause) {
+    throw Object.assign(new Error("invalid_target_url", { cause }), { status: 400, code: "invalid_target_url" });
   }
 }
 
@@ -30,10 +28,16 @@ export async function sha256(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// Campaign and click identifiers do not change the page, so links that differ only in them share
+// a report. Every other query parameter can select a different page and stays in the key.
+const TRACKING_PARAMETER = /^(?:utm_[^=]*|fbclid|gclid)$/i;
+
 export async function cacheKey(siteUrl, customQueries, pipelineVersion) {
   const parsed = new URL(siteUrl);
+  parsed.hash = "";
+  parsed.search = parsed.search.slice(1).split("&").filter((pair) => !TRACKING_PARAMETER.test(pair.split("=")[0])).join("&");
   return sha256(JSON.stringify({
-    site_origin: `${parsed.protocol}//${parsed.host}`.toLowerCase(),
+    entry_url: parsed.href,
     custom_queries: customQueries || [],
     pipeline_version: String(pipelineVersion || "unknown")
   }));
