@@ -7,6 +7,12 @@ const { mcacReportHtml, mcacReportMarkdown } = require("../../apps/web/report/mc
 const { reportHtml, reportMarkdown } = require("../../services/api/server.js");
 const { KNOWN_REDIRECTORS } = require("../../packages/crawler/citation-resolve.js");
 
+// The measurements below record model usage. Those records go to a temporary file, removed on
+// exit, so a test run adds nothing to the runtime ledger under mock-api/.
+const usageLedger = require("node:path").join(require("node:os").tmpdir(), `mcac-pipeline-usage-${process.pid}.jsonl`);
+process.env.AI_USAGE_LEDGER_FILE = usageLedger;
+process.on("exit", () => require("node:fs").rmSync(usageLedger, { force: true }));
+
 // GeoCheck runs exactly two engine combinations: DeepSeek planning with either
 // Perplexity Sonar or Gemini Flash answering. Nothing else may be switched on.
 
