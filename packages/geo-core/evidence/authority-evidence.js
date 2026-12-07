@@ -5,12 +5,11 @@ const {
   safeHostname
 } = require("./brand-match.js");
 
-function evaluateAuthorityEvidence({ siteUrl, metadata = {}, searchContext = null, entityProfile = null } = {}) {
-  const host = safeHostname(siteUrl);
-  const officialDomains = entityProfile?.officialDomains || [];
-  const termSet = buildBrandTermSet({ host, metadata, masterTerms: entityProfile?.brandTerms || [] });
+// The result before any search evidence is read: unknown when search did not run, an ungrounded
+// zero when it did.
+function emptyAuthorityResult(searchContext, termSet) {
   const brandTerms = termSet.map((term) => term.value);
-  const base = {
+  return {
     status: searchContext?.enabled ? "measured" : "unknown",
     score: searchContext?.enabled ? 0 : null,
     confidence: searchContext?.enabled ? "low" : "unknown",
@@ -23,6 +22,27 @@ function evaluateAuthorityEvidence({ siteUrl, metadata = {}, searchContext = nul
     governmentOrEducationDomains: [],
     evidence: []
   };
+}
+
+// Sorts the domains of third-party search results by whether the result can be tied to the
+// brand entity. First-party results and results without a usable URL are left out.
+function classifyExternalDomains(results, termSet, host, officialDomains) {
+  const matchedExternalDomains = new Set();
+  const unmatchedExternalDomains = new Set();
+  for (const result of results) {
+    const domain = safeHostname(result?.url);
+    if (!domain || isFirstParty(result?.url, host, officialDomains)) continue;
+    if (resultMatchesEntity(result, termSet, host, officialDomains)) matchedExternalDomains.add(domain);
+    else unmatchedExternalDomains.add(domain);
+  }
+  return { matchedExternalDomains, unmatchedExternalDomains };
+}
+
+function evaluateAuthorityEvidence({ siteUrl, metadata = {}, searchContext = null, entityProfile = null } = {}) {
+  const host = safeHostname(siteUrl);
+  const officialDomains = entityProfile?.officialDomains || [];
+  const termSet = buildBrandTermSet({ host, metadata, masterTerms: entityProfile?.brandTerms || [] });
+  const base = emptyAuthorityResult(searchContext, termSet);
   if (!searchContext?.enabled) {
     base.evidence.push("外部搜尋證據未啟用或暫時無法取得");
     return base;
@@ -33,15 +53,7 @@ function evaluateAuthorityEvidence({ siteUrl, metadata = {}, searchContext = nul
   const resultUrls = results.map((item) => item?.url).filter(Boolean);
   const allUrls = [...citationUrls, ...resultUrls];
   const firstPartySourceFound = allUrls.some((url) => isFirstParty(url, host, officialDomains));
-  const matchedExternalDomains = new Set();
-  const unmatchedExternalDomains = new Set();
-
-  for (const result of results) {
-    const domain = safeHostname(result?.url);
-    if (!domain || isFirstParty(result?.url, host, officialDomains)) continue;
-    if (resultMatchesEntity(result, termSet, host, officialDomains)) matchedExternalDomains.add(domain);
-    else unmatchedExternalDomains.add(domain);
-  }
+  const { matchedExternalDomains, unmatchedExternalDomains } = classifyExternalDomains(results, termSet, host, officialDomains);
 
   const matched = [...matchedExternalDomains];
   const governmentOrEducationDomains = matched.filter((domain) => /(?:\.gov\.tw|\.edu\.tw|\.gov|\.edu)$/i.test(domain));

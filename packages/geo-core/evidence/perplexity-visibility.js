@@ -12,6 +12,27 @@ const {
   safeHostname
 } = require("./brand-match.js");
 
+// 別名需有實體對齊證據（第一方來源或已對齊的外部來源）才可採納，避免幻覺別名造成 FP。
+function acceptedAuthorityAliases(authority, searchEvidence) {
+  const aliasesAllowed = authority.firstPartySourceFound || authority.entityGrounded;
+  return aliasesAllowed ? extractAuthorityAliases(searchEvidence?.authority?.answer) : [];
+}
+
+// Rates, score and confidence over the answered observations. The rates stay unrounded here;
+// the caller rounds them for the result.
+function scoreAnsweredObservations(answered, authority) {
+  const mentionRate = ratio(answered.filter((item) => item.brandMentioned).length, answered.length);
+  const citationRate = ratio(answered.filter((item) => item.firstPartyCited).length, answered.length);
+  // authority 缺測時以 knownWeight 重標定，不把缺失當 0 分；confidence 另行降級。
+  const authorityKnown = authority.status === "measured" && Number.isFinite(authority.score);
+  const knownWeight = 70 + (authorityKnown ? 30 : 0);
+  const points = mentionRate * 40 + citationRate * 30 + (authorityKnown ? authority.score * 0.3 : 0);
+  const score = Math.round((points / knownWeight) * 100);
+  let confidence = answered.length >= 3 && authority.entityGrounded ? "high" : answered.length >= 2 ? "medium" : "low";
+  if (!authorityKnown && confidence === "high") confidence = "medium";
+  return { mentionRate, citationRate, authorityKnown, score, confidence };
+}
+
 function evaluatePerplexityVisibility({
   siteUrl,
   metadata = {},
@@ -28,9 +49,7 @@ function evaluatePerplexityVisibility({
     searchContext: searchEvidence?.authority || null,
     entityProfile
   });
-  // 別名需有實體對齊證據（第一方來源或已對齊的外部來源）才可採納，避免幻覺別名造成 FP。
-  const aliasesAllowed = authority.firstPartySourceFound || authority.entityGrounded;
-  const authorityAliases = aliasesAllowed ? extractAuthorityAliases(searchEvidence?.authority?.answer) : [];
+  const authorityAliases = acceptedAuthorityAliases(authority, searchEvidence);
   const termSet = buildBrandTermSet({
     host,
     metadata,
@@ -98,15 +117,7 @@ function evaluatePerplexityVisibility({
     };
   }
 
-  const mentionRate = ratio(answered.filter((item) => item.brandMentioned).length, answered.length);
-  const citationRate = ratio(answered.filter((item) => item.firstPartyCited).length, answered.length);
-  // authority 缺測時以 knownWeight 重標定，不把缺失當 0 分；confidence 另行降級。
-  const authorityKnown = authority.status === "measured" && Number.isFinite(authority.score);
-  const knownWeight = 70 + (authorityKnown ? 30 : 0);
-  const points = mentionRate * 40 + citationRate * 30 + (authorityKnown ? authority.score * 0.3 : 0);
-  const score = Math.round((points / knownWeight) * 100);
-  let confidence = answered.length >= 3 && authority.entityGrounded ? "high" : answered.length >= 2 ? "medium" : "low";
-  if (!authorityKnown && confidence === "high") confidence = "medium";
+  const { mentionRate, citationRate, authorityKnown, score, confidence } = scoreAnsweredObservations(answered, authority);
   return {
     status: "measured",
     score,

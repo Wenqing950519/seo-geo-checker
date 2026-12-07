@@ -43,26 +43,88 @@ try {
   assert.equal(unknown.score.value, null);
   assert.equal(unknown.score.status, "unknown");
 
-  for (const invalid of [
-    {},
-    { ...input, methodVersion: "9.0.0" },
-    { ...input, siteHost: "https://noodle-shop.example/path" },
-    { ...input, truth: { phone: "02-0000-0000" } },
-    { ...input, probes: [{ ...second, status: "maybe" }] },
-    { ...input, probes: [{ ...input.probes[0], status: "failed" }] },
-    { ...input, probes: [{ ...input.probes[0], citations: null }] },
-    { ...input, probes: [{ ...input.probes[0], citations: ["https:missing-slashes"] }] },
-    { ...input, probes: [input.probes[0], input.probes[0]] },
-    { ...input, probes: [...input.probes, { ...input.probes[0], id: "d3" }] }
+  // Each rejected input names the field to fix. The messages are what a person running the
+  // replay reads, so they are pinned word for word.
+  const first = input.probes[0];
+  const messages = {
+    version: "methodVersion 應為 0.2.0。",
+    host: "siteHost 請填入受測網域，例如 noodle-shop.example。",
+    brands: "brandNames 應為這次判讀使用的品牌名稱陣列。",
+    truth: "truth 應包含網頁上可核對的資料；沒有資料時填 {}。",
+    phone: "truth.phone 請提供字串 value 或非空的字串陣列 values。",
+    address: "truth.address 請提供字串 value 或非空的字串陣列 values。",
+    probes: "probes 應為題目陣列。",
+    identity: "每題都需要不同的 id 與問題原文 query。",
+    quota: "題組最多納入兩題 discovery、一題 fact 與一題 action。",
+    status: "d2 的 status 應為 answered 或 failed。",
+    answered: "d1 需要 answer 字串與 citations 網址陣列；沒有引用時填 []。",
+    failed: "d1 標為 failed。請刪除該題的 answer 和 citations，或分別填入空字串及 []。",
+    resolved: "resolvedUrls 應為原網址對應已解析網址的物件。"
+  };
+  for (const [invalid, message] of [
+    [{}, messages.version],
+    [[input], messages.version],
+    [{ ...input, methodVersion: "9.0.0" }, messages.version],
+    [{ ...input, siteHost: "https://noodle-shop.example/path" }, messages.host],
+    [{ ...input, siteHost: " " }, messages.host],
+    [{ ...input, siteHost: "noodle shop.example" }, messages.host],
+    [{ ...input, brandNames: "範例牛肉麵" }, messages.brands],
+    [{ ...input, brandNames: ["範例牛肉麵", " "] }, messages.brands],
+    [{ ...input, truth: null }, messages.truth],
+    [{ ...input, truth: [] }, messages.truth],
+    [{ ...input, truth: { phone: "02-0000-0000" } }, messages.phone],
+    [{ ...input, truth: { phone: { value: "" } } }, messages.phone],
+    [{ ...input, truth: { address: { values: [] } } }, messages.address],
+    [{ ...input, truth: { address: { values: ["台北市", 5] } } }, messages.address],
+    [{ ...input, truth: { address: { values: "台北市", value: "台北市" } } }, messages.address],
+    [{ ...input, probes: { d1: first } }, messages.probes],
+    [{ ...input, probes: [{ ...second, status: "maybe" }] }, messages.status],
+    [{ ...input, probes: [{ ...first, status: "failed" }] }, messages.failed],
+    [{ ...input, probes: [{ ...first, status: "failed", answer: "", citations: [first.citations[0]] }] }, messages.failed],
+    [{ ...input, probes: [{ ...first, status: "failed", answer: undefined, citations: "none" }] }, messages.failed],
+    [{ ...input, probes: [{ ...first, answer: null }] }, messages.answered],
+    [{ ...input, probes: [{ ...first, citations: null }] }, messages.answered],
+    [{ ...input, probes: [{ ...first, citations: ["https:missing-slashes"] }] }, messages.answered],
+    [{ ...input, probes: [{ ...first, citations: ["http://[not-a-host"] }] }, messages.answered],
+    [{ ...input, probes: [first, first] }, messages.identity],
+    [{ ...input, probes: [null] }, messages.identity],
+    [{ ...input, probes: [{ ...first, query: "" }] }, messages.identity],
+    [{ ...input, probes: [...input.probes, { ...first, id: "d3" }] }, messages.quota],
+    [{ ...input, probes: [{ ...first, type: "comparison" }] }, messages.quota],
+    [{ ...input, resolvedUrls: [] }, messages.resolved],
+    [{ ...input, resolvedUrls: { [first.citations[0]]: "noodle-shop.example/contact" } }, messages.resolved]
   ]) {
     fs.writeFileSync(custom, JSON.stringify(invalid));
     const bad = run(custom);
-    assert.notEqual(bad.status, 0);
+    assert.equal(bad.status, 1, JSON.stringify(invalid).slice(0, 200));
     assert.equal(bad.stdout, "");
-    assert.ok(bad.stderr.trim().length > 0);
+    assert.equal(bad.stderr.trim(), `MCAC 重算失敗：${message}`);
   }
+  // The first problem found is the one reported: a wrong version hides everything after it.
+  fs.writeFileSync(custom, JSON.stringify({ ...input, methodVersion: "9.0.0", siteHost: "", brandNames: null, truth: null, probes: null }));
+  assert.equal(run(custom).stderr.trim(), `MCAC 重算失敗：${messages.version}`);
+  fs.writeFileSync(custom, JSON.stringify({ ...input, truth: { phone: 5 }, probes: null, resolvedUrls: [] }));
+  assert.equal(run(custom).stderr.trim(), `MCAC 重算失敗：${messages.phone}`);
+  fs.writeFileSync(custom, JSON.stringify({ ...input, probes: [{ ...first, status: "maybe", answer: null }], resolvedUrls: [] }));
+  assert.equal(run(custom).stderr.trim(), "MCAC 重算失敗：d1 的 status 應為 answered 或 failed。");
+
   fs.writeFileSync(custom, "{");
   assert.notEqual(run(custom).status, 0);
+  const usage = run(custom, custom);
+  assert.equal(usage.status, 1);
+  assert.equal(usage.stderr.trim(), "MCAC 重算失敗：用法：node scripts/mcac/replay.cjs [input.json]");
+
+  // Accepted shapes: a file saved with a byte order mark, truth given as a list of values or
+  // left empty, and an explicit empty redirect table.
+  fs.writeFileSync(custom, `\uFEFF${JSON.stringify(JSON.parse(fs.readFileSync(example, "utf8")))}`);
+  const withMark = run(custom);
+  assert.equal(withMark.status, 0, withMark.stderr);
+  assert.deepEqual(JSON.parse(withMark.stdout), complete);
+  const original = JSON.parse(fs.readFileSync(example, "utf8"));
+  const listed = recalculate({ ...original, resolvedUrls: {}, truth: { phone: { values: [original.truth.phone.value, "02-0000-0000"] }, address: null } });
+  assert.equal(listed.accuracy.fields.phone.status, complete.accuracy.fields.phone.status);
+  const bare = recalculate({ ...original, truth: {} });
+  assert.deepEqual([bare.mention.hits, bare.mention.n, bare.citation.n], [complete.mention.hits, complete.mention.n, complete.citation.n]);
 } finally {
   if (fs.existsSync(custom)) fs.unlinkSync(custom);
   fs.rmdirSync(temp);
