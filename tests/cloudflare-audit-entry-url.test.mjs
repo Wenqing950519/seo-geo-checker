@@ -109,7 +109,7 @@ const entry = await import("../services/cloudflare/audit/src/entry-url.mjs");
 
 {
   // The cache key uses the resolved entry, so one site is one cache row however it was typed.
-  const keys = await Promise.all(["https://www.noodle3.com.tw/", "https://www.noodle3.com.tw/zh-tw/", "HTTPS://WWW.NOODLE3.COM.TW/"]
+  const keys = await Promise.all(["https://www.noodle3.com.tw/", "https://www.noodle3.com.tw/#section", "HTTPS://WWW.NOODLE3.COM.TW/"]
     .map((url) => entry.cacheKey(url, [], "v1")));
   assert.equal(new Set(keys).size, 1);
   assert.notEqual(keys[0], await entry.cacheKey("https://noodle3.com.tw/", [], "v1"), "the dead apex and the live www are different entries");
@@ -209,7 +209,7 @@ function fakeD1() {
   const execute = (sql, args) => {
     const text = sql.replace(/\s+/g, " ");
     if (/^(DELETE FROM|INSERT INTO) audit_request_admissions/.test(text)) return { run: async () => ({ meta: { changes: 1 } }) };
-    if (/^SELECT report_id FROM audit_reports WHERE cache_key/.test(text)) {
+    if (/^SELECT report_id, .*FROM audit_reports WHERE cache_key/.test(text)) {
       const [key] = args;
       const hit = [...reports.values()].find((row) => row.cache_key === key);
       return { first: async () => (hit ? { report_id: hit.report_id } : null) };

@@ -58,11 +58,37 @@ The score is the sum, with labels ≥ 80 能見度優異, 60–79 具備基礎�
 
 ## Operations
 
-- Cache key: `AUDIT_PIPELINE_VERSION` must equal `${MCAC_PIPELINE_VERSION}-${engine}`; the test fails on drift.
+- Report reuse requires the same resolved HTTP URL including path and query string, the same ordered custom questions, an unexpired report and the same pipeline version. URL fragments are omitted. Origin-only cache rows remain readable by report ID and age out normally. `AUDIT_PIPELINE_VERSION` must equal `${MCAC_PIPELINE_VERSION}-${engine}`; the test fails on drift.
 - Queue retries: 1. A job whose last retry fails is marked `failed` (the dead-letter queue has no consumer).
 - Admission limits are not published. A daily ceiling (per Asia/Taipei day) and a per-client ceiling within a window apply to fresh audits only (cached results are never refused); the numbers live in the `AUDIT_LIMITS` secret (`{"daily":n,"per_ip":n,"per_ip_hours":n}`), and clients are counted by an HMAC of the IP (IPv6 by /64) keyed with the `AUDIT_IP_PEPPER` secret, never by the raw address. Without both secrets the Worker accepts no new audits (`/healthz` reports `limits_configured`). Over the per-client ceiling the answer is 429 `rate_limited` with no Retry-After; over the daily one, 429 `daily_limit_reached`.
 - The stored report's `id` is the id the Worker stores it under, and `/report/<id>/markdown` serves the Markdown download.
 - Cost: four answer-engine calls plus one DeepSeek planning call per audit (worst case eight engine calls with retries). Measured in the 2026-10-20 smoke: about US$0.021–0.023 per audit with Perplexity (reported by Perplexity) and US$0.10–0.12 with Gemini (list price with every Google search billed; a free allowance may apply), plus under US$0.001 for DeepSeek. Usage goes to the AI usage ledger, never into a result.
+
+## Agent submissions and retries
+
+For each new check, generate a random UUID v4 and send it as the optional `Idempotency-Key` header on `POST /api/audit-real-lite`. The normal form takes a URL and up to two discovery questions. A reused key in the same network client bucket returns the original job for the same normalized input and ordered questions. Changed input returns 409. The public request ceiling applies to every attempt. A new key represents a new submission. Clients that omit the header keep their existing submission behavior.
+
+Save the 202 receipt. Poll its `poll_url` for queued or running work. A completed or completed_with_limitations receipt already contains the stored `report_id`; read `/api/report/<id>` for JSON or open `/report/<id>`. Preserve unknown flags in limited and partial reports. A failed job has a terminal error code at the status URL. If a submission response is lost or unreadable, resend the same input and key. An Agent that already has a job ID can continue polling after its network changes. The browser keeps the pending submission in page memory.
+
+The provider start interval applies across the four questions and their retries. The pipeline keeps the original question order, per-question output budgets and ledger entries. Responses and official reference pages are awaited before scoring.
+
+## Performance and operational checks
+
+Run `npm run benchmark:mcac -- 30 --verify` for the Worker submission, queue, MCAC measurement, stored status and JSON report workflow. It uses SQLite, synthetic site and provider adapters, a fixed latency model, and one unmeasured warm-up per scenario. CI checks fresh, cached, repeated submission, failed answer and unreadable site cases against the call counts and content hashes. Compare elapsed time on the same machine with the same sample count. An intentional change to scoring or evidence requires inspecting the affected report fields before changing a fixture digest.
+
+For field monitoring, use the existing private `audit_jobs` table. Compare completed fresh jobs separately from hits and count failures and incomplete jobs alongside latency. Compute queue-to-report time from `created_at` and `completed_at`. For new fresh reports, `diagnostics_json.measurement_ms` and `engine_calls` distinguish measurement time and answer-engine attempts. Older jobs can have missing fields. For example, this read returns one row per completed job over the last seven days. Use nearest-rank P95 within each status and cache group.
+
+```sql
+SELECT status, json_extract(diagnostics_json, '$.cache_hit') AS cache_hit,
+       round((julianday(completed_at) - julianday(created_at)) * 86400000) AS elapsed_ms,
+       json_extract(diagnostics_json, '$.measurement_ms') AS measurement_ms,
+       json_extract(diagnostics_json, '$.engine_calls') AS engine_calls
+FROM audit_jobs
+WHERE created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-7 days')
+  AND status IN ('completed', 'completed_with_limitations');
+```
+
+Queue publication and D1 admission use separate services. Reconcile old queued rows, expired running leases, and failed dispatches against Queue and provider records before starting another paid measurement.
 
 ## Limits
 

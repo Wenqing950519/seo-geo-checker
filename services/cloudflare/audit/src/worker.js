@@ -78,7 +78,14 @@ function json(status, body, extraHeaders = {}) {
 }
 
 async function readBody(request, maxBytes = 16 * 1024) {
-  return JSON.parse(await readLimitedText(request, maxBytes) || "{}");
+  const raw = await readLimitedText(request, maxBytes);
+  try {
+    const body = JSON.parse(raw);
+    if (body && typeof body === "object" && !Array.isArray(body)) return body;
+    throw new TypeError("expected a JSON object");
+  } catch (cause) {
+    throw Object.assign(new Error("invalid_request_body", { cause }), { status: 400, code: "invalid_request_body" });
+  }
 }
 
 async function readLimitedText(request, maxBytes) {
@@ -101,20 +108,19 @@ function dailyStart(now = Date.now()) {
   return local.getTime() - offset;
 }
 
-async function dailyLimitState(env, limit, now = Date.now()) {
+async function quotaRefusal(env, client, limits, now = Date.now()) {
   const dayStart = dailyStart(now);
-  const row = await env.REPORTS_DB.prepare(
-    "SELECT COUNT(*) AS n FROM audit_jobs WHERE created_at >= ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0"
-  ).bind(new Date(dayStart).toISOString()).first();
-  return { reached: Number(row?.n || 0) >= limit, retryAfterSeconds: Math.max(60, Math.ceil((dayStart + 24 * 60 * 60_000 - now) / 1000)) };
-}
-
-async function clientLimitReached(env, client, limits, now = Date.now()) {
-  const since = new Date(now - limits.perIpHours * 60 * 60_000).toISOString();
-  const row = await env.REPORTS_DB.prepare(
-    "SELECT COUNT(*) AS n FROM audit_jobs WHERE created_at >= ? AND json_extract(diagnostics_json, '$.client') = ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0"
-  ).bind(since, client).first();
-  return Number(row?.n || 0) >= limits.perIp;
+  const since = now - limits.perIpHours * 60 * 60_000;
+  const row = await env.REPORTS_DB.prepare(`SELECT
+    COUNT(*) FILTER (WHERE created_at >= ?) AS daily,
+    COUNT(*) FILTER (WHERE created_at >= ? AND json_extract(diagnostics_json, '$.client') = ?) AS per_client
+    FROM audit_jobs WHERE created_at >= ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0`)
+    .bind(new Date(dayStart).toISOString(), new Date(since).toISOString(), client, new Date(Math.min(dayStart, since)).toISOString()).first();
+  if (row.per_client < limits.perIp && row.daily >= limits.daily) {
+    const retry = Math.max(60, Math.ceil((dayStart + 24 * 60 * 60_000 - now) / 1000));
+    return json(429, { error: "今日免費檢測額度已滿，請明天再試。", code: "daily_limit_reached" }, { "Retry-After": String(retry) });
+  }
+  return json(429, { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" });
 }
 
 async function getJob(db, jobId) {
@@ -180,6 +186,20 @@ async function processAudit(message, env) {
   let payload;
   try { payload = await response.json(); } catch (error) { throw failure("audit_container_invalid_result", `container payload is not JSON: ${error?.message || "parse error"}`); }
   if (!payload?.report || typeof payload.report !== "object") throw failure("audit_container_invalid_result", "container payload has no report object");
+  await storeAudit(env, job, payload, { entryUrl, hasQueries: queries.length > 0, leaseToken });
+}
+
+function reportMetadata(report, completedAt) {
+  return [
+    String(report.queryPlanning?.queryPlan?.query_set_version || report.probeSetVersion || "unknown"),
+    String(report.pipelineVersion || workerEnv.AUDIT_PIPELINE_VERSION || "unknown"),
+    String(report.audit?.score?.algorithm_version || report.algorithmVersion || "unknown"),
+    String(report.audit?.query_planning?.entity_name || report.entity?.name || "unknown"),
+    String(report.createdAt || completedAt)
+  ];
+}
+
+async function storeAudit(env, job, payload, { entryUrl, hasQueries, leaseToken }) {
   // The page, its "報告編號" and its download link must use the id the report is stored under.
   const report = { ...payload.report, id: job.report_id };
   const reportJson = JSON.stringify(report);
@@ -192,10 +212,8 @@ async function processAudit(message, env) {
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(report_id) DO UPDATE SET stored_at = excluded.stored_at, expires_at = excluded.expires_at,
       report_hash = excluded.report_hash, report_json = excluded.report_json`).bind(
-      job.report_id, job.cache_key, new URL(entryUrl).origin.toLowerCase(), queries.length ? "custom" : "automatic",
-      String(report.queryPlanning?.queryPlan?.query_set_version || report.probeSetVersion || "unknown"), String(report.pipelineVersion || workerEnv.AUDIT_PIPELINE_VERSION || "unknown"),
-      String(report.audit?.score?.algorithm_version || report.algorithmVersion || "unknown"),
-      String(report.audit?.query_planning?.entity_name || report.entity?.name || "unknown"), String(report.createdAt || completedAt), completedAt,
+      job.report_id, job.cache_key, new URL(entryUrl).origin.toLowerCase(), hasQueries ? "custom" : "automatic",
+      ...reportMetadata(report, completedAt), completedAt,
       new Date(Date.now() + 7 * 24 * 60 * 60_000).toISOString(), await sha256(reportJson), reportJson
     ),
     // json_patch keeps cache_hit and the client key that the per-client limit counts.
@@ -203,9 +221,175 @@ async function processAudit(message, env) {
       diagnostics_json = json_patch(COALESCE(diagnostics_json, '{}'), ?), error_code = NULL
       WHERE job_id = ? AND lease_token = ?`).bind(
       limited ? "completed_with_limitations" : "completed", completedAt, completedAt,
-      JSON.stringify({ crawl_path: payload.crawl_path || "unknown" }), jobId, leaseToken
+      JSON.stringify({
+        crawl_path: payload.crawl_path || "unknown",
+        engine_calls: report.usage?.engine_calls ?? null,
+        measurement_ms: report.latencyMs ?? null
+      }), job.job_id, leaseToken
     )
   ]);
+}
+
+function receipt(jobId, reportId, status, cacheHit) {
+  const poll = `/api/status/${jobId}`;
+  return json(202, { job_id: jobId, report_id: reportId, status, poll_url: poll, diagnostics: { cache_hit: cacheHit } }, { Location: poll });
+}
+
+async function previousReceipt(db, jobId, siteUrl, queries) {
+  const job = await getJob(db, jobId);
+  if (!job) return null;
+  if (job.site_url !== siteUrl || job.custom_queries_json !== JSON.stringify(queries)) {
+    return json(409, { error: "Use a new Idempotency-Key for a different request", code: "idempotency_conflict" });
+  }
+  return receipt(jobId, job.report_id, job.status, JSON.parse(job.diagnostics_json).cache_hit === true);
+}
+
+async function insertAuditJob(env, input, entry, limits, cached) {
+  const { jobId, reportId, status, siteUrl, customQueries, key, requestClient } = input;
+  const client = cached ? null : requestClient;
+  const now = new Date().toISOString();
+  return env.REPORTS_DB.prepare(`INSERT INTO audit_jobs (
+    job_id, report_id, cache_key, site_url, custom_queries_json, status, created_at, updated_at, completed_at, diagnostics_json
+  ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    WHERE ? = 1 OR (
+      (SELECT COUNT(*) FROM audit_jobs WHERE created_at >= ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0) < ?
+      AND (SELECT COUNT(*) FROM audit_jobs WHERE created_at >= ? AND json_extract(diagnostics_json, '$.client') = ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0) < ?
+    ) ON CONFLICT(job_id) DO NOTHING`)
+    .bind(jobId, reportId, key, siteUrl, JSON.stringify(customQueries), status, now, now,
+      cached ? now : null, JSON.stringify({ cache_hit: Boolean(cached), entry_url: entry.url, entry_reachable: entry.reachable, ...(client ? { client } : {}) }),
+      cached ? 1 : 0, new Date(dailyStart()).toISOString(), limits.daily,
+      new Date(Date.now() - limits.perIpHours * 60 * 60_000).toISOString(), client, limits.perIp).run();
+
+}
+
+async function submitAudit(request, env) {
+  if (String(env.AUDIT_ADMISSION_ENABLED || "").toLowerCase() !== "true") {
+    return json(503, { error: "New audits are temporarily paused", code: "service_unavailable" });
+  }
+  const limits = parseLimits(env);
+  if (!limits) {
+    console.error(JSON.stringify({ event: "audit_limits_missing" }));
+    return json(503, { error: "New audits are temporarily paused", code: "service_unavailable" });
+  }
+  const body = await readBody(request);
+  const siteUrl = normalizeUrl(body.url);
+  const customQueries = Array.isArray(body.customQueries)
+    ? body.customQueries.map((item) => String(item || "").trim()).filter(Boolean) : [];
+  if (customQueries.length > 4 || new Set(customQueries.map((item) => item.toLowerCase())).size !== customQueries.length) {
+    return json(400, { error: "自訂觀測題最多 4 題，且每題都必須不同。", code: "invalid_custom_queries" });
+  }
+  const requestClient = await clientKey(request.headers.get("CF-Connecting-IP"), limits.pepper);
+  if (!await admitRequest(env.REPORTS_DB, requestClient)) return json(429, { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" });
+
+  const token = request.headers.get("Idempotency-Key");
+  if (token !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)) {
+    return json(400, { error: "Idempotency-Key must be a random UUID v4", code: "invalid_idempotency_key" });
+  }
+  const jobId = token ? `aud_${await sha256(JSON.stringify([requestClient, token.toLowerCase()]))}` : `aud_${crypto.randomUUID()}`;
+  if (token) {
+    const existing = await previousReceipt(env.REPORTS_DB, jobId, siteUrl, customQueries);
+    if (existing) return existing;
+  }
+  return await queueSubmission(env, { jobId, siteUrl, customQueries, requestClient, token }, limits);
+}
+
+async function queueSubmission(env, input, limits) {
+  const { jobId, siteUrl, customQueries, token } = input;
+  const entry = await resolveEntryUrl(siteUrl, { fetch: (url, init) => fetchPublicPage(url, { ...init, headersOnly: true }) });
+  const key = await cacheKey(entry.url, customQueries, env.AUDIT_PIPELINE_VERSION);
+  const cached = await env.REPORTS_DB.prepare(`SELECT report_id,
+    (json_extract(report_json, '$.limited') = 1 OR json_extract(report_json, '$.model') = 'fetch-limited'
+      OR json_extract(report_json, '$.homepage.fetchBlocked') = 1) AS limited
+    FROM audit_reports WHERE cache_key = ? AND expires_at > ? ORDER BY created_at DESC LIMIT 1`)
+    .bind(key, new Date().toISOString()).first();
+  const status = cached ? (cached.limited ? "completed_with_limitations" : "completed") : "queued";
+  const reportId = cached?.report_id || `real_lite_${crypto.randomUUID()}`;
+  const admission = await insertAuditJob(env, { ...input, key, reportId, status }, entry, limits, cached);
+  if (Number(admission.meta?.changes || 0) !== 1) {
+    if (token) {
+      const existing = await previousReceipt(env.REPORTS_DB, jobId, siteUrl, customQueries);
+      if (existing) return existing;
+    }
+    return quotaRefusal(env, input.requestClient, limits);
+  }
+  if (!cached) {
+    try {
+      await env.AUDIT_JOBS.send({ job_id: jobId });
+    } catch (error) {
+      await env.REPORTS_DB.prepare(`UPDATE audit_jobs SET status = 'failed', error_code = 'queue_send_failed',
+        updated_at = ?, completed_at = ? WHERE job_id = ? AND status = 'queued'`)
+        .bind(new Date().toISOString(), new Date().toISOString(), jobId).run();
+      throw Object.assign(new Error("queue_send_failed", { cause: error }), { status: 503, code: "queue_send_failed" });
+    }
+  }
+  return receipt(jobId, reportId, status, Boolean(cached));
+}
+
+async function acceptLead(request, env) {
+  const body = await readBody(request);
+  const email = String(body.email || "").trim();
+  const siteUrl = normalizeUrl(body.site);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || body.consent !== true) return json(400, { error: "email 與個人資料同意為必填" });
+  if (email.length > 254 || String(body.need || "").length > 1000 || String(body.name || "").length > 100) return json(400, { error: "欄位長度超過限制" });
+  const limits = parseLimits(env);
+  if (!limits) return json(503, { error: "Unable to process request", code: "service_unavailable" });
+  const requestClient = await clientKey(request.headers.get("CF-Connecting-IP"), limits.pepper);
+  if (!await admitRequest(env.REPORTS_DB, requestClient)) return json(429, { error: "請稍後再試。", code: "rate_limited" });
+  const now = new Date().toISOString();
+  const leadId = crypto.randomUUID();
+  await env.REPORTS_DB.prepare(`INSERT INTO audit_leads (
+    lead_id, name, email, site_url, need, interest, source, report_id, consent_version, consented_at, created_at
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(leadId, String(body.name || "").trim(), email, siteUrl, String(body.need || "").trim(), String(body.interest || "diagnostic").slice(0, 80),
+      String(body.source || "website").slice(0, 80), String(body.reportId || "").slice(0, 120), "2026-07-13", now, now).run();
+  return json(200, { ok: true, leadId, nextAction: "已收到資料；如需進一步了解，我們會透過 Email 聯絡" });
+}
+
+async function auditHealth(env) {
+  let d1 = false;
+  try {
+    await env.REPORTS_DB.prepare("SELECT 1 AS ok").first();
+    d1 = true;
+  } catch { /* readiness stays false */ }
+  return json(d1 ? 200 : 503, {
+    ok: d1,
+    d1,
+    queue: Boolean(env.AUDIT_JOBS),
+    browser: false,
+    egress_policy: EGRESS_MODE,
+    container: Boolean(env.AUDIT_FALLBACK),
+    admission_enabled: String(env.AUDIT_ADMISSION_ENABLED || "").toLowerCase() === "true",
+    limits_configured: Boolean(parseLimits(env))
+  });
+}
+
+async function readReportRoute(url, env) {
+  const reportMatch = url.pathname.match(/^\/api\/report\/([^/]+)$/);
+  if (reportMatch) {
+    const report = await getReport(env.REPORTS_DB, decodeURIComponent(reportMatch[1]));
+    return report ? json(200, report) : json(404, { error: "Report not found" });
+  }
+  const markdownMatch = url.pathname.match(/^\/report\/([^/]+)\/markdown$/);
+  if (markdownMatch) {
+    const reportId = decodeURIComponent(markdownMatch[1]);
+    const report = await getReport(env.REPORTS_DB, reportId);
+    if (!report) return json(404, { error: "Report not found" });
+    return withSecurityHeaders(new Response(reportMarkdown(normalizeReportForClient(report)), { status: 200, headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Content-Disposition": `attachment; filename="geocheck-${reportId.replace(/[^A-Za-z0-9_-]/g, "")}.md"`,
+      "Cache-Control": "no-store"
+    } }));
+  }
+  const pageMatch = url.pathname.match(/^\/report\/([^/]+)$/);
+  if (pageMatch) {
+    const report = await getReport(env.REPORTS_DB, decodeURIComponent(pageMatch[1]));
+    if (!report) return withSecurityHeaders(new Response("<h1>Report not found</h1>", { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } }));
+    return withSecurityHeaders(new Response(reportHtml(normalizeReportForClient(report)), { status: 200, headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store"
+    } }));
+  }
+  return json(404, { error: "Not found" });
 }
 
 export default {
@@ -213,83 +397,10 @@ export default {
     const url = new URL(request.url);
     try {
       if (request.method === "GET" && url.pathname === "/healthz") {
-        let d1 = false;
-        try {
-          await env.REPORTS_DB.prepare("SELECT 1 AS ok").first();
-          d1 = true;
-        } catch { /* readiness stays false */ }
-        return json(d1 ? 200 : 503, {
-          ok: d1,
-          d1,
-          queue: Boolean(env.AUDIT_JOBS),
-          browser: false,
-          egress_policy: EGRESS_MODE,
-          container: Boolean(env.AUDIT_FALLBACK),
-          admission_enabled: String(env.AUDIT_ADMISSION_ENABLED || "").toLowerCase() === "true",
-          limits_configured: Boolean(parseLimits(env))
-        });
+        return await auditHealth(env);
       }
       if (request.method === "POST" && url.pathname === "/api/audit-real-lite") {
-        if (String(env.AUDIT_ADMISSION_ENABLED || "").toLowerCase() !== "true") {
-          return json(503, { error: "New audits are temporarily paused", code: "service_unavailable" });
-        }
-        const limits = parseLimits(env);
-        if (!limits) {
-          console.error(JSON.stringify({ event: "audit_limits_missing" }));
-          return json(503, { error: "New audits are temporarily paused", code: "service_unavailable" });
-        }
-        const body = await readBody(request);
-        const siteUrl = normalizeUrl(body.url);
-        const customQueries = Array.isArray(body.customQueries)
-          ? body.customQueries.map((item) => String(item || "").trim()).filter(Boolean) : [];
-        if (customQueries.length > 4 || new Set(customQueries.map((item) => item.toLowerCase())).size !== customQueries.length) {
-          return json(400, { error: "自訂觀測題最多 4 題，且每題都必須不同。", code: "invalid_custom_queries" });
-        }
-        const requestClient = await clientKey(request.headers.get("CF-Connecting-IP"), limits.pepper);
-        if (!await admitRequest(env.REPORTS_DB, requestClient)) return json(429, { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" });
-        // The probe picks the entry that answers (https apex, https www, http apex with its
-        // redirects), so a site whose apex https is dead is still measured, and one site typed
-        // in different ways shares one cache row.
-        const entry = await resolveEntryUrl(siteUrl, { fetch: (url, init) => fetchPublicPage(url, { ...init, headersOnly: true }) });
-        const key = await cacheKey(entry.url, customQueries, env.AUDIT_PIPELINE_VERSION);
-        const cached = await env.REPORTS_DB.prepare("SELECT report_id FROM audit_reports WHERE cache_key = ? AND expires_at > ? ORDER BY created_at DESC LIMIT 1")
-          .bind(key, new Date().toISOString()).first();
-        let client = null;
-        if (!cached) {
-          client = requestClient;
-          // The window and count are not published, so this answer gives no Retry-After.
-          if (await clientLimitReached(env, client, limits)) {
-            return json(429, { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" });
-          }
-          const daily = await dailyLimitState(env, limits.daily);
-          if (daily.reached) {
-            return json(429, { error: "今日免費檢測額度已滿，請明天再試。", code: "daily_limit_reached" }, { "Retry-After": String(daily.retryAfterSeconds) });
-          }
-        }
-        const jobId = `aud_${crypto.randomUUID()}`;
-        const reportId = cached?.report_id || `real_lite_${crypto.randomUUID()}`;
-        const now = new Date().toISOString();
-        // The INSERT is the authority for admission. Separate count reads above only give an
-        // early response: concurrent requests can all see the same old count. D1 executes this
-        // conditional write atomically, before any paid job is placed on the queue.
-        const admission = await env.REPORTS_DB.prepare(`INSERT INTO audit_jobs (
-          job_id, report_id, cache_key, site_url, custom_queries_json, status, created_at, updated_at, completed_at, diagnostics_json
-        ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-          WHERE ? = 1 OR (
-            (SELECT COUNT(*) FROM audit_jobs WHERE created_at >= ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0) < ?
-            AND (SELECT COUNT(*) FROM audit_jobs WHERE created_at >= ? AND json_extract(diagnostics_json, '$.client') = ? AND COALESCE(json_extract(diagnostics_json, '$.cache_hit'), 0) = 0) < ?
-          )`)
-          .bind(jobId, reportId, key, siteUrl, JSON.stringify(customQueries), cached ? "completed" : "queued", now, now,
-            cached ? now : null, JSON.stringify({ cache_hit: Boolean(cached), entry_url: entry.url, entry_reachable: entry.reachable, ...(client ? { client } : {}) }),
-            cached ? 1 : 0, new Date(dailyStart()).toISOString(), limits.daily,
-            new Date(Date.now() - limits.perIpHours * 60 * 60_000).toISOString(), client, limits.perIp).run();
-        if (Number(admission.meta?.changes || 0) !== 1) {
-          const daily = await dailyLimitState(env, limits.daily);
-          if (daily.reached) return json(429, { error: "今日免費檢測額度已滿，請明天再試。", code: "daily_limit_reached" }, { "Retry-After": String(daily.retryAfterSeconds) });
-          return json(429, { error: "檢測次數太頻繁，請稍後再試。", code: "rate_limited" });
-        }
-        if (!cached) await env.AUDIT_JOBS.send({ job_id: jobId });
-        return json(202, { job_id: jobId, report_id: reportId, status: cached ? "completed" : "queued", poll_url: `/api/status/${jobId}` }, { Location: `/api/status/${jobId}` });
+        return await submitAudit(request, env);
       }
       const statusMatch = url.pathname.match(/^\/api\/status\/([^/]+)$/);
       if (request.method === "GET" && statusMatch) {
@@ -300,50 +411,10 @@ export default {
         // Public polling only needs cache_hit; never serialize the stored object wholesale.
         return json(200, { status: job.status, reportId: job.report_id, error_code: job.error_code || null, diagnostics: { cache_hit: diagnostics.cache_hit === true } });
       }
-      const reportMatch = url.pathname.match(/^\/api\/report\/([^/]+)$/);
-      if (request.method === "GET" && reportMatch) {
-        const report = await getReport(env.REPORTS_DB, decodeURIComponent(reportMatch[1]));
-        return report ? json(200, report) : json(404, { error: "Report not found" });
-      }
-      const markdownMatch = url.pathname.match(/^\/report\/([^/]+)\/markdown$/);
-      if (request.method === "GET" && markdownMatch) {
-        const reportId = decodeURIComponent(markdownMatch[1]);
-        const report = await getReport(env.REPORTS_DB, reportId);
-        if (!report) return json(404, { error: "Report not found" });
-        return withSecurityHeaders(new Response(reportMarkdown(normalizeReportForClient(report)), { status: 200, headers: {
-          "Content-Type": "text/markdown; charset=utf-8",
-          "Content-Disposition": `attachment; filename="geocheck-${reportId.replace(/[^A-Za-z0-9_-]/g, "")}.md"`,
-          "Cache-Control": "no-store"
-        } }));
-      }
-      const pageMatch = url.pathname.match(/^\/report\/([^/]+)$/);
-      if (request.method === "GET" && pageMatch) {
-        const report = await getReport(env.REPORTS_DB, decodeURIComponent(pageMatch[1]));
-        if (!report) return withSecurityHeaders(new Response("<h1>Report not found</h1>", { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } }));
-        return withSecurityHeaders(new Response(reportHtml(normalizeReportForClient(report)), { status: 200, headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store"
-        } }));
-      }
       if (request.method === "POST" && url.pathname === "/api/leads") {
-        const body = await readBody(request);
-        const email = String(body.email || "").trim();
-        const siteUrl = normalizeUrl(body.site);
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || body.consent !== true) return json(400, { error: "email 與個人資料同意為必填" });
-        if (email.length > 254 || String(body.need || "").length > 1000 || String(body.name || "").length > 100) return json(400, { error: "欄位長度超過限制" });
-        const limits = parseLimits(env);
-        if (!limits) return json(503, { error: "Unable to process request", code: "service_unavailable" });
-        const requestClient = await clientKey(request.headers.get("CF-Connecting-IP"), limits.pepper);
-        if (!await admitRequest(env.REPORTS_DB, requestClient)) return json(429, { error: "請稍後再試。", code: "rate_limited" });
-        const now = new Date().toISOString();
-        const leadId = crypto.randomUUID();
-        await env.REPORTS_DB.prepare(`INSERT INTO audit_leads (
-          lead_id, name, email, site_url, need, interest, source, report_id, consent_version, consented_at, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-          .bind(leadId, String(body.name || "").trim(), email, siteUrl, String(body.need || "").trim(), String(body.interest || "diagnostic").slice(0, 80),
-            String(body.source || "website").slice(0, 80), String(body.reportId || "").slice(0, 120), "2026-07-13", now, now).run();
-        return json(200, { ok: true, leadId, nextAction: "已收到資料；如需進一步了解，我們會透過 Email 聯絡" });
+        return await acceptLead(request, env);
       }
+      if (request.method === "GET") return await readReportRoute(url, env);
       return json(404, { error: "Not found" });
     } catch (error) {
       console.error(JSON.stringify({ event: "audit_api_error", code: error?.code || "internal_error" }));

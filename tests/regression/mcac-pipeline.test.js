@@ -103,6 +103,22 @@ const { KNOWN_REDIRECTORS } = require("../../packages/crawler/citation-resolve.j
   };
 
   const run = deps();
+  let active = 0;
+  let peak = 0;
+  const parallel = deps({ pacingMs: 1 });
+  const originalAsk = parallel.options.engineClient.ask;
+  parallel.options.engineClient.ask = async (...args) => {
+    active++;
+    peak = Math.max(peak, active);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 20));
+      return await originalAsk(...args);
+    } finally { active--; }
+  };
+  const concurrent = await measureMcacSite("https://example-noodle.tw/", parallel.options);
+  assert.ok(peak > 1 && peak <= 4, "independent questions overlap within the four-probe budget");
+  assert.deepEqual(concurrent.probes.map(p => p.type), ["discovery", "discovery", "fact", "action"]);
+  assert.equal(concurrent.usage.engine_calls, 5, "a retry belongs to its original question");
   const result = await measureMcacSite("https://example-noodle.tw/", run.options);
   assert.equal(run.log.plannerOptions.allowFallback, false, "planning never falls back to OpenAI or Gemini structured calls");
   assert.equal(run.log.attempts, 5, "four questions plus one retry after a retryable failure");
@@ -165,6 +181,16 @@ const { KNOWN_REDIRECTORS } = require("../../packages/crawler/citation-resolve.j
   assert.deepEqual(fetchedTruth, ["https://example-noodle.tw/pages/store"]);
   assert.equal(chainResult.truth.phone.values.length, 2, "both store lines are official reference values");
   assert.equal(chainResult.evaluation.accuracy.fields.phone, "correct");
+  // A failed representative-page attempt contains no evidence. Keep the selected
+  // store page eligible for the normal truth-page fallback.
+  fetchedTruth.length = 0;
+  const failedRepresentative = await measureMcacSite("https://example-noodle.tw/", {
+    ...chain.options, fetchRepresentativePages: async () => [
+      { url: "https://example-noodle.tw/pages/store", fetchMethod: "failed", statusCode: 0, text: "" }
+    ]
+  });
+  assert.deepEqual(fetchedTruth, ["https://example-noodle.tw/pages/store"]);
+  assert.equal(failedRepresentative.truth.phone.values.length, 2);
 
   // Custom questions replace planned discovery questions (two at most).
   const custom = deps();

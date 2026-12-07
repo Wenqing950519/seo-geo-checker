@@ -96,17 +96,6 @@
       "count": 1
     }
   },
-  "services/api/application/mcac-measurement.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
   "services/api/application/provider-costs.js": {
     "complexity": {
       "count": 1
@@ -140,14 +129,6 @@
   },
   "services/cloudflare/audit/src/entry-url.mjs": {
     "complexity": {
-      "count": 1
-    }
-  },
-  "services/cloudflare/audit/src/worker.js": {
-    "complexity": {
-      "count": 2
-    },
-    "max-lines-per-function": {
       "count": 1
     }
   }

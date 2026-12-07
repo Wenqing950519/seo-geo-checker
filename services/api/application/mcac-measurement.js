@@ -44,17 +44,8 @@ const RETRYABLE_CODES = new Set(["provider_rate_limited", "provider_unavailable"
 
 async function measureMcacSite(siteUrl, options = {}) {
   const started = Date.now();
-  const deps = {
-    fetchHomepage: options.fetchHomepage || fetchHomepage,
-    fetchTechnicalSignals: options.fetchTechnicalSignals || fetchTechnicalSignals,
-    fetchRepresentativePages: options.fetchRepresentativePages || fetchRepresentativePages,
-    resolveCitations: options.resolveCitations || resolveCitationRedirects,
-    queryPlanner: options.queryPlanner || buildGeoQueryPlanResolved,
-    fetchTruthPage: options.fetchTruthPage || fetchHomepage
-  };
-  const engine = options.engineClient
-    ? { id: options.engineClient.id, profileId: options.engineClient.profileId }
-    : resolveMcacEngine(options.engineName ?? process.env.GEOCHECK_MCAC_ENGINE);
+  const deps = measurementDependencies(options);
+  const engine = selectedEngine(options);
   const pipelineVersion = `${MCAC_PIPELINE_VERSION}-${engine.id}`;
 
   let homepage;
@@ -75,99 +66,20 @@ async function measureMcacSite(siteUrl, options = {}) {
   const siteReadiness = signals ? safely(() => computeScoreV2(signals), null) : null;
 
   // DeepSeek only: the planner's OpenAI/Gemini structured fallback stays off.
-  const custom = cleanQuestions(options.customQueries);
-  let plan = null;
-  let plannerError = null;
-  try {
-    plan = await deps.queryPlanner({ siteUrl: finalUrl, homepage, representativePages, siteType }, {
-      ...(options.queryPlannerOptions || {}),
-      allowFallback: false,
-      preferredQueries: custom
-    });
-  } catch (error) {
-    plannerError = error;
-  }
-  const planned = plan?.status === "ready" ? discoveryFromPlan(plan) : [];
-  const discoveryQuestions = [...custom, ...planned.filter((question) => !custom.includes(question))].slice(0, MAX_DISCOVERY_PROBES);
-
-  const identity = extractSiteIdentity(homepage.html);
-  const plannedName = plan?.entity_name && !/^unknown$/i.test(plan.entity_name) ? plan.entity_name : null;
-  const brandName = plannedName || identity.name || titleName(homepage.metadata);
-  const location = (plan?.geography || []).find((place) => place && !/^(?:unknown|台灣|臺灣)$/i.test(place))
-    || identity.locality || identity.region || "台灣";
-  // A fan page lives on a shared platform: the platform's own name (the host, a "| Facebook"
-  // title suffix) is not the brand, and an answer that names it is not a mention.
-  const platformName = isSharedPlatformHost(host) ? getRegistrableDomain(host).split(".")[0] : "";
-  const brandTerms = buildBrandTermSet({
-    host,
-    metadata: homepage.metadata || {},
-    aliases: [brandName, identity.name, ...identity.alternateNames].filter(Boolean)
-  }).filter((term) => platformName.length < 3 || !term.compact.includes(platformName));
-  // Store, location and contact pages carry the numbers a chain's homepage leaves out.
-  const truthUrls = pickTruthPages(homepage.internalLinks || [], finalUrl, representativePages.map((page) => page?.url));
-  const truthPages = (await Promise.all(truthUrls.map((url) => safelyAsync(() => deps.fetchTruthPage(url), null)))).filter(Boolean);
-  const truth = extractSiteFacts({
-    html: homepage.html,
-    extraHtml: truthPages.map((page) => page.html).filter(Boolean),
-    texts: representativePages.map((page) => page?.text).filter(Boolean)
-  });
-  truth.pages = [finalUrl, ...truthPages.map((page) => page.finalUrl || page.url).filter(Boolean)];
-
-  let probes;
-  try {
-    probes = buildMcacProbes({ brandName, location, siteHost: host, discoveryQuestions });
-  } catch {
-    // A brand name that is just the domain would hint the official site; skip the named questions.
-    probes = buildMcacProbes({ brandName: "", location, siteHost: host, discoveryQuestions });
-  }
-
+  const [{ plan, plannerError, custom }, truth] = await Promise.all([
+    planQuestions(deps, { siteUrl: finalUrl, homepage, representativePages, siteType }, options),
+    readTruth(homepage, finalUrl, representativePages, deps.fetchTruthPage)
+  ]);
+  const discoveryQuestions = selectDiscovery(plan, custom);
+  const { brandName, location, brandTerms } = siteIdentity(homepage, host, plan);
+  const probes = questionsForSite(brandName, location, host, discoveryQuestions);
   const client = probes.length ? (options.engineClient || createMcacEngineClient({ engine: engine.id })) : null;
-  const results = [];
-  let engineCalls = 0;
-  let estimatedUsd = 0;
-  for (const probe of probes) {
-    if (results.length && options.pacingMs !== 0) await sleep(options.pacingMs ?? 800);
-    let response = null;
-    let lastError = null;
-    let attempts = 0;
-    while (attempts < MAX_ATTEMPTS_PER_QUESTION) {
-      attempts += 1;
-      engineCalls += 1;
-      const callStarted = Date.now();
-      try {
-        response = await client.ask(probe.prompt, {
-          timeoutMs: options.timeoutMs || 45_000,
-          maxOutputTokens: probe.type === "discovery" ? DISCOVERY_MAX_OUTPUT_TOKENS : undefined
-        });
-        recordUsage(engine, response, probe, "success", Date.now() - callStarted);
-        break;
-      } catch (error) {
-        lastError = error;
-        recordUsage(engine, null, probe, "error", Date.now() - callStarted, error);
-        if (!isRetryable(error) || attempts >= MAX_ATTEMPTS_PER_QUESTION) break;
-        await sleep(options.retryDelayMs ?? 1_500);
-      }
-    }
-    estimatedUsd += costOf(response?.cost);
-    results.push(response
-      ? { id: probe.id, type: probe.type, query: probe.query, status: "answered", answer: response.answer, citations: response.citations, model: response.model, attempts }
-      : { id: probe.id, type: probe.type, query: probe.query, status: "failed", answer: "", citations: [], attempts, error: { code: safeCode(lastError?.code || lastError?.stage) } });
-  }
-
-  const citedUrls = results.flatMap((result) => result.citations.map((citation) => (typeof citation === "string" ? citation : citation?.url))).filter(Boolean);
-  // Gemini sometimes writes a grounding redirect into the answer itself (an ACTION line).
-  const writtenUrls = results.flatMap((result) => String(result.answer || "").match(ANSWER_URL_PATTERN) || []);
-  const urls = [...new Set([...citedUrls, ...writtenUrls])];
-  const redirects = urls.length ? await safelyAsync(() => deps.resolveCitations(urls, { limit: 40 }), {}) : {};
-  const titleDomains = groundingTitleDomains(results);
-  const evaluation = evaluateMcac({
-    probes: results,
-    brandTerms,
-    siteHost: host,
-    officialDomains: [],
-    truth,
-    resolveUrl: (url) => redirects?.[url] || titleDomains[url] || url
-  });
+  const nextStart = pacedStarts(options.pacingMs ?? 800);
+  const outcomes = await Promise.all(probes.map(probe => askQuestion(probe, client, engine, options, nextStart)));
+  const results = outcomes.map(outcome => outcome.result);
+  const estimatedUsd = outcomes.reduce((sum, outcome) => sum + outcome.cost, 0);
+  const engineCalls = results.reduce((sum, result) => sum + result.attempts, 0);
+  const evaluation = await evaluateAnswers(results, { brandTerms, host }, truth, deps.resolveCitations);
 
   return {
     method: "mcac",
@@ -177,13 +89,7 @@ async function measureMcacSite(siteUrl, options = {}) {
     siteUrl,
     finalUrl,
     engine: { id: engine.id, profileId: engine.profileId, model: results.find((result) => result.model)?.model || client?.model || null },
-    planner: {
-      provider: "deepseek",
-      status: plan?.status || (plannerError ? "unavailable" : "unknown"),
-      model: plan?.model || null,
-      version: QUERY_PLANNER_VERSION,
-      error: plannerError ? safeCode(plannerError.code || plannerError.stage) : null
-    },
+    planner: plannerSummary(plan, plannerError),
     entity: { name: brandName || null, location, terms: brandTerms.map((term) => term.value) },
     truth,
     probes: results.map(({ id, type, query, status, attempts }) => ({ id, type, query, status, attempts })),
@@ -197,6 +103,154 @@ async function measureMcacSite(siteUrl, options = {}) {
     usage: { engine_calls: engineCalls, estimated_usd: Math.round(estimatedUsd * 1e6) / 1e6 },
     latencyMs: Date.now() - started
   };
+}
+
+function selectedEngine(options) {
+  return options.engineClient
+    ? { id: options.engineClient.id, profileId: options.engineClient.profileId }
+    : resolveMcacEngine(options.engineName ?? process.env.GEOCHECK_MCAC_ENGINE);
+}
+
+function measurementDependencies(options) {
+  return {
+    fetchHomepage: options.fetchHomepage || fetchHomepage,
+    fetchTechnicalSignals: options.fetchTechnicalSignals || fetchTechnicalSignals,
+    fetchRepresentativePages: options.fetchRepresentativePages || fetchRepresentativePages,
+    resolveCitations: options.resolveCitations || resolveCitationRedirects,
+    queryPlanner: options.queryPlanner || buildGeoQueryPlanResolved,
+    fetchTruthPage: options.fetchTruthPage || fetchHomepage
+  };
+}
+
+async function planQuestions(deps, input, options) {
+  const custom = cleanQuestions(options.customQueries);
+  let plan = null;
+  let plannerError = null;
+  try {
+    plan = await deps.queryPlanner(input, {
+      ...(options.queryPlannerOptions || {}),
+      allowFallback: false,
+      preferredQueries: custom
+    });
+  } catch (error) {
+    plannerError = error;
+  }
+  return { plan, plannerError, custom };
+}
+
+function plannerSummary(plan, plannerError) {
+  return {
+    provider: "deepseek",
+    status: plan?.status || (plannerError ? "unavailable" : "unknown"),
+    model: plan?.model || null,
+    version: QUERY_PLANNER_VERSION,
+    error: plannerError ? safeCode(plannerError.code || plannerError.stage) : null
+  };
+}
+
+function selectDiscovery(plan, custom) {
+  const planned = plan?.status === "ready" ? discoveryFromPlan(plan) : [];
+  return [...custom, ...planned.filter(question => !custom.includes(question))].slice(0, MAX_DISCOVERY_PROBES);
+}
+
+function siteIdentity(homepage, host, plan) {
+  const identity = extractSiteIdentity(homepage.html);
+  const plannedName = plan?.entity_name && !/^unknown$/i.test(plan.entity_name) ? plan.entity_name : null;
+  const brandName = plannedName || identity.name || titleName(homepage.metadata);
+  const location = (plan?.geography || []).find((place) => place && !/^(?:unknown|台灣|臺灣)$/i.test(place))
+    || identity.locality || identity.region || "台灣";
+  // A fan page lives on a shared platform: the platform's own name (the host, a "| Facebook"
+  // title suffix) is not the brand, and an answer that names it is not a mention.
+  const platformName = isSharedPlatformHost(host) ? getRegistrableDomain(host).split(".")[0] : "";
+  const brandTerms = buildBrandTermSet({
+    host,
+    metadata: homepage.metadata || {},
+    aliases: [brandName, identity.name, ...identity.alternateNames].filter(Boolean)
+  }).filter((term) => platformName.length < 3 || !term.compact.includes(platformName));
+  return { brandName, location, brandTerms };
+}
+
+async function readTruth(homepage, finalUrl, representativePages, fetchTruthPage) {
+  const readable = representativePages.filter(page => page?.text && page.fetchMethod !== "failed");
+  const truthUrls = pickTruthPages(homepage.internalLinks || [], finalUrl, readable.map(page => page.url));
+  const truthPages = (await Promise.all(truthUrls.map((url) => safelyAsync(() => fetchTruthPage(url), null)))).filter(Boolean);
+  const truth = extractSiteFacts({
+    html: homepage.html,
+    extraHtml: truthPages.map((page) => page.html).filter(Boolean),
+    texts: representativePages.map((page) => page?.text).filter(Boolean)
+  });
+  const sources = [...readable, ...truthPages].map(page => page.finalUrl || page.url).filter(Boolean);
+  truth.pages = [...new Set([finalUrl, ...sources])];
+  return truth;
+}
+
+function questionsForSite(brandName, location, host, discoveryQuestions) {
+  try {
+    return buildMcacProbes({ brandName, location, siteHost: host, discoveryQuestions });
+  } catch {
+    // A brand name that is just the domain would hint the official site; skip the named questions.
+    return buildMcacProbes({ brandName: "", location, siteHost: host, discoveryQuestions });
+  }
+}
+
+// The four questions are independent. Serialize start slots (including retries) so slow
+// answers can overlap without launching the next provider request ahead of its pacing slot.
+function pacedStarts(interval) {
+  let next = 0;
+  let slot = Promise.resolve();
+  return () => {
+    slot = slot.then(async () => {
+      await sleep(next - Date.now());
+      next = Date.now() + interval;
+    });
+    return slot;
+  };
+}
+
+async function askQuestion(probe, client, engine, options, nextStart) {
+  let response = null;
+  let lastError = null;
+  let attempts = 0;
+  while (attempts < MAX_ATTEMPTS_PER_QUESTION) {
+    attempts += 1;
+    await nextStart();
+    const callStarted = Date.now();
+    try {
+      response = await client.ask(probe.prompt, {
+        timeoutMs: options.timeoutMs || 45_000,
+        maxOutputTokens: probe.type === "discovery" ? DISCOVERY_MAX_OUTPUT_TOKENS : undefined
+      });
+      recordUsage(engine, response, probe, Date.now() - callStarted);
+      break;
+    } catch (error) {
+      lastError = error;
+      recordUsage(engine, null, probe, Date.now() - callStarted, error);
+      if (!isRetryable(error) || attempts >= MAX_ATTEMPTS_PER_QUESTION) break;
+      await sleep(options.retryDelayMs ?? 1_500);
+    }
+  }
+
+  const result = response
+    ? { id: probe.id, type: probe.type, query: probe.query, status: "answered", answer: response.answer, citations: response.citations, model: response.model, attempts }
+    : { id: probe.id, type: probe.type, query: probe.query, status: "failed", answer: "", citations: [], attempts, error: { code: safeCode(lastError?.code || lastError?.stage) } };
+  return { result, cost: costOf(response?.cost) };
+}
+
+async function evaluateAnswers(results, identity, truth, resolveCitations) {
+  const citedUrls = results.flatMap((result) => result.citations.map((citation) => (typeof citation === "string" ? citation : citation?.url))).filter(Boolean);
+  // Gemini sometimes writes a grounding redirect into the answer itself (an ACTION line).
+  const writtenUrls = results.flatMap((result) => String(result.answer || "").match(ANSWER_URL_PATTERN) || []);
+  const urls = [...new Set([...citedUrls, ...writtenUrls])];
+  const redirects = urls.length ? await safelyAsync(() => resolveCitations(urls, { limit: 40 }), {}) : {};
+  const titleDomains = groundingTitleDomains(results);
+  return evaluateMcac({
+    probes: results,
+    brandTerms: identity.brandTerms,
+    siteHost: identity.host,
+    officialDomains: [],
+    truth,
+    resolveUrl: (url) => redirects?.[url] || titleDomains[url] || url
+  });
 }
 
 function limitedResult(siteUrl, engine, pipelineVersion, error, started) {
@@ -288,14 +342,14 @@ function groundingTitleDomains(results) {
   return domains;
 }
 
-function recordUsage(engine, response, probe, status, latencyMs, error) {
+function recordUsage(engine, response, probe, latencyMs, error) {
   try {
     const usage = response?.usage || {};
     recordAiUsage({
       provider: engine.id,
       model: response?.model || engine.profileId,
       operation: `mcac_${probe.type}`,
-      status,
+      status: error ? "error" : "success",
       inputTokens: usage.input_tokens,
       outputTokens: usage.output_tokens,
       totalTokens: usage.total_tokens,
