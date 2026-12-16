@@ -8,7 +8,7 @@
 |---|---|
 | 主程式 | `services/api/`、`apps/web/`、`packages/` |
 | 測試 | `tests/regression/` |
-| 量測核心 | `services/api/application/geo-measurement.js` |
+| 量測核心 | Classic 用 `services/api/application/geo-measurement.js`，公開快檢用 `services/api/application/mcac-measurement.js` |
 | 查詢規劃 | `services/api/application/query-planner.js` |
 | 研究 profile | `research/lib/research-profile.js` |
 | Provider | `packages/ai-providers/`（搜尋、結構化分析與用量紀錄） |
@@ -22,7 +22,7 @@
 
 ## 修改前
 
-- 先讀相關模組、測試與現有規格（`docs/AI_TRUST_INDEX_V1.md`）
+- 先讀相關模組、測試與對應規格。Classic 查 `docs/AI_TRUST_INDEX_V1.md`，公開快檢查 `docs/MCAC_V0.md`。修錯先寫可重現的失敗測試
 - 明說**要改什麼**與**不改什麼**
 - 採最小可驗證變更
 - 不順手重構
@@ -43,6 +43,8 @@ npm.cmd run test:coverage
 
 ## 上線前檢查
 
+依工作區 `home/products/geocheck/ownership.json` 核對部署對象，以下舊服務檢查僅在確認仍適用且已有相應授權時執行。付費呼叫與部署各依當次授權，離線測試不呼叫真實供應商。
+
 1. Render 保留 `GEMINI_API_KEY`、`PERPLEXITY_API_KEY`、`ADMIN_PATH_TOKEN`、`ADMIN_TOKEN`
 2. 測 `POST /api/test-provider` 與 `POST /api/test-search-provider`
 3. 用正確 `X-Admin-Token` 測 `POST /api/internal/research-profile`（錯誤密碼須回 401）
@@ -53,7 +55,7 @@ npm.cmd run test:coverage
 
 - 不得將 API key、token 寫入程式碼或提交至 git（`.env` 已在 `.gitignore`）
 - 後台路徑 `/<ADMIN_PATH_TOKEN>` 不得公開
-- 遇到 credentials 相關操作，先問使用者
+- 憑證操作需在使用者授權範圍內，未獲授權先確認，已有授權不重問
 
 ## 分支
 

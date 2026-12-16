@@ -1,108 +1,113 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-SessionStart hook — 把 GeoCheck 的「共同事實來源」摘要注入每個新 session。
-
-目的：Contract 要求 agent 讀 docs/，但那是行為約束（agent 可能跳過）。
-這支 hook 讓「現況 + 未確認決策 + Charter 缺口」變成機制保證，開場就在 context 裡。
-
-輸出：stdout 一段 JSON，hookSpecificOutput.additionalContext 會被注入模型 context。
-設計原則：**簡短**。這段每個 session 都會載入，只放「會改變行為的事實」與指標，不貼全文。
-"""
-import json, re, sys
+"""GeoCheck 的 Claude SessionStart 摘要。只讀本 repo 文件，保留日期與證據限制。"""
+import json
+import re
+import sys
+from datetime import date
 from pathlib import Path
 
-# Windows 重導向時 stdout 預設為地區編碼（cp950），會讓中文輸出變亂碼。
-# hook 輸出由 Claude Code 以 UTF-8 讀取，必須強制 UTF-8。
-try:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
-    pass
-
-ROOT = Path(__file__).resolve().parents[2]   # .claude/hooks/x.py -> repo root
+ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 
 
 def read(p: Path) -> str:
     try:
-        return p.read_text("utf-8", errors="replace")
-    except Exception:
+        return p.read_text("utf-8-sig")
+    except (OSError, UnicodeError):
         return ""
 
 
+def document_date(text: str) -> str:
+    front = re.match(r"\A---\n(.*?)\n---(?:\n|$)", text, re.S)
+    field = re.search(r"^last_updated:[ \t]*([0-9-]{10})[ \t]*$", front[1], re.M) if front else None
+    if field:
+        try:
+            return date.fromisoformat(field[1]).isoformat()
+        except ValueError:
+            return "未知（日期格式錯誤）"
+    return "未知"
+
+
+def provider_evidence(text: str) -> list[str]:
+    """僅列出有表頭的服務實測紀錄，不把舊證據當作目前可用性。"""
+    header = r"^\| *服務 *\| *狀態 *\| *證據 *\| *\n\|[-: |]+\| *\n"
+    table = re.search(header + r"((?:\|[^\n]+(?:\n|$))+)", text, re.M)
+    rows = []
+    lines = table[1].splitlines() if table else []
+    for line in lines:
+        cells = [cell.strip() for cell in line.strip("| ").split("|", 2)]
+        if len(cells) != 3 or not cells[0] or not cells[1]:
+            continue
+        day = re.match(r"\d{4}-\d{2}-\d{2}", cells[2])
+        rows.append(f"- {cells[0]}　{cells[1]}（{day[0] if day else '實測日期未知'}）")
+    return rows or ["- 供應商實測紀錄未知，請核對原表。"]
+
+
 def current_state() -> list[str]:
-    """抽出服務狀態表與最終審計結果——這兩項最常被誤述。"""
     t = read(DOCS / "CURRENT_STATE.md")
     if not t:
-        return ["- ⚠️ docs/CURRENT_STATE.md 不存在或無法讀取"]
-    out = []
-    m = re.search(r"更新日期：\s*(\S+)", t)
-    if m:
-        out.append(f"- 現況快照日期：{m.group(1)}")
-    # 服務狀態表的每一列
-    for row in re.findall(r"^\|\s*([^|\n]+?)\s*\|\s*(已啟用|地區限制|停用|未啟用)\s*\|", t, re.M):
-        out.append(f"- 服務 {row[0]}：**{row[1]}**")
-    return out or ["- （CURRENT_STATE.md 中未找到服務狀態表）"]
+        return ["- docs/CURRENT_STATE.md 缺漏或無法讀取，文件日期與供應商紀錄未知。"]
+    return [
+        f"- docs/CURRENT_STATE.md 的 last_updated 為 {document_date(t)}。",
+        "### 供應商歷史實測（目前可用性未查核）",
+        *provider_evidence(t),
+    ]
+
+
+def decision_status(body: str) -> str:
+    field = re.search(r"\*\*(?:來源與)?狀態\*\*[：:][ \t]*(.+)", body)
+    if not field:
+        return ""
+    # 較新的「來源與狀態」在來源敘述後才寫狀態，保留方向與細節的不同結論。
+    status = re.search(r"(?:^|[；;。])\s*((?:Confirmed|Proposed|Superseded)\b.*)", field[1].replace("**", ""))
+    return status[1].strip() if status else ""
 
 
 def pending_decisions() -> list[str]:
-    """列出尚未由使用者確認的決策——這些不得被當成已定案。"""
+    """區分提案、混合決策與缺少明確狀態的條目。"""
     t = read(DOCS / "DECISION_LOG.md")
     if not t:
-        return ["- ⚠️ docs/DECISION_LOG.md 不存在"]
-    t = re.sub(r"```.*?```", "", t, flags=re.S)  # 剝除格式範本，避免把 D-XXX 佔位符當成真決策
+        return ["- docs/DECISION_LOG.md 缺漏或無法讀取，決策狀態未知。"]
+    t = re.sub(r"```.*?```", "", t, flags=re.S)
     out = []
-    for block in re.split(r"^### ", t, flags=re.M)[1:]:
-        title = block.splitlines()[0].strip()
-        if not title.startswith("D-") or "XXX" in title:
+    found = False
+    for block in re.split(r"^#{2,3}[ \t]+", t, flags=re.M)[1:]:
+        title, _, body = block.partition("\n")
+        if not re.match(r"^D-\d+\b", title):
             continue
-        status = re.search(r"\*\*狀態\*\*：\s*\**([^\n*]+)", block)
-        s = (status.group(1) if status else "").strip()
-        if "Proposed" in s or "待" in s:
-            out.append(f"- **{title}** — 尚未確認")
-    return out
+        found = True
+        status = decision_status(body)
+        if not status:
+            out.append(f"- {title} — 未標明可辨識的狀態，請查原文。")
+        elif re.search(r"(?:^|[／/])\s*Proposed\b", status):
+            out.append(f"- {title} — {status}")
+    if not found:
+        return ["- 找不到決策條目，無法判定。"]
+    return out or ["- 未找到明列 Proposed 的項目。"]
 
 
 def charter_gaps() -> list[str]:
     t = read(DOCS / "PROJECT_CHARTER.md")
     if not t:
-        return ["- ⚠️ docs/PROJECT_CHARTER.md 不存在"]
-    n = len(re.findall(r"TODO", t))
+        return ["- docs/PROJECT_CHARTER.md 缺漏或無法讀取。"]
+    n = len(re.findall(r"\bTODO\b", t))
     if n:
-        return [f"- PROJECT_CHARTER.md 仍有 **{n} 處 TODO** 未填（品牌定位／目標使用者／研究問題／商業模式等，屬 Human Ownership）"]
-    return ["- PROJECT_CHARTER.md 已填寫完成"]
+        return [f"- docs/PROJECT_CHARTER.md 有 {n} 處待填標記，涉及使用者決策時請查原文。"]
+    return ["- docs/PROJECT_CHARTER.md 未找到待填標記，完整性未查核。"]
 
 
 def main() -> int:
-    try:
-        sys.stdin.read()  # 收掉 stdin，避免管線阻塞
-    except Exception:
-        pass
-
-    if not DOCS.exists():
-        print(json.dumps({}, ensure_ascii=False))
-        return 0
-
     lines = [
-        "## GeoCheck 專案事實摘要（由 SessionStart hook 自動注入）",
-        "",
-        "本專案受 `CLAUDE.md` / `AGENTS.md` 的 Agent Contract 約束。以下為開場即需知道的事實；"
-        "**進行重大任務前仍須實際讀取 `docs/` 相關文件**，本摘要不能取代原文。",
-        "",
-        "### 當前狀態",
+        "## GeoCheck 文件摘要（重大任務仍依 AGENTS.md 查原文）",
         *current_state(),
-        "",
-        "### 尚未確認的決策（不得視為已定案）",
-    ]
-    pd = pending_decisions()
-    lines += pd if pd else ["- （無）"]
-    lines += ["", "### 待補缺口", *charter_gaps()]
-    lines += [
-        "",
-        "### 提醒",
-        "- 研究相關任務：先讀 `docs/RESEARCH_STANDARD.md`（Mandatory）與 `.claude/rules/research.md`",
-        "- 涉及理解與決策：依 `.claude/rules/learning.md` 的五步流程，不要跳過推理階段",
-        "- 未記錄於 `docs/DECISION_LOG.md` 的方向，一律稱為「建議」而非「已決定」",
+        "### Classic 與歷史決策（docs/DECISION_LOG.md）",
+        *pending_decisions(),
+        "### 查核範圍",
+        "- 跨產品決策依 LS-Labs 工作區 home/docs/DECISION_LOG.md。找不到原文時標為未核實。",
+        *charter_gaps(),
+        "- 研究依 docs/RESEARCH_STANDARD.md 與 .claude/rules/research.md。",
+        "- 新的重大決策依 .claude/rules/learning.md，已授權執行的部分不重問。",
     ]
 
     print(json.dumps({
@@ -115,4 +120,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Windows 重導向預設可能是 cp950，Claude Code 讀取 UTF-8。
+    sys.stdout.reconfigure(encoding="utf-8")
+    if not sys.stdin.isatty():
+        sys.stdin.buffer.read()  # 收完 hook 事件，無須解析或記錄內容。
     sys.exit(main())
