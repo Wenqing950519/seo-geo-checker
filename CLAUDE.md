@@ -1,9 +1,7 @@
 # Claude Code project entrypoint
 
-Read and follow `AGENTS.md` in full. It is the canonical GeoCheck Agent Contract for all coding agents; this file does not maintain a second copy.
+Read [AGENTS.md](AGENTS.md) first, including its instructions for locating the LS-Labs workspace from a linked worktree. Its ownership table identifies both the decision records and the code for Classic, MCAC and Platform.
 
-Before substantial changes, read the required project documents listed there. Do not rely on automatic memory as the sole source of truth. Supplemental rules remain in `.claude/rules/research.md`, `.claude/rules/learning.md`, and `.claude/rules/coding.md`; read the relevant rules for the task. User authorization takes precedence, and the same approval must not be requested twice.
+The SessionStart hook summarizes local documents. Provider observations refer to the dates shown. Check the relevant source before relying on the summary or memory. If a cited decision is missing, report that gap separately from observed behavior.
 
-Current directory ownership is described in root `README.md`; file relocations are recorded in `docs/maintenance/layout-migration-2026-09-08.json`. `mock-api/` is compatibility only. Since 2026-10-21 the public quick check uses MCAC 0.2.0 (four results read separately; since 2026-11-15 a 0–100 overview score only when all four are measured, `total` stays null; spec `docs/MCAC_V0.md`, decisions LSL-D-006 and LSL-D-011 in the ls-labs repo). AI Trust Index v1 is the Classic method, kept for research batches and old reports; archived V2/V3 specifications are historical, not current authority.
-
-Platform (Developer API, Console, SDK, platform.lslabs.tw pages) moved to ls-labs `products/platform` on 2026-10-21 (LSL-D-009). Do not recreate Platform code, tests or pages in this repo; the four provider-layer files kept for MCAC and Classic are listed in `docs/CURRENT_STATE.md`.
+Use the applicable [research](.claude/rules/research.md), [learning](.claude/rules/learning.md) and [coding](.claude/rules/coding.md) rules. Respect the user's existing authorization. Seek a decision only on unresolved material choices.

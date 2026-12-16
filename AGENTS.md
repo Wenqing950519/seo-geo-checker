@@ -1,14 +1,17 @@
-This file contains the instructions every coding agent follows in this repo.
-Read the referenced project documents before making substantial changes.
-When instructions conflict, this file and the nearest scoped AGENTS.md take precedence.
-
----
-
 # GeoCheck Agent Contract
 
-## 2026-09-26 所有權優先規則
+本檔適用本 repo 的所有 Agent。就近的 `AGENTS.md` 補充子目錄規則，重大變更前按任務核對下列正本。
 
-使用者已確認跨產品決策 [LSL-D-001](../home/docs/DECISION_LOG.md)。本 repo 的新工作以 GeoCheck Core Classic 為主；暫停的 Dashboard 程式已於 2026-12-06 移除（[D-054](docs/DECISION_LOG.md)），不在本 repo 重建。MCAC、Platform 與新版公開產品的決策正本在 `ls-labs`，不再於本 repo 另立相衝突的產品方向。Platform 程式已於 2026-10-21 移到 ls-labs `products/platform`（LSL-D-009），本 repo 不含也不再維護；正式流量已於同日切到 ls-labs 的 Worker `lslabs-platform`，舊 Worker `geocheck-developer-api` 已退役但保留，回復步驟在 ls-labs 的 cutover runbook。MCAC 與 Classic 仍在用的 provider 層（`official-search-providers`、`official-engine-profiles`、`provider-costs`、`ports/search-provider`）在本 repo 保留一份，與 ls-labs 版各自維護、不自動同步。下方「決策須記錄本檔指定 DECISION_LOG」對跨產品事項改依新正本，歷史及 Classic 仍用本 repo 的紀錄。
+## 工作區與所有權
+
+從子目錄或獨立 worktree 開始時，用 `git worktree list --porcelain` 取第一筆主工作樹的上一層。只在該目錄同時有 `AGENTS.md` 與 `WORKSPACE.md` 時當成 LS-Labs 工作區，依其入口讀相關規則。找不到時沿用本 repo 的規格、測試與授權邊界，缺少的跨產品依據標為未核實。不要從目前目錄猜外層路徑。
+
+| 範圍 | 決策與實作 |
+|---|---|
+| Classic、歷史研究 | 本 repo 的 [決策紀錄](docs/DECISION_LOG.md) 與 [AI Trust Index v1](docs/AI_TRUST_INDEX_V1.md)。保留原始觀測與既有報告 |
+| 公開快檢 MCAC | 跨產品決策依工作區 `home/docs/DECISION_LOG.md`，查 `home/products/geocheck/ownership.json` 核對執行位置。現行實作仍在本 repo，依 [MCAC 規格](docs/MCAC_V0.md) 與 [計分測試](tests/regression/mcac-core.test.js) 區分 `total` 與 `score` |
+| Platform 與新版公開產品 | 跨產品決策同上（LSL-D-001、LSL-D-009）。Platform 程式與流量已移交 `home/products/platform/`、Worker `lslabs-platform`。舊 Worker `geocheck-developer-api` 已退役，回復依接手方的 cutover runbook。本 repo 保留 MCAC 與 Classic 的 provider 層，兩邊各自維護、不自動同步 |
+| Dashboard | 依 [D-054](docs/DECISION_LOG.md) 已移除，不重建。部署狀態另查工作區 `DIRECTION.md` 與當次驗證 |
 
 ## Mission
 
@@ -24,16 +27,15 @@ User Understanding > Research Integrity > Product Value > Code Quality > Deliver
 
 ## Required Context
 
-開始重大任務前，必須依任務需要閱讀：
+開始重大任務前，依任務需要閱讀對應章節。先按標題、日期與決策編號定位，歷史實測只證明當時狀態。
 
-- `docs/PROJECT_CHARTER.md`
-- `docs/CURRENT_STATE.md`
-- `docs/RESEARCH_STANDARD.md`
-- `docs/DECISION_LOG.md`
+- 新方向與核心取捨查 `docs/PROJECT_CHARTER.md` 及上表對應決策紀錄。
+- 目前行為查 `docs/CURRENT_STATE.md`、相關規格、程式與測試。請區分文件日期、觀測日期及線上狀態。
+- 研究查 `docs/RESEARCH_STANDARD.md`，量測批次另讀 `.agents/skills/geo-whitepaper-research/SKILL.md`。付費 API、正式發布皆限當次授權，驗收不得執行收數腳本。
 
 不得只依賴過往對話、自動記憶或既有程式碼推測目前方向。
 
-若文件彼此衝突，停止重大變更，明確指出衝突，不得自行選擇較方便的版本。
+若正本缺失或相互衝突，明確指出缺口，暫停受影響的重大變更，繼續可獨立驗證的工作。
 
 ## Human Ownership
 
@@ -48,19 +50,19 @@ User Understanding > Research Integrity > Product Value > Code Quality > Deliver
 
 Agent 可以提出選項、反證與建議，但必須清楚區分「建議」與「已確認決策」。
 
-未記錄於 `docs/DECISION_LOG.md` 的重大方向，不得視為正式決策。
+重大方向需有使用者確認及上表對應紀錄。找不到決策原文時，分開報告實作證據與未核實的決策，不自行補造授權。
 
 ## Learning Protocol
 
 當任務涉及研究設計、產品判斷、商業分析、資料解讀或核心架構時，遵循：
 
-1. 先確認使用者目前的理解與假設。
+1. 從既有指示與紀錄確認使用者的理解，簡述必要假設。
 2. 指出其中的漏洞、未知條件與替代解釋。
 3. 解釋必要原理與判斷依據。
-4. 讓使用者確認關鍵決策。
-5. 最後才進行完整實作。
+4. 只有尚未確認且會改變方案的重大決策，才交由使用者拍板。
+5. 依已確認的範圍實作，核對成功與失敗條件。
 
-除非使用者明確指定為純執行任務，否則不得直接產出完整方案後跳過推理與學習階段。
+保留重要判斷的學習說明。已授權的純執行、修錯或例行驗證直接完成，不重問既有決策，不需要使用者另說「純執行」。執行授權不擴及新的費用或對外發布。
 
 每次完成重要任務後，應簡要說明：
 
@@ -106,9 +108,9 @@ Agent 可以提出選項、反證與建議，但必須清楚區分「建議」�
 
 修改程式前：
 
-- 先閱讀相關模組、測試與現有規格。
+- 先查 Git 狀態、保留其他人的未提交工作，閱讀相關模組、測試與現有規格。
 - 說明預計修改的範圍及不修改的範圍。
-- 優先採用最小可驗證變更。
+- 修錯先寫能重現的失敗測試，再採最小可驗證變更。
 - 不因順手而進行未經要求的大規模重構。
 - 不刪除未知用途的程式、資料或設定。
 
@@ -147,9 +149,10 @@ Agent 的成功標準不是完成最多工作，而是同時提高：
 |---|---|
 | 主程式 | `services/api/`；A 資源與報告在 `apps/web/`；共用模組在 `packages/` |
 | 測試 | `tests/regression/` 及 `tests/*layout.test.js`（`npm.cmd test`） |
+| Claude 開場摘要 | 修改後另跑 `python -B tests/regression/session-start-context.test.py` 與 `python -B .claude/hooks/session_start_context.py`，核對實際摘要 |
 | 型別檢查與覆蓋率 | `npm.cmd run typecheck`、`npm.cmd run test:coverage`；基準與下限在 `scripts/quality/`，只能收緊 |
 | 研究 skill | `.agents/skills/geo-whitepaper-research/` |
-| 演算法規格 | `docs/AI_TRUST_INDEX_V1.md`（產品現行 v1.0.0）；`docs/archive/algorithms/` 僅供歷史追溯 |
+| 舊演算法 | `docs/archive/algorithms/` 僅供歷史追溯 |
 | 研究標準正本 | `docs/attachments/GEO_RESEARCH.md.docx` |
 
 目錄整理依 D-026。`mock-api/` 僅保留相容入口與既有私有 runtime 檔案；不得新增第二份實作。研究資料在 `research/inputs`、`outputs`、`sources`、`work`，舊路徑以 `docs/maintenance/layout-migration-2026-09-08.json` 追溯。planned README 不是功能完成或實作授權。
