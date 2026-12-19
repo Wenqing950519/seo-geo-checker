@@ -98,6 +98,23 @@ for (const [prefix, language] of [["", "zh-Hant-TW"], ["en/", "en"], ["zh-cn/", 
   }
   assert.ok(sitemap.includes(`<loc>https://geocheck.lslabs.tw/${prefix}</loc>`));
 }
+// The entry pages are published by the geocheck-public Worker in the ls-labs repository, which added a
+// Japanese edition on 2026-12-19. This file is the host's only sitemap, so it lists that edition and each
+// of the four entries names all of them. The whitepaper and the legal pages have no Japanese edition.
+const entryEditions = [["", "zh-Hant-TW"], ["zh-cn/", "zh-CN"], ["en/", "en"], ["ja/", "ja"]];
+const entryAlternates = Object.fromEntries([
+  ...entryEditions.map(([prefix, language]) => [language, `https://geocheck.lslabs.tw/${prefix}`]),
+  ["x-default", "https://geocheck.lslabs.tw/"]
+]);
+const sitemapEntries = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
+for (const [prefix] of entryEditions) {
+  const entry = sitemapEntries.find((item) => item.includes(`<loc>https://geocheck.lslabs.tw/${prefix}</loc>`));
+  assert.ok(entry, `/${prefix} must be listed in the sitemap`);
+  const listed = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
+  assert.deepEqual(Object.fromEntries(listed.map(([, language, href]) => [language, href])), entryAlternates, `/${prefix}`);
+  assert.equal(listed.length, Object.keys(entryAlternates).length, `/${prefix} must name each edition once`);
+}
+assert.doesNotMatch(sitemap, /geocheck\.lslabs\.tw\/ja\/[^<"]/, "Only the entry page has a Japanese edition");
 for (const route of ["privacy", "terms"]) {
   assert.ok(!sitemap.includes(`https://geocheck.lslabs.tw/${route}`), `${route} must stay out of the sitemap`);
   const html = fs.readFileSync(output(`${route}.html`), "utf8");

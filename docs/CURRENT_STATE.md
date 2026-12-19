@@ -1,7 +1,7 @@
 ---
 type: current-state
 project: GeoCheck
-last_updated: 2026-12-06
+last_updated: 2026-12-19
 tags:
   - geocheck
   - current-state
@@ -11,6 +11,12 @@ tags:
 > 內容未經改動。此檔為營運現況的共同事實來源；狀態變更時必須更新此處，不得只寫在對話或記憶中。
 
 # GeoCheck 當前運作狀態
+
+## 2026-12-19 sitemap 列入日文入口（尚未部署）
+
+GeoCheck 入口的日文版 `https://geocheck.lslabs.tw/ja/` 由 ls-labs 的 `geocheck-public` Worker 提供（ls-labs `2b1a3769`），2026-12-19 查核線上回 200，頁面自帶四語 hreflang 與指向自身的 canonical。入口頁不在本 repo，但這個網域的 `robots.txt` 與 `sitemap.xml` 仍由本 repo 的 Pages 專案 `geocheck-web` 提供，所以 `apps/web/public/sitemap.xml` 新增 `/ja/`，四個入口語版互列 `zh-Hant-TW`、`zh-CN`、`en`、`ja` 與 `x-default`。白皮書與法務頁沒有日文版，條目不變。`tests/cloudflare-pages-build.test.js` 會擋住入口語版漏列，以及入口以外的日文網址。
+
+同日查核線上 `https://geocheck.lslabs.tw/sitemap.xml`，內容與改動前的檔案逐字相同，還沒有 `/ja/`。`geocheck-web` 連接 GitHub：正式版來自 `main`（當日為 `0168224`），推送其他分支會產生預覽部署，合併進 `main` 即自動部署正式版。推送與合併待使用者授權，在那之前線上 sitemap 維持三語。入口日後增減語版時，這份 sitemap 要同批修改。
 
 ## 2026-12-06 移除暫停的 Dashboard 程式
 
