@@ -5,6 +5,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://geocheck.lslabs.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://geocheck.lslabs.tw/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://geocheck.lslabs.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://geocheck.lslabs.tw/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://geocheck.lslabs.tw/"/>
   </url>
   <url>
@@ -12,6 +13,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://geocheck.lslabs.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://geocheck.lslabs.tw/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://geocheck.lslabs.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://geocheck.lslabs.tw/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://geocheck.lslabs.tw/"/>
   </url>
   <url>
@@ -19,6 +21,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://geocheck.lslabs.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://geocheck.lslabs.tw/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://geocheck.lslabs.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://geocheck.lslabs.tw/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geocheck.lslabs.tw/"/>
+  </url>
+  <url>
+    <loc>https://geocheck.lslabs.tw/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://geocheck.lslabs.tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://geocheck.lslabs.tw/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geocheck.lslabs.tw/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://geocheck.lslabs.tw/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://geocheck.lslabs.tw/"/>
   </url>
   <url>
