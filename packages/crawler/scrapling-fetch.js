@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { AppError } = require("../shared/errors.js");
 const { configureBrowserRuntime, hermeticBrowserPath } = require("./browser-runtime.js");
+const { runtimePython, legacyPython } = require("./scrapling-runtime.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "../..");
 const SCRIPT_PATH = path.join(PROJECT_ROOT, "packages/crawler/scripts/scrapling-fetch.py");
@@ -99,10 +100,9 @@ function runScrapling({ url, mode, timeoutMs, respectRobots = true, env = proces
 
 function resolvePython(env = process.env) {
   if (env.SCRAPLING_PYTHON_BIN) return env.SCRAPLING_PYTHON_BIN;
-  const local = process.platform === "win32"
-    ? path.join(PROJECT_ROOT, ".scrapling-runtime/Scripts/python.exe")
-    : path.join(PROJECT_ROOT, ".scrapling-runtime/bin/python");
-  return fs.existsSync(local) ? local : (process.platform === "win32" ? "python" : "python3");
+  if (fs.existsSync(runtimePython)) return runtimePython;
+  if (fs.existsSync(legacyPython)) return legacyPython;
+  return process.platform === "win32" ? "python" : "python3";
 }
 
 function resolvePlaywrightExecutable() {

@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
 const { fetchHomepageWithScrapling, resolvePython } = require("../../packages/crawler/scrapling-fetch.js");
 
 (async () => {
@@ -32,13 +33,33 @@ const { fetchHomepageWithScrapling, resolvePython } = require("../../packages/cr
     (error) => error.stage === "scrapling_fetch" && /robots\.txt/.test(error.message)
   );
 
-  assert.ok(resolvePython(), "a Python command or local runtime should always be resolved");
+  runtimeSelection();
   await runnerInputAndFailureCases();
   console.log("scrapling fetch tests passed");
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+
+function runtimeSelection() {
+  const root = path.resolve(__dirname, "../..");
+  const executable = process.platform === "win32" ? "Scripts/python.exe" : "bin/python";
+  const managed = path.join(root, "node_modules/.cache/geocheck/scrapling", executable);
+  const legacy = path.join(root, ".scrapling-runtime", executable);
+  const installed = new Set([managed, legacy]);
+  const exists = fs.existsSync;
+  try {
+    fs.existsSync = (file) => installed.has(file);
+    assert.equal(resolvePython({ SCRAPLING_PYTHON_BIN: "custom-python" }), "custom-python");
+    assert.equal(resolvePython({}), managed);
+    installed.delete(managed);
+    assert.equal(resolvePython({}), legacy);
+    installed.clear();
+    assert.equal(resolvePython({}), process.platform === "win32" ? "python" : "python3");
+  } finally {
+    fs.existsSync = exists;
+  }
+}
 
 const page = (extra = {}) => ({ ok: true, html: `<html><body>${"content ".repeat(20)}</body></html>`, ...extra });
 
