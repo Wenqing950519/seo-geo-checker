@@ -4,7 +4,9 @@
 
 在專案根目錄執行 `node scripts/mcac/replay.cjs`，即可用固定的合成案例重算品牌提及、官網引用、聯絡資料與行動入口。只需要 Node.js。題目與判讀方式見[方法白皮書](https://geocheck.lslabs.tw/whitepaper)，自備資料的格式、測試命令與授權範圍見[離線核心說明](packages/geo-core/mcac/README.md)。
 
-## GeoCheck Core Classic — 2026-09-26 所有權更新
+## GeoCheck Core Classic
+
+Classic 的 Render 專案已於 2026-12-21 永久刪除（[D-055](docs/DECISION_LOG.md#d-055-render)）。本機仍可執行 Node 服務。公開快檢由 Cloudflare 的 `geocheck-audit-api` 處理，舊網址的轉址與驗收見[營運現況](docs/CURRENT_STATE.md#render-retirement)。
 
 本 repo 保留低成本研究量測、舊評分與方法版本，名稱為 **GeoCheck Core Classic**；暫停的 Dashboard 程式已於 2026-12-06 移除（[D-054](docs/DECISION_LOG.md)）。新版 MCAC、公開 GeoCheck 與 Platform 的維護歸屬已移至 `ls-labs`，依 [LSL-D-001](../home/docs/DECISION_LOG.md)。Platform（Developer API、Console、SDK、`platform.lslabs.tw` 各頁）的程式已於 2026-10-21 移到 ls-labs `products/platform`（[LSL-D-009](../home/docs/DECISION_LOG.md)），本 repo 不再含 Platform 程式；正式流量已於同日切到 ls-labs 的 Worker `lslabs-platform`，舊 Worker 已退役但保留，見 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 的「2026-10-21 Platform 程式移交 ls-labs（已切換）」段。下方產品進度為歷史描述，以 [CURRENT_STATE.md](docs/CURRENT_STATE.md) 為準。
 
@@ -21,7 +23,7 @@ npm.cmd test
 
 提交前另跑 `npm.cmd run typecheck` 與 `npm.cmd run test:coverage`，CI 也會跑這兩項。型別檢查以 `scripts/quality/typecheck-baseline.json` 記錄既有問題，只擋新增的錯誤；修掉既有錯誤後執行 `npm.cmd run typecheck:update` 收緊基準。覆蓋率下限寫在 `scripts/quality/coverage.cjs`，只能調高。
 
-`npm.cmd start` 啟動 `services/api/server.js`，預設 port 8787。原本的 `npm.cmd run mock-api` 與 `node mock-api/server.js` 仍可使用。環境設定沿用 root `.env` 或 `mock-api/.env`，本次沒有搬移金鑰、用量或聯絡人紀錄。首次安裝與部署細節見 [服務操作說明](services/api/OPERATIONS.md)。
+`npm.cmd start` 啟動 `services/api/server.js`，預設 port 8787。原本的 `npm.cmd run mock-api` 與 `node mock-api/server.js` 仍可使用。環境設定沿用 root `.env` 或 `mock-api/.env`，本次沒有搬移金鑰、用量或聯絡人紀錄。本機安裝與操作細節見 [服務操作說明](services/api/OPERATIONS.md)。
 
 ## 目錄
 

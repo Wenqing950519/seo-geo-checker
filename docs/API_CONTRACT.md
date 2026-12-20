@@ -1,8 +1,8 @@
 # API Contract
 
-本文件區分目前可用的 A API 與尚未實作的 B 草案。目錄搬到 services/api 沒有改變 HTTP 契約，也沒有新增公開開發者服務。
+本文件記錄 2026-09-08 的 Classic Node API 與當時的 B 草案。Render 已退役。公開快檢的非同步工作與報告路由請查 [Cloudflare Worker](../services/cloudflare/audit/src/worker.js) 與[營運現況](CURRENT_STATE.md#render-retirement)。目錄搬到 services/api 沒有改變 HTTP 契約，也沒有新增公開開發者服務。
 
-## 現行 A（2026-09-08 程式基準）
+## Classic 本機 A（2026-09-08 程式基準）
 
 | 路徑 | 輸入／輸出與限制 |
 |---|---|
