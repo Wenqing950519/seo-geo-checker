@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const projectRoot = path.resolve(__dirname, "../..");
-const runtimeRoot = path.join(projectRoot, ".scrapling-runtime");
+const { runtimeRoot, runtimePython } = require("../../packages/crawler/scrapling-runtime.js");
 const requirements = path.join(projectRoot, "requirements.txt");
 
 if (process.env.DISABLE_SCRAPLING_FETCH === "true") {
@@ -16,10 +16,6 @@ if (!bootstrapPython) {
   console.error("Scrapling runtime setup failed: Python 3.10+ is required. Set DISABLE_SCRAPLING_FETCH=true only when this fallback is intentionally disabled.");
   process.exit(1);
 }
-
-const runtimePython = process.platform === "win32"
-  ? path.join(runtimeRoot, "Scripts", "python.exe")
-  : path.join(runtimeRoot, "bin", "python");
 
 try {
   if (!fs.existsSync(runtimePython)) {
