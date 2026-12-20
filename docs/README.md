@@ -5,7 +5,7 @@
 | 區域 | 閱讀入口 | 用途 |
 |---|---|---|
 | 治理 | [PROJECT_CHARTER](PROJECT_CHARTER.md)、[RESEARCH_STANDARD](RESEARCH_STANDARD.md)、[DECISION_LOG](DECISION_LOG.md)、[LEARNING_LOG](LEARNING_LOG.md) | 目標、方法約束、正式決策與學習 |
-| 現況／操作 | [CURRENT_STATE](CURRENT_STATE.md)、[部署驗收](DEPLOYMENT_RELEASE_CHECKLIST.md)、[服務操作](../services/api/OPERATIONS.md) | 區分本機與線上驗證日期 |
+| 現況／操作 | [CURRENT_STATE](CURRENT_STATE.md)、[Render 退役與正式站路由](CURRENT_STATE.md#render-retirement)、[Classic 本機操作](../services/api/OPERATIONS.md)、[舊版部署驗收（歷史）](DEPLOYMENT_RELEASE_CHECKLIST.md) | 區分本機與線上驗證日期 |
 | 架構／契約 | [ARCHITECTURE](ARCHITECTURE.md)、[PRODUCT_BOUNDARY](PRODUCT_BOUNDARY.md)、[API_CONTRACT](API_CONTRACT.md)、[TASKS](TASKS.md) | 目前架構與尚未完成的平台提案 |
 | 產品規則 | [AI_TRUST_INDEX_V1](AI_TRUST_INDEX_V1.md)、[ANALYTICS_TRACKING](ANALYTICS_TRACKING.md) | 現行計分與事件定義 |
 | Platform 金流 | Portaly 準備與驗收（已移到 ls-labs `products/platform/docs/PORTALY_READINESS.md`，見 [developer-api/README](developer-api/README.md)） | 依 LSL-D-003，區分點數、Test 模式與正式收款；以該文件各日期驗收為準。綠界舊紀錄（ls-labs 同一目錄的 `ECPAY_READINESS.md`） 保留供來源、法規查核與歷史追溯 |

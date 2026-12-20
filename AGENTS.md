@@ -8,7 +8,7 @@
 
 | 範圍 | 決策與實作 |
 |---|---|
-| Classic、歷史研究 | 本 repo 的 [決策紀錄](docs/DECISION_LOG.md) 與 [AI Trust Index v1](docs/AI_TRUST_INDEX_V1.md)。保留原始觀測與既有報告 |
+| Classic、歷史研究 | 本 repo 的 [決策紀錄](docs/DECISION_LOG.md) 與 [AI Trust Index v1](docs/AI_TRUST_INDEX_V1.md)。保留原始觀測與既有報告。Classic Node 僅供本機與研究使用，Render 專案已於 2026-12-21 永久刪除（[D-055](docs/DECISION_LOG.md#d-055-render)）。公開快檢與舊網域轉址由 Cloudflare 處理 |
 | 公開快檢 MCAC | 跨產品決策依工作區 `home/docs/DECISION_LOG.md`，查 `home/products/geocheck/ownership.json` 核對執行位置。現行實作仍在本 repo，依 [MCAC 規格](docs/MCAC_V0.md) 與 [計分測試](tests/regression/mcac-core.test.js) 區分 `total` 與 `score` |
 | Platform 與新版公開產品 | 跨產品決策同上（LSL-D-001、LSL-D-009）。Platform 程式與流量已移交 `home/products/platform/`、Worker `lslabs-platform`。舊 Worker `geocheck-developer-api` 已退役，回復依接手方的 cutover runbook。本 repo 保留 MCAC 與 Classic 的 provider 層，兩邊各自維護、不自動同步 |
 | Dashboard | 依 [D-054](docs/DECISION_LOG.md) 已移除，不重建。部署狀態另查工作區 `DIRECTION.md` 與當次驗證 |

@@ -12,7 +12,7 @@
 | 查詢規劃 | `services/api/application/query-planner.js` |
 | 研究 profile | `research/lib/research-profile.js` |
 | Provider | `packages/ai-providers/`（搜尋、結構化分析與用量紀錄） |
-| Server | `services/api/server.js` |
+| Classic 本機 Server | `services/api/server.js` |
 | 研究 skill | `.agents/skills/geo-whitepaper-research/` |
 | 研究工具鏈 | `research/work/` |
 | Platform（Developer API、Console、SDK） | 不在本 repo：2026-10-21 起在 ls-labs `products/platform`（LSL-D-009） |
@@ -43,13 +43,11 @@ npm.cmd run test:coverage
 
 ## 上線前檢查
 
-依工作區 `home/products/geocheck/ownership.json` 核對部署對象，以下舊服務檢查僅在確認仍適用且已有相應授權時執行。付費呼叫與部署各依當次授權，離線測試不呼叫真實供應商。
+Render 專案已永久刪除（[D-055](../../docs/DECISION_LOG.md#d-055-render)）。公開站驗收不再檢查舊版供應商測試、研究代理或後台路由。
 
-1. Render 保留 `GEMINI_API_KEY`、`PERPLEXITY_API_KEY`、`ADMIN_PATH_TOKEN`、`ADMIN_TOKEN`
-2. 測 `POST /api/test-provider` 與 `POST /api/test-search-provider`
-3. 用正確 `X-Admin-Token` 測 `POST /api/internal/research-profile`（錯誤密碼須回 401）
-4. `npm.cmd test` 全綠
-5. 白皮書批次前先估成本與地區限制
+1. 依工作區 `home/products/geocheck/ownership.json` 核對部署對象。公開快檢由 Cloudflare Worker 處理，舊網域查 [轉址與 DNS](../../docs/CURRENT_STATE.md#render-retirement)。
+2. 確認 `npm.cmd test` 通過。離線測試不呼叫真實供應商。
+3. 白皮書批次前先估成本與地區限制。付費呼叫與部署各依當次授權。
 
 ## 安全
 

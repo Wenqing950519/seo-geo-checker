@@ -1,7 +1,7 @@
 ---
 type: current-state
 project: GeoCheck
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 tags:
   - geocheck
   - current-state
@@ -11,6 +11,21 @@ tags:
 > 內容未經改動。此檔為營運現況的共同事實來源；狀態變更時必須更新此處，不得只寫在對話或記憶中。
 
 # GeoCheck 當前運作狀態
+
+<a id="render-retirement"></a>
+
+## 2026-12-21 Render 專案已永久刪除
+
+依 [D-055](DECISION_LOG.md#d-055-render)，Classic Node 服務僅保留本機執行與研究用途。Render 於台北時間 00:42 暫停，隨後整個專案永久刪除。沒有可恢復的 Render 服務、後台、研究代理或自動部署。較早段落中的 Render 設定、金鑰與實測皆為歷史紀錄。
+
+| 入口 | 現行處理位置 | 00:48 刪除後 GET 驗收 |
+|---|---|---|
+| `geocheck.lslabs.tw` | 首頁由 `geocheck-public` 提供，公開快檢及報告由 [`geocheck-audit-api`](../services/cloudflare/audit/wrangler.jsonc) 處理，報告使用 D1 `geocheck-reports` | 首頁 200，查詢不存在的工作回 404 JSON。未送出付費檢測 |
+| `geocheck.tungowo.com` | Cloudflare 代理 AAAA `100::` 搭配 Single Redirect，精確比對主機名稱。兩者需一併保留 | 首頁、`/privacy` 和 `/report/x` 直接 301 到正式站，保留路徑和查詢字串 |
+| `geocheck.lisheng.cv` | Cloudflare 代理 CNAME 指向 `geocheck-web.pages.dev` | 首頁 308 到正式站 |
+| `seo-geo-checker.onrender.com` | 原服務已刪除 | 首頁 404，舊書籤無轉址 |
+
+本機 `LEGACY_HOST` 只影響 Node 的轉址測試。正式站健康檢查請依上表區分首頁與 API。本機 `/healthz` 不適用於正式網域。完整步驟見 LS-Labs 工作區 `work/2026-12-21-render-retirement/README.md`。
 
 ## 2026-12-19 sitemap 列入日文入口（已部署）
 
@@ -231,7 +246,7 @@ GSC `sc-domain:lslabs.tw` 基線選定 9/2–9/29：5 點擊／175 曝光；日�
 
 依 D-029／D-037／D-038，Developer API 是不影響產品 A 的附屬產品：每個已接受的分析固定執行四家，不提供客戶逐次選擇。四家全數完成才是 `succeeded` 並向客戶計一次完整 request；任一家最終失敗則整體 `failed` 且不向客戶計費，但回傳其他已完成供應商的 `partial_results`。B0～B2 後臺已有帳戶邀請／登入、API key、tenant 隔離、SQLite／獨立 D1 store、持久 job、lease/fencing、原子配額、provider attempt、成本／安全 ledger、結果 expiry／刪除，以及 customer／console／admin API；本機與 HTTP 測試已通過。沒有視覺前端、金流、正式寄信服務、任意 URL 抓取或公開 customer API。
 
-依 D-030，Developer API 的 Beta 商業方向為無綁卡 7 天試用，每天最多 3 輪，期滿不自動訂閱；暫定 Basic TWD 660／80 輪、Premium TWD 1,390／170 輪。只有四家全成才扣輪數。D-036 的 20 輪受控 benchmark 於 2026-09-09 完成：20／20 四家全成、P95 單輪成本 TWD 3.490287、最高 TWD 3.69144、最慢回合 12.948 秒，保守總成本 TWD 53.304851，四項門檻全數通過。使用者同日回報自接入後四家供應商後台累計 USD 1.093／TWD 34.467755；此值可能包含 benchmark 前 smoke 且未附帳單匯出，只能核對總預算，不能取代每輪 P95。這仍未包含 retry、失敗輪、基礎設施、金流、支援或真實客戶價值，不能直接確認毛利或 SLA。目前沒有串金流、建立訂閱或啟用免費流量。Platform mode 必須明確選本機 SQLite 或獨立 B D1。`geocheck-developer-api` D1 已以 APAC hint 建立並套用三個 migration；`geocheck-developer-d1-gateway` Worker 只綁定該資料庫，使用獨立 secret 驗證，Render 已保存 gateway URL／secret，未建立帳戶級 D1 token。線上唯讀 schema probe 經 gateway 成功看到 17 個 `developer_*` tables；未驗證正式 customer API，因目前 Render 線上版仍是舊 commit。客戶結果序列化大小上限為 512 KiB。
+依 D-030，Developer API 的 Beta 商業方向為無綁卡 7 天試用，每天最多 3 輪，期滿不自動訂閱；暫定 Basic TWD 660／80 輪、Premium TWD 1,390／170 輪。只有四家全成才扣輪數。D-036 的 20 輪受控 benchmark 於 2026-09-09 完成：20／20 四家全成、P95 單輪成本 TWD 3.490287、最高 TWD 3.69144、最慢回合 12.948 秒，保守總成本 TWD 53.304851，四項門檻全數通過。使用者同日回報自接入後四家供應商後台累計 USD 1.093／TWD 34.467755；此值可能包含 benchmark 前 smoke 且未附帳單匯出，只能核對總預算，不能取代每輪 P95。這仍未包含 retry、失敗輪、基礎設施、金流、支援或真實客戶價值，不能直接確認毛利或 SLA。目前沒有串金流、建立訂閱或啟用免費流量。Platform mode 必須明確選本機 SQLite 或獨立 B D1。`geocheck-developer-api` D1 已以 APAC hint 建立並套用三個 migration；`geocheck-developer-d1-gateway` Worker 只綁定該資料庫，使用獨立 secret 驗證，當時 Render 已保存 gateway URL／secret，未建立帳戶級 D1 token。線上唯讀 schema probe 經 gateway 成功看到 17 個 `developer_*` tables；未驗證正式 customer API，因當時 Render 線上版仍是舊 commit。客戶結果序列化大小上限為 512 KiB。
 
 線上 gateway 授權 batch write／read 亦已驗證；全域 admission 已設為 `false`／`private beta not released`，避免後臺正式發布前接單。
 
@@ -252,7 +267,7 @@ D-036 benchmark 的固定題組、append-only 事件、獨立 summary 與重算�
 - `[歷史 V3]` Algorithm V3.0.0 曾採 GEO-first：Perplexity 搜尋觀測 50%、內容可引用性 30%、必要技術存取 20%。既有 V3 資料保留追溯，不併入 AI Trust Index v1 或新白皮書統計。
 - `[歷史 V3]` Perplexity 無法量測時，整體 GEO 分數為未知；站內準備度不得冒充 GEO 分數。
 - `[已確認 2026-09-06]` DeepSeek 不參與計分。單站報告由 DeepSeek 先辨識產業並產候選題，再由後端選四題交給 Perplexity；若首輪候選不合格會重產一次，仍無法選出四題時停止 Perplexity 並正確標示 `unknown`。這個保守路徑已驗證，但「自動題型備援是否可進入產品量測」尚待使用者決策。
-- `[已啟用 2026-09-06]` 專用 `geocheck-reports` D1（APAC；`audit_reports` migration 已遠端驗證）保存單站成功報告，並以網站、題組模式／內容與 pipeline 版本作為快取身分；同題組且未過期才重用，避免不同自訂題或版本誤用舊結果。Render 已使用帳戶範圍的最小 D1 編輯權限 token 啟用持久保存；公開唯讀狀態端點已確認 `reportStore.enabled: true`，未以付費稽核作為驗證。
+- `[已啟用 2026-09-06]` 專用 `geocheck-reports` D1（APAC；`audit_reports` migration 已遠端驗證）保存單站成功報告，並以網站、題組模式／內容與 pipeline 版本作為快取身分；同題組且未過期才重用，避免不同自訂題或版本誤用舊結果。當時 Render 已使用帳戶範圍的最小 D1 編輯權限 token 啟用持久保存；公開唯讀狀態端點已確認 `reportStore.enabled: true`，未以付費稽核作為驗證。
 - 網站與 Skill 共用 `mock-api/lib/geo-measurement.js`，並由同步測試阻止權重漂移。
 - 白皮書先由 DeepSeek 草擬候選題並強制人工審核凍結；使用兩題題庫時每站 Perplexity 3 次、DeepSeek 描述 1 次，並保留獨立硬上限、JSONL 續跑與資料集雜湊。正式 batch 會在任何 provider 設定或付費呼叫前，拒絕未覆蓋、pending、缺品牌／官方網域，或共用網域未明確對應 owned URL 的 entity-master 樣本。
 - DeepSeek 改採官方 API 直接呼叫；單站結構化判讀的備援順序為 DeepSeek → GPT-5.6 Luna → Gemini，並記錄實際 provider。白皮書批次明確禁用備援，避免同一 cohort 靜默混用模型；部署後仍須以健康檢查驗證金鑰與連線。
@@ -262,15 +277,15 @@ D-036 benchmark 的固定題組、append-only 事件、獨立 summary 與重算�
 - `[已確認 2026-08-22]` 產品層核心指數命名為 `AI Trust Index`／AI 信任度；其可觀測定義是 AI 對品牌答案的採用率與引用來源證據的真實度。詳細方法以來源可驗證、品牌實體對齊、內容相關與主張支持度操作化，不代表模型內部信任。研究層暫稱 `GEO Core`，保留來源層、答案層與原始 `query-run`。
 - `[已確認 2026-08-22]` AI Trust Index／GEO Core 中，`unknown` 不等於 0；產品以特殊狀態標示目前沒有可用證據，統計上不得併入 0 的分母，也不得解讀為已證明品牌不存在。`query-run` 的重跑與分母影響須在詳細方法文件說明。
 
-## 供應商實測
+## Classic 與 Developer API 供應商歷史實測
 
 | 服務 | 狀態 | 證據 |
 |---|---|---|
-| Perplexity Sonar | 正式站已驗證 | 2026-09-02 `POST /api/test-search-provider` 回傳 HTTP 200、provider `perplexity`、model `sonar`。 |
-| DeepSeek V4 Flash | 正式站已驗證 | 2026-09-02 `POST /api/test-provider` 回傳 HTTP 200、provider `deepseek`、model `deepseek-v4-flash`。 |
+| Perplexity Sonar | 舊站驗證通過（Render 於 2026-12-21 退役） | 2026-09-02 `POST /api/test-search-provider` 回傳 HTTP 200、provider `perplexity`、model `sonar`。 |
+| DeepSeek V4 Flash | 舊站驗證通過（Render 於 2026-12-21 退役） | 2026-09-02 `POST /api/test-provider` 回傳 HTTP 200、provider `deepseek`、model `deepseek-v4-flash`。 |
 | Developer API 固定四家 | 本機帳號 smoke 已驗證 | 2026-09-09 同一固定 prompt 各一次、無 retry；GPT-5.6 Luna、Gemini 3.5 Flash-Lite、Sonar、Claude Haiku 4.5 均回搜尋證據與引用。這不是正式站部署驗證。 |
 
-## 線上部署實測（2026-08-10）
+## Render 歷史部署實測（2026-08-10 至 08-11）
 
 以下均為 `https://geocheck.lisheng.cv` 的直接觀察，不代表 2026-08-09 個別失敗請求的確切原因：
 
@@ -285,7 +300,7 @@ D-036 benchmark 的固定題組、append-only 事件、獨立 summary 與重算�
 - `[觀察 2026-08-11 08:34–08:36]` Render 的暫時 Scrapling runtime probe 曾將 Start Command 改為 Python `http.server`，導致 `/home` 回傳 404、首頁無法使用。已將 Start Command 復原為 `npm run mock-api`，Build Command 復原為安裝並驗證 Playwright Chromium headless shell；Render 顯示部署成功，`/` 與 `/home` 均回到正式首頁。此事故未整合 Scrapling 或 Patchright 至 repo 依賴。
 - `[觀察 2026-08-11]` commit `e8283a3` 新增 Google Translate 最後備援：僅在原站 HTTP 與瀏覽器結果仍不足以評分時使用，並以 `google-translate` 標示抓取方式。正式驗收 `https://buna.com.tw/` 的報告 `real_lite_1786409875807` 顯示抓取品質 `complete`、站內準備度 60、Perplexity 有效查詢 2/2、GEO 50；不再是 `fetch-limited`。
 
-**目前能下的結論**：線上服務不是持續性的 Gemini／Perplexity 全域故障。JavaScript 高度依賴、反爬蟲或 HTTP 內容不足的網站，可能因瀏覽器備援不可用而失敗或只得到有限證據。要判定 2026-08-09 那一次錯誤的直接原因，仍需當時受測網址或 Render request log。
+**當時的結論**：線上服務不是持續性的 Gemini／Perplexity 全域故障。JavaScript 高度依賴、反爬蟲或 HTTP 內容不足的網站，可能因瀏覽器備援不可用而失敗或只得到有限證據。要判定 2026-08-09 那一次錯誤的直接原因，仍需當時受測網址或 Render request log。
 
 ## 最終演算法審計
 

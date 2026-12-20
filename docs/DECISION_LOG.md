@@ -1,7 +1,7 @@
 ---
 type: decision-log
 project: GeoCheck
-last_updated: 2026-12-06
+last_updated: 2026-12-21
 tags:
   - geocheck
   - decisions
@@ -462,6 +462,8 @@ tags:
 
 ### D-038 Developer API D1 改採單庫 Worker gateway
 
+> 下列 Render 權限與部署狀態僅記錄當時的配置。專案已於 2026-12-21 [永久刪除](#d-055-render)。
+
 - **日期**：2026-09-09 ｜ **狀態**：Confirmed（架構與部署）
 - **決策者**：Wenqing950519
 - **決策內容**：因 Cloudflare 帳戶 D1 token 不能限制到單一 database，使用者選擇 Worker gateway。`geocheck-developer-d1-gateway` 以 in-process `DB` binding 只連到 `geocheck-developer-api`；Render 只持有 gateway URL 與獨立 shared secret，不持有可讀寫其他 D1 的帳戶 token。
@@ -471,6 +473,8 @@ tags:
 - **尚未代表**：Render 線上 customer API 尚未部署本工作樹程式；private beta、公開流量、edge rate limit、備份還原與事故告警仍未完成。
 
 ### D-039 全面 Cloudflare 遷移與 Developer API Beta
+
+> Render 保留條款已於 2026-12-21 依 [D-055](#d-055-render) 結束。
 
 - **日期**：2026-09-09 ｜ **狀態**：Confirmed（實作與預檢授權；正式帳務／DNS／公開發佈待執行時確認）
 - **決策者**：Wenqing950519
@@ -667,3 +671,12 @@ tags:
 - **本次未執行、需使用者操作或另行決定**：線上部署未變更。依 `docs/CURRENT_STATE.md` 既有記載，`geocheck-dashboard` Worker、Pages 專案 `ls-labs-app`（`app.lslabs.tw`）、Dashboard 的 D1 資料庫與 secrets 仍存在，admission 與排程狀態本次未查核。是否下線這些部署、`app.lslabs.tw` 與 `/app` 轉址的去向、Google OAuth 登錄的回呼網址、隱私權頁是否修訂，皆待決定。合併前須先確認上述兩個部署沒有接在本 repo `main` 的自動建置上，否則建置會因來源不存在而失敗。
 - **回復**：最後包含 Dashboard 程式的提交是 `63b29dd`。
 - **跨 repo 待同步**：`LS-Labs/DIRECTION.md`、`PRODUCT.md`、`WORKSPACE.md`、`home/products/geocheck/ownership.json` 的 dashboard 項目與 ls-labs 的決策紀錄仍寫「暫停、程式保留」，尚未更新。
+
+<a id="d-055-render"></a>
+
+## D-055 — 永久刪除 Classic 的 Render 專案（2026-12-21）
+
+- **狀態**：Confirmed（使用者明確授權，已執行）
+- **決策與範圍**：使用者指示永久刪除整個 Render 專案，API 金鑰先不動。僅結束 D-039 的 Render 保留條款。保留 Classic 原始碼、本機研究功能、Cloudflare 服務及資料。
+- **執行依據**：退役前舊入口仍可載入，正式快檢已由 Cloudflare 處理。舊網域轉址脫離 Render 後，先關閉自動部署並暫停服務。驗收通過後，使用者選擇永久刪除，放棄直接恢復服務的選項。
+- **結果**：Render 顯示 `Deleted project My project`。唯一的 Production 環境及服務 `seo-geo-checker` 一併移除。服務環境變數隨專案刪除，未撤銷或輪替供應商金鑰。見[刪除後驗收](CURRENT_STATE.md#render-retirement)及 LS-Labs 工作區 `work/2026-12-21-render-retirement/README.md`。
