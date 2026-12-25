@@ -125,9 +125,15 @@ for (const route of ["whitepaper"]) {
   const html = fs.readFileSync(output(`${route}.html`), "utf8");
   assert.match(html, new RegExp(`<link rel="canonical" href="https://geocheck\\.lslabs\\.tw/${route}">`));
 }
+for (const prefix of ["", "en/", "zh-cn/"]) {
+  const html = fs.readFileSync(output(prefix + "whitepaper.html"), "utf8");
+  const masthead = html.match(/<header class="masthead">[\s\S]*?<\/header>/)?.[0] || "";
+  assert.ok(masthead.includes('class="brand" href="/' + prefix + '"><img src="https://geocheck.lslabs.tw/entry/favicon.svg?v=geocheck-1" alt="" width="40" height="40">GeoCheck</a>'), prefix + "whitepaper brand");
+  assert.doesNotMatch(masthead, /logo-full\.svg/);
+}
 const whitepaper = fs.readFileSync(output("whitepaper.html"), "utf8");
 assert.ok(!whitepaper.includes("dashboard-banner.webp"), "The public whitepaper must show the scoring method on its cover");
-assert.ok(whitepaper.includes('href="/assets/whitepaper.css"') && fs.existsSync(output("assets", "whitepaper.css")),
+assert.ok(whitepaper.includes('href="/assets/whitepaper.css?v=geocheck-1"') && fs.existsSync(output("assets", "whitepaper.css")),
   "The whitepaper reading layout must ship with the public page");
 const weightFigure = whitepaper.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/)?.[0] || "";
 const weightLabels = weightFigure.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");

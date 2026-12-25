@@ -1,12 +1,6 @@
-// Static assets of the MCAC report page: its stylesheet, its print and jump-link script, and
-// the LS-Labs wordmark. Nothing here depends on the report being rendered.
-
-function brandLogoSvg() {
-  return `<svg class="brand-wordmark" viewBox="0 0 203.84 53" role="img" aria-label="LS-Labs"><title>LS-Labs</title><g transform="translate(-9.5 -5.5)"><path d="M9.5 5.5H14.3V50H58.5V54.5H9.5Z" fill="#F8FAFC"/><rect x="31.5" y="54.5" width="2.5" height="4" fill="#F8FAFC"/><rect x="51.75" y="54.5" width="2.5" height="4" fill="#F8FAFC"/><path class="ls-curve" d="M19.5 43.5C37 43.5 28.5 13 46 13" fill="none" stroke="#F8FAFC" stroke-width="5"/><circle class="ls-dot" cx="53" cy="13" r="4.5" fill="#60A5FA"/><path d="M80.41 42.25V17.75H85.03V38.05H96.23V42.25Z M107.36 42.74Q104.525 42.74 102.355 41.725Q100.185 40.71 98.96 38.82Q97.735 36.93 97.735 34.27V33.29H102.285V34.27Q102.285 36.475 103.65 37.578Q105.015 38.68 107.36 38.68Q109.74 38.68 110.912 37.735Q112.085 36.79 112.085 35.32Q112.085 34.305 111.507 33.675Q110.93 33.045 109.827 32.642Q108.725 32.24 107.15 31.89L106.345 31.715Q103.825 31.155 102.022 30.297Q100.22 29.44 99.257 28.04Q98.295 26.64 98.295 24.4Q98.295 22.16 99.362 20.567Q100.43 18.975 102.372 18.117Q104.315 17.26 106.94 17.26Q109.565 17.26 111.612 18.152Q113.66 19.045 114.832 20.812Q116.005 22.58 116.005 25.24V26.29H111.455V25.24Q111.455 23.84 110.912 22.982Q110.37 22.125 109.355 21.722Q108.34 21.32 106.94 21.32Q104.84 21.32 103.842 22.107Q102.845 22.895 102.845 24.26Q102.845 25.17 103.317 25.8Q103.79 26.43 104.735 26.85Q105.68 27.27 107.15 27.585L107.955 27.76Q110.58 28.32 112.522 29.195Q114.465 30.07 115.55 31.505Q116.635 32.94 116.635 35.18Q116.635 37.42 115.497 39.117Q114.36 40.815 112.277 41.778Q110.195 42.74 107.36 42.74Z M118.91 31.995V28.005H129.27V31.995Z M132.735 42.25V17.75H137.355V38.05H148.555V42.25Z M149.5 42.25 155.94 17.75H163.99L170.43 42.25H165.67L164.34 36.86H155.59L154.26 42.25ZM156.675 32.59H163.255L160.28 20.655H159.65Z M172.145 42.25V38.19H175.365V21.81H172.145V17.75H184.745Q186.985 17.75 188.647 18.502Q190.31 19.255 191.237 20.637Q192.165 22.02 192.165 23.945V24.295Q192.165 25.975 191.535 27.042Q190.905 28.11 190.047 28.688Q189.19 29.265 188.42 29.51V30.14Q189.19 30.35 190.1 30.928Q191.01 31.505 191.657 32.59Q192.305 33.675 192.305 35.425V35.775Q192.305 37.805 191.36 39.258Q190.415 40.71 188.752 41.48Q187.09 42.25 184.885 42.25ZM179.985 38.05H184.325Q185.83 38.05 186.757 37.315Q187.685 36.58 187.685 35.215V34.865Q187.685 33.5 186.775 32.765Q185.865 32.03 184.325 32.03H179.985ZM179.985 27.83H184.255Q185.69 27.83 186.617 27.095Q187.545 26.36 187.545 25.065V24.715Q187.545 23.385 186.635 22.667Q185.725 21.95 184.255 21.95H179.985Z M204.065 42.74Q201.23 42.74 199.06 41.725Q196.89 40.71 195.665 38.82Q194.44 36.93 194.44 34.27V33.29H198.99V34.27Q198.99 36.475 200.355 37.578Q201.72 38.68 204.065 38.68Q206.445 38.68 207.617 37.735Q208.79 36.79 208.79 35.32Q208.79 34.305 208.212 33.675Q207.635 33.045 206.532 32.642Q205.43 32.24 203.855 31.89L203.05 31.715Q200.53 31.155 198.727 30.297Q196.925 29.44 195.962 28.04Q195 26.64 195 24.4Q195 22.16 196.067 20.567Q197.135 18.975 199.077 18.117Q201.02 17.26 203.645 17.26Q206.27 17.26 208.317 18.152Q210.365 19.045 211.537 20.812Q212.71 22.58 212.71 25.24V26.29H208.16V25.24Q208.16 23.84 207.617 22.982Q207.075 22.125 206.06 21.722Q205.045 21.32 203.645 21.32Q201.545 21.32 200.547 22.107Q199.55 22.895 199.55 24.26Q199.55 25.17 200.022 25.8Q200.495 26.43 201.44 26.85Q202.385 27.27 203.855 27.585L204.66 27.76Q207.285 28.32 209.227 29.195Q211.17 30.07 212.255 31.505Q213.34 32.94 213.34 35.18Q213.34 37.42 212.202 39.117Q211.065 40.815 208.982 41.778Q206.9 42.74 204.065 42.74Z" fill="#F8FAFC"/></g></svg>`;
-}
-
-// The report page's own styles, kept out of the page builder. Static: nothing is interpolated.
-const REPORT_STYLES = `:root{
+// Static styles and print and jump-link script for the MCAC report.
+const REPORT_STYLES = `@font-face{font-family:"Space Grotesk";src:url("https://geocheck.lslabs.tw/entry/fonts/space-grotesk-latin.woff2") format("woff2");font-weight:500 700;font-display:swap}
+:root{
   /* Compatibility & Canonical Palette Tokens */
   --ls-void:#070B14;
   --ls-navy:#0B1F3B;
@@ -99,10 +93,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:var(--focus-r
 /* Sticky Dark Glass Header */
 .gc-header{background:rgba(4,6,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .gc-header__inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3) var(--space-5);min-height:62px;padding-block:10px}
-.gc-brand{display:inline-flex;align-items:center;gap:12px;color:#FFFFFF;text-decoration:none;flex-shrink:0}
+.gc-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#FFFFFF;text-decoration:none;flex-shrink:0;font:700 24px/1 "Space Grotesk",var(--font-sans);letter-spacing:-.03em}
 .gc-brand:hover{text-decoration:none;color:#FFFFFF}
-.brand-wordmark{height:25px;width:auto;display:block}
-.gc-brand__product{padding-left:12px;border-left:1px solid var(--line-strong);font:600 var(--text-sm)/1 var(--font-sans);color:var(--text-muted);letter-spacing:.01em}
 .top-actions{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 
 /* Buttons */
@@ -363,7 +355,6 @@ mark.brand-mark{background:rgba(59,130,246,.28);color:#BAE6FD;font-weight:700;pa
 @media(max-width:640px){
   .wrap{padding-inline:var(--space-4)}
   .gc-header__inner{padding-block:10px}
-  .brand-wordmark{height:23px}
   .top-actions{width:100%}
   .top-actions .btn{flex:1 1 auto;min-height:40px;padding:8px 10px}
   .hero-sheet{padding:var(--space-5) var(--space-4);border-radius:var(--radius-md)}
@@ -396,10 +387,7 @@ mark.brand-mark{background:rgba(59,130,246,.28);color:#BAE6FD;font-weight:700;pa
   body{background:#fff !important;color:#1E293B !important;font-size:12.5px}
   .top-actions,.hero-detail-nav,.method-link{display:none !important}
   .gc-header{position:static;background:#fff !important;border-bottom:2px solid #0B1F3B}
-  .brand-wordmark path,.brand-wordmark rect{fill:#0B1F3B !important}
-  .brand-wordmark path.ls-curve{fill:none !important;stroke:#0B1F3B !important}
-  .brand-wordmark circle.ls-dot{fill:#1D4ED8 !important}
-  .gc-brand__product{color:#475569 !important;border-color:#CBD5E1 !important}
+  .gc-brand{color:#0B1F3B !important}
   .hero-sheet,.overview-card,.hero-dim-card,.gauge-zone,.card,.probes-group,.method-card,.citation-metric-cell,.entry-check-row,.answer,.hero-action-item,.checks-role-head,.checks-pass-group{background:#fff !important;color:#1E293B !important;border-color:#CBD5E1 !important;box-shadow:none !important}
   .hero-title,.gauge-num,.score-label,.hero-dim-card h3,.hero-dim-stat,.dim-head h3,.sec-head h2,.citation-metric-val,.entry-check-name,.probe-card summary,.checks-role-head h3,.chk-name,.method-card h2,.facts tbody th,.facts td.flag{color:#0B1F3B !important}
   .hero-meta,.hero-dim-label,.hero-dim-note,.score-desc,.dim-hint,.sec-head-meta,.limits-list,.foot,.citation-metric-sub{color:#475569 !important}
@@ -439,4 +427,4 @@ const REPORT_SCRIPT = `(function(){
 })();
 `;
 
-module.exports = { brandLogoSvg, REPORT_STYLES, REPORT_SCRIPT };
+module.exports = { REPORT_STYLES, REPORT_SCRIPT };
