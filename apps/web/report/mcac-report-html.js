@@ -24,7 +24,7 @@ const {
   safeHost,
   esc
 } = require("./mcac-report-shared.js");
-const { brandLogoSvg, REPORT_STYLES, REPORT_SCRIPT } = require("./mcac-report-styles.js");
+const { REPORT_STYLES, REPORT_SCRIPT } = require("./mcac-report-styles.js");
 const { buildNaturalConclusion, buildPriorityItems, heroSheetHtml } = require("./mcac-report-summary.js");
 const {
   mentionCardHtml,
@@ -62,10 +62,7 @@ ${REPORT_STYLES}</style>
 
 <header class="gc-header">
   <div class="wrap gc-header__inner">
-    <a class="gc-brand" href="https://lslabs.tw/" aria-label="LS-Labs 首頁">
-      ${brandLogoSvg()}
-      <span class="gc-brand__product">GeoCheck</span>
-    </a>
+    <a class="gc-brand" href="https://lslabs.tw/" aria-label="LS-Labs 首頁"><img src="https://geocheck.lslabs.tw/entry/favicon.svg?v=geocheck-1" alt="" width="40" height="40">GeoCheck</a>
     <div class="top-actions">
       <a class="btn btn-header-ghost" href="/report/${encodeURIComponent(report.id || "")}/markdown" data-track-action="download_report">下載 Markdown</a>
       <button type="button" class="btn btn-header-ghost" onclick="window.print()" data-track-action="download_pdf">下載 PDF</button>

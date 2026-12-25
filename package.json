@@ -37,5 +37,10 @@
     "jscpd": "5.4.3",
     "knip": "6.52.0",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "eslint-plugin-html": {
+      "htmlparser2": "11.0.0"
+    }
   }
 }

@@ -19,6 +19,11 @@ const report = render.normalizeReportForClient({
 });
 assert.match(render.reportHtml(report), /<\/html>/i);
 assert.match(render.reportHtml(report), /G-CBTTKVLT82/, "report page keeps the GA tag");
+const header = render.reportHtml(report).match(/<header class="gc-header">[\s\S]*?<\/header>/)?.[0] || "";
+assert.ok(header.includes('<img src="https://geocheck.lslabs.tw/entry/favicon.svg?v=geocheck-1" alt="" width="40" height="40">GeoCheck'));
+assert.doesNotMatch(header, /brand-wordmark|gc-brand__product/);
+assert.ok(header.includes('href="https://lslabs.tw/"'));
+assert.ok(header.includes('onclick="window.print()"'));
 assert.match(render.reportMarkdown(report), /AI 能見度檢測單/);
 
 // The Node server keeps serving the same functions instead of a second copy.
