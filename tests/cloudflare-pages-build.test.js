@@ -125,8 +125,13 @@ for (const route of ["whitepaper"]) {
   const html = fs.readFileSync(output(`${route}.html`), "utf8");
   assert.match(html, new RegExp(`<link rel="canonical" href="https://geocheck\\.lslabs\\.tw/${route}">`));
 }
+const whitepaperCss = fs.readFileSync(output("assets", "whitepaper.css"), "utf8");
+const mastheadFont = whitepaperCss.match(/src:\s*url\("([^"]+\.woff2)"\)/)?.[1];
+assert.ok(mastheadFont, "The whitepaper must declare its masthead font");
 for (const prefix of ["", "en/", "zh-cn/"]) {
   const html = fs.readFileSync(output(prefix + "whitepaper.html"), "utf8");
+  assert.ok(html.includes(`<link rel="preload" href="${mastheadFont}" as="font" type="font/woff2" crossorigin>`),
+    `${prefix}whitepaper must preload only its existing masthead font before CSS discovers it`);
   const masthead = html.match(/<header class="masthead">[\s\S]*?<\/header>/)?.[0] || "";
   assert.ok(masthead.includes('class="brand" href="/' + prefix + '"><img src="https://geocheck.lslabs.tw/entry/favicon.svg?v=geocheck-1" alt="" width="40" height="40">GeoCheck</a>'), prefix + "whitepaper brand");
   assert.doesNotMatch(masthead, /logo-full\.svg/);
