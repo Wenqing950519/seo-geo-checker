@@ -29,6 +29,17 @@ test('legal pages retain deliberate noindex, follow and matching HTTPS canonical
   }
 });
 
+test('legal documents in every available edition have a public product preview',()=>{
+  for (const lang of ['', 'en/', 'zh-cn/']) for (const page of ['privacy', 'terms']) {
+    const html=fs.readFileSync(path.join(publicDir,lang,page+'.html'),'utf8');
+    assert.ok(html.includes('property="og:url" content="https://geocheck.lslabs.tw/'+lang+page+'"'));
+    assert.match(html,/name="robots" content="noindex,follow"/);
+    for (const field of ['property="og:image"', 'name="twitter:image"']) {
+      assert.ok(html.includes(field+' content="https://geocheck.lslabs.tw/entry/geocheck-card.png"'));
+    }
+  }
+});
+
 test('the retired demo prototype is gone from the site, the sitemap and the homepage',()=>{
   assert.ok(!fs.existsSync(path.join(publicDir,'demo.html')), 'the outdated demo prototype must not be published');
   const home=fs.readFileSync(path.join(publicDir,'home.html'),'utf8');
